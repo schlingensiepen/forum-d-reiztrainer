@@ -61,6 +61,38 @@
       <aside class="panel" data-part="panel" aria-label="Aufgabe und Erklärung"></aside>
       <p class="visually-hidden" data-part="live" role="status"></p>
       <frd-menu></frd-menu>
+      <dialog class="intro" data-part="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title" tabindex="-1" autofocus>Reizen üben nach Forum D</h2>
+        <p>
+          Mit dem Trainer übst du das Reizen im Bridge, also die Ansagen vor dem Kartenspiel. Du
+          sitzt auf Süd. Nord, Ost und West reizen nach den Regeln von Forum D.
+        </p>
+        <p>So läuft eine Runde ab:</p>
+        <ol>
+          <li>Du bewertest dein Blatt: Du zählst die Punkte und die Karten jeder Farbe.</li>
+          <li>
+            Bist du an der Reihe, wählst du deine Ansage in der Bietbox. Der Trainer nennt sofort
+            die richtige Ansage und die Regel dazu.
+          </li>
+          <li>Zwischendurch fragt der Trainer, was die Ansage eines anderen Spielers zeigt.</li>
+          <li>
+            Am Ende liegen alle vier Blätter offen. Tippst du einen Spieler an, erklärt der Trainer
+            dessen Ansagen.
+          </li>
+        </ol>
+        <p>
+          Die Reizung geht immer mit der richtigen Ansage weiter, auch wenn du eine andere gewählt
+          hast. Oben wählst du Stufe und Regelwerk. Im Menü findest du die Einstellungen, deinen
+          Lernstand und diese Einführung.
+        </p>
+        <p>Benutzerhandbuch in neuem Fenster öffnen?</p>
+        <div class="buttons">
+          <a class="button primary" href="./handbuch.html" target="_blank" data-action="intro-close"
+            >Ja</a
+          >
+          <button type="button" data-action="intro-close">Nein</button>
+        </div>
+      </dialog>
     </template>
 
     <!-- Table -->
@@ -326,6 +358,10 @@
         <div class="menu-head">
           <h2 id="menu-title">Menü</h2>
           <button type="button" data-action="close">Schließen</button>
+        </div>
+        <div class="help" role="group" aria-label="Hilfe">
+          <a class="button" href="./handbuch.html" target="_blank">Benutzerhandbuch</a>
+          <button type="button" data-action="introduction">Einführung</button>
         </div>
         <label class="setting">
           <span>Quiz zu Ansagen</span>

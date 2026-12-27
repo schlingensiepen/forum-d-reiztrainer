@@ -81,6 +81,9 @@ export class AppElement extends HTMLElement {
     document.addEventListener('keydown', (event) => this.#onKey(event));
     watchInstall(() => this.#render());
     if (!this.#resume()) this.#nextRound();
+    // Also closed with the Escape key: that counts as an answer too.
+    this.#intro.addEventListener('close', () => this.#store('told', { introduction: true }));
+    if (!this.#stored.told.introduction) this.#intro.showModal();
   }
 
   /** Offers a new version at the end of the round. */
@@ -91,6 +94,10 @@ export class AppElement extends HTMLElement {
 
   get #menu(): MenuElement {
     return this.querySelector('frd-menu') as MenuElement;
+  }
+
+  get #intro(): HTMLDialogElement {
+    return part(this, 'intro');
   }
 
   get #box(): BiddingBoxElement {
@@ -246,6 +253,11 @@ export class AppElement extends HTMLElement {
           scores: this.#stored.scores,
           roundId: formatRoundId(this.#round.id),
         });
+      case 'introduction':
+        this.#menu.close();
+        return this.#intro.showModal();
+      case 'intro-close':
+        return this.#intro.close();
       case 'level':
         return this.#change({ level: value === '2' ? 2 : 1 });
       case 'rules':
@@ -289,7 +301,8 @@ export class AppElement extends HTMLElement {
   }
 
   #onKey(event: KeyboardEvent): void {
-    if (event.ctrlKey || event.altKey || event.metaKey || this.#menu.isOpen) return;
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    if (this.#menu.isOpen || this.#intro.open) return;
     const target = event.target as Element;
     const key = event.key.toLowerCase();
     const click = (selector: string) => {

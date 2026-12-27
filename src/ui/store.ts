@@ -22,6 +22,11 @@ export interface Counters {
   readonly dealer: Seat;
 }
 
+/** What the player has already been told. */
+export interface Told {
+  readonly introduction: boolean;
+}
+
 /** The running round. */
 export interface SavedRound {
   readonly id: string;
@@ -35,6 +40,7 @@ export interface Stored {
   readonly settings: Settings;
   readonly scores: Scores;
   readonly counters: Counters;
+  readonly told: Told;
   readonly round: SavedRound | null;
 }
 
@@ -50,6 +56,7 @@ export const DEFAULTS: Stored = {
   },
   scores: {},
   counters: { started: 0, finished: 0, dealer: 'north' },
+  told: { introduction: false },
   round: null,
 };
 
@@ -70,6 +77,7 @@ export function load(): Stored {
     settings: read('settings'),
     scores: read('scores'),
     counters: read('counters'),
+    told: read('told'),
     round: read('round'),
   };
 }

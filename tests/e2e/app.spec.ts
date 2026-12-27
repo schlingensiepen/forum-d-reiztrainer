@@ -1,6 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
+/** Has the introduction been answered before the page loads? */
+const skipIntroduction = (page: Page) =>
+  page.addInitScript(() => {
+    localStorage.setItem('frd.v1.told', '{"introduction":true}');
+  });
+
+test.beforeEach(async ({ page }, { title }) => {
+  if (!title.startsWith('introduction')) await skipIntroduction(page);
+});
+
 /** Starts a known round: Passe Passe 1♠ Passe 2♠ Passe 3♠ Passe 4♠ and three passes. */
 async function startRound(page: Page, id = 'D-N-101'): Promise<void> {
   await page.goto('./');
@@ -209,4 +219,54 @@ test('starts offline after the first visit', async ({ page, context, browserName
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
+  await page.goto('./handbuch.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Benutzerhandbuch');
 });
+
+test('introduction: greets once and opens the manual in a new window', async ({ page }) => {
+  await page.goto('./');
+  const intro = page.getByRole('dialog');
+  await expect(intro).toContainText('Benutzerhandbuch in neuem Fenster öffnen?');
+  await expectAccessible(page);
+  const opened = page.waitForEvent('popup');
+  await intro.getByRole('link', { name: 'Ja', exact: true }).click();
+  const manual = await opened;
+  await expect(manual.getByRole('heading', { level: 1 })).toHaveText('Benutzerhandbuch');
+  await expect(intro).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
+  await expect(intro).toBeHidden();
+
+  await button(page, 'Menü öffnen').click();
+  await button(page, 'Einführung').click();
+  await expect(intro).toContainText('Benutzerhandbuch in neuem Fenster öffnen?');
+  await button(page, 'Nein').click();
+  await expect(intro).toBeHidden();
+  expect(page.context().pages()).toHaveLength(2);
+});
+
+test('introduction: fits on a small phone; Escape closes it for good', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Reizen üben nach Forum D' })).toBeInViewport();
+  await button(page, 'Nein').scrollIntoViewIfNeeded();
+  await expect(button(page, 'Nein')).toBeInViewport({ ratio: 0.98 });
+  await page.keyboard.press('Escape');
+  const stored = () => page.evaluate(() => localStorage.getItem('frd.v1.told'));
+  await expect.poll(stored).toContain('true');
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+for (const width of [360, 1366]) {
+  test(`manual is readable at a width of ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 768 });
+    await page.goto('./handbuch.html');
+    for (const name of ['Einführung in Forum D', 'Wie funktioniert der Reiztrainer']) {
+      await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expectAccessible(page);
+  });
+}

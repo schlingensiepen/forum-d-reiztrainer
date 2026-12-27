@@ -4,7 +4,10 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   // Relative URLs: the build output can be copied into any folder of any web site.
   base: './',
-  build: { target: 'es2022' },
+  build: {
+    target: 'es2022',
+    rolldownOptions: { input: ['index.html', 'handbuch.html'] },
+  },
   plugins: [
     VitePWA({
       strategies: 'injectManifest',

@@ -1,0 +1,3897 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12301f" />
+    <meta name="description" content="Benutzerhandbuch zum Forum-D-Reiztrainer" />
+    <title>Benutzerhandbuch – Forum-D-Reiztrainer</title>
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/ui/manual.css" />
+  </head>
+  <body>
+    <main>
+      <h1 id="benutzerhandbuch">Benutzerhandbuch</h1>
+      <p>
+        Der Forum-D-Reiztrainer ist ein Übungsprogramm für das Reizen im Bridge. Der erste Teil
+        dieses Handbuchs erklärt, wozu gereizt wird und welche Regeln der Trainer anwendet. Der
+        zweite Teil beschreibt, wie du den Trainer bedienst.
+      </p>
+      <p>
+        Wer noch nie gereizt hat, liest den ersten Teil von vorn. Wer eine Regel oder einen Knopf
+        sucht, findet die Stelle über das Inhaltsverzeichnis.
+      </p>
+      <p class="note">
+        Grundlage der Regeln sind die Systembeschreibungen FORUM D 2012 und FORUM D PLUS 2015. Das
+        Handbuch gibt die Regeln in eigenen Worten und mit eigenen Beispielen wieder, und zwar mit
+        den Zahlen, die der Trainer anwendet. Der Trainer ist ein eigenständiges Programm und keine
+        Veröffentlichung der Herausgeber von Forum D.
+      </p>
+      <nav aria-label="Inhalt">
+        <ol>
+          <li>
+            <a href="#einfuehrung-in-forum-d">Einführung in Forum D</a>
+            <ol>
+              <li><a href="#wozu-gereizt-wird">Wozu gereizt wird</a></li>
+              <li><a href="#wie-eine-reizung-ablaeuft">Wie eine Reizung abläuft</a></li>
+              <li><a href="#die-geheime-sprache">Die „geheime Sprache“</a></li>
+              <li><a href="#punkte-zaehlen">Punkte zählen und Verteilung beschreiben</a></li>
+              <li>
+                <a href="#forcierend-einladend-abschluss">Forcierend, einladend, Abschluss</a>
+              </li>
+              <li><a href="#eroeffnungen">Eröffnungen</a></li>
+              <li><a href="#antworten-auf-farberoeffnungen">Antworten auf Farberöffnungen</a></li>
+              <li><a href="#das-zweite-gebot">Das zweite Gebot</a></li>
+              <li>
+                <a href="#eroeffnung-1-sa">Die Eröffnung 1&nbsp;SA mit Stayman und Transfer</a>
+              </li>
+              <li><a href="#starke-eroeffnungen">Starke Eröffnungen</a></li>
+              <li><a href="#sperreroeffnungen">Sperreröffnungen</a></li>
+              <li><a href="#gegenreizung">Gegenreizung und Informationskontra</a></li>
+              <li><a href="#eingriff-der-gegner">Wenn die Gegner eingreifen</a></li>
+              <li><a href="#schlemm-und-assfrage">Schlemm und Assfrage</a></li>
+              <li><a href="#was-d-plus-aendert">Was „D plus“ ändert</a></li>
+            </ol>
+          </li>
+          <li>
+            <a href="#wie-funktioniert-der-reiztrainer">Wie funktioniert der Reiztrainer</a>
+            <ol>
+              <li><a href="#eine-runde">Eine Runde von Anfang bis Ende</a></li>
+              <li>
+                <a href="#die-richtige-ansage-zaehlt"
+                  >Warum immer die richtige Ansage weiterzählt</a
+                >
+              </li>
+              <li><a href="#stufe-1-und-stufe-2">Stufe 1 und Stufe 2</a></li>
+              <li><a href="#d-und-d-plus">„D“ und „D plus“</a></li>
+              <li><a href="#aufgabenauswahl">Welche Runden der Trainer auswählt</a></li>
+              <li><a href="#menue-und-einstellungen">Menü und Einstellungen</a></li>
+              <li><a href="#lernstand">Lernstand</a></li>
+              <li><a href="#kennung-einer-runde">Kennung einer Runde</a></li>
+              <li><a href="#tastatur">Tastatur</a></li>
+              <li>
+                <a href="#installation-und-offline-betrieb"
+                  >Installation und Betrieb ohne Internet</a
+                >
+              </li>
+              <li>
+                <a href="#gespeicherte-daten-und-datenschutz">Gespeicherte Daten und Datenschutz</a>
+              </li>
+              <li><a href="#grenzen-des-trainers">Grenzen des Trainers</a></li>
+            </ol>
+          </li>
+        </ol>
+      </nav>
+
+      <section>
+        <h2 id="einfuehrung-in-forum-d">Einführung in Forum D</h2>
+
+        <h3 id="wozu-gereizt-wird">Wozu gereizt wird</h3>
+        <p>
+          Bridge spielen vier Personen an einem Tisch. Sie heißen nach ihren Plätzen Nord, Ost, Süd
+          und West. Nord und Süd spielen zusammen gegen Ost und West. Die beiden Spieler einer Seite
+          sind Partner, die Spieler der anderen Seite sind ihre Gegner.
+        </p>
+        <p>
+          Jeder Spieler erhält 13 der 52 Karten. Diese 13 Karten sind sein Blatt. Die vier Farben
+          heißen Treff (<span class="suit" data-suit="clubs">♣</span>), Karo (<span
+            class="suit"
+            data-suit="diamonds"
+            >♦</span
+          >), Cœur (<span class="suit" data-suit="hearts">♥</span>, sprich „Kör“, deutsch Herz) und
+          Pik (<span class="suit" data-suit="spades">♠</span>). In jeder Farbe ist das Ass (A) die
+          höchste Karte. Es folgen König (K), Dame (D), Bube (B) und die Zahlen von 10 bis 2.
+        </p>
+        <p>
+          Gespielt werden 13 Stiche. Für einen Stich legt jeder Spieler reihum eine Karte, und die
+          höchste Karte der zuerst gespielten Farbe gewinnt. Eine der Farben kann Trumpf sein. Dann
+          gewinnt eine Trumpfkarte gegen jede Karte der anderen Farben. Ein Spiel ohne Trumpf heißt
+          Sans-Atout, abgekürzt SA.
+        </p>
+        <p>
+          Vor dem ersten Stich legen die Spieler den Kontrakt fest. Der Kontrakt ist ein
+          Versprechen: Eine Seite sagt an, wie viele Stiche sie mindestens gewinnt und welche Farbe
+          dabei Trumpf ist. Dieses Ansagen heißt Reizen, der ganze Vorgang ist die Reizung.
+        </p>
+        <p>
+          Du siehst beim Reizen nur dein eigenes Blatt. Wie viele Stiche deine Seite gewinnen kann,
+          hängt aber von beiden Blättern ab. Deshalb teilen sich die Partner in der Reizung mit, wie
+          stark ihre Blätter sind und in welchen Farben sie viele Karten halten. Sie suchen dabei
+          die gemeinsame Stärke und eine Farbe, in der sie zusammen viele Karten haben. Eine solche
+          Farbe eignet sich als Trumpf.
+        </p>
+        <p>
+          Wie hoch die Reizung gehen soll, bestimmt die Abrechnung. Wer seinen Kontrakt erfüllt,
+          erhält Punkte. Wer weniger Stiche gewinnt als versprochen, gibt Punkte an die Gegner ab.
+          Für bestimmte hohe Kontrakte gibt es eine Prämie, aber nur, wenn die Seite sie angesagt
+          hat:
+        </p>
+        <ul>
+          <li>
+            Ein <strong>Vollspiel</strong> ist ein Kontrakt von 3&nbsp;SA, 4<span
+              class="suit"
+              data-suit="hearts"
+              >♥</span
+            >, 4<span class="suit" data-suit="spades">♠</span>, 5<span
+              class="suit"
+              data-suit="clubs"
+              >♣</span
+            >
+            oder 5<span class="suit" data-suit="diamonds">♦</span>. Dafür braucht die Seite neun,
+            zehn oder elf Stiche.
+          </li>
+          <li>
+            Ein <strong>Schlemm</strong> ist ein Kontrakt über zwölf Stiche (Kleinschlemm) oder über
+            alle 13 Stiche (Großschlemm). Die Prämie ist höher als beim Vollspiel.
+          </li>
+          <li>
+            Ein <strong>Teilkontrakt</strong> ist jeder niedrigere Kontrakt. Er bringt keine Prämie.
+            Der Trainer nennt ihn auch Teilspiel.
+          </li>
+        </ul>
+        <p>
+          Die Reizung soll also das Vollspiel oder den Schlemm erreichen, wenn die Karten dafür
+          reichen. Reichen sie nicht, soll sie so niedrig wie möglich enden.
+        </p>
+        <p>
+          Die Seite mit dem letzten Gebot spielt den Kontrakt. <strong>Alleinspieler</strong> ist
+          der Spieler dieser Seite, der die Farbe des Kontrakts oder SA zuerst geboten hat. Sein
+          Partner legt sein Blatt offen auf den Tisch, und der Alleinspieler spielt die Karten
+          beider Blätter. Die Gegner versuchen, den Kontrakt zu Fall zu bringen.
+        </p>
+
+        <h3 id="wie-eine-reizung-ablaeuft">Wie eine Reizung abläuft</h3>
+        <p>
+          Der Geber sagt als Erster an. Danach geht es im Uhrzeigersinn weiter: Auf Nord folgt Ost,
+          dann Süd, dann West. Wer an der Reihe ist, macht genau eine Ansage. Es gibt vier Arten:
+        </p>
+        <ul>
+          <li>
+            Ein <strong>Gebot</strong> nennt eine Stufe von 1 bis 7 und eine Farbe oder SA, zum
+            Beispiel 1<span class="suit" data-suit="spades">♠</span> oder 3&nbsp;SA. Die Stufe zählt
+            die Stiche über sechs hinaus. Wer 2<span class="suit" data-suit="hearts">♥</span>
+            bietet, verspricht acht Stiche mit Cœur als Trumpf.
+          </li>
+          <li>
+            Mit <strong>Passe</strong> bietest du in diesem Durchgang nichts. Später darfst du
+            wieder bieten.
+          </li>
+          <li>
+            <strong>Kontra</strong> erhöht den Einsatz für das letzte Gebot der Gegner: Erfüllen sie
+            den Kontrakt nicht, verlieren sie mehr Punkte. Erfüllen sie ihn, gewinnen sie mehr.
+          </li>
+          <li>
+            <strong>Rekontra</strong> erhöht den Einsatz ein zweites Mal. Erlaubt ist es, wenn die
+            Gegner ein Gebot deiner Seite kontriert haben.
+          </li>
+        </ul>
+        <p>
+          Jedes Gebot muss höher sein als das Gebot davor. Höher ist jedes Gebot auf einer höheren
+          Stufe. Auf derselben Stufe entscheidet die Rangfolge der Tabelle.
+        </p>
+        <table>
+          <caption>
+            Rangfolge auf einer Stufe, von unten nach oben
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Rang</th>
+              <th scope="col">Farbe</th>
+              <th scope="col">Gruppe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1 (niedrigster)</th>
+              <td>Treff <span class="suit" data-suit="clubs">♣</span></td>
+              <td>Unterfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">2</th>
+              <td>Karo <span class="suit" data-suit="diamonds">♦</span></td>
+              <td>Unterfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">3</th>
+              <td>Cœur <span class="suit" data-suit="hearts">♥</span></td>
+              <td>Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">4</th>
+              <td>Pik <span class="suit" data-suit="spades">♠</span></td>
+              <td>Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">5 (höchster)</th>
+              <td>Sans-Atout (SA)</td>
+              <td>ohne Trumpf</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Nach 1<span class="suit" data-suit="hearts">♥</span> sind auf der Einerstufe noch 1<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >
+          und 1&nbsp;SA erlaubt. Wer Karo bieten will, muss 2<span class="suit" data-suit="diamonds"
+            >♦</span
+          >
+          sagen. Das niedrigste Gebot ist 1<span class="suit" data-suit="clubs">♣</span>, das
+          höchste 7&nbsp;SA. Ein Gebot, das höher ist als nötig, heißt Sprung: Nach 1<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          ist 2<span class="suit" data-suit="spades">♠</span> ein Sprung, weil 1<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >
+          genügt hätte.
+        </p>
+        <p>
+          Kontra und Rekontra gelten nur für das letzte Gebot. Bietet danach ein Spieler höher, sind
+          sie erledigt.
+        </p>
+        <p>
+          Die Reizung endet, wenn nach einem Gebot drei Spieler nacheinander passen. Das letzte
+          Gebot ist dann der Endkontrakt. Wurde es kontriert oder rekontriert, gilt das für den
+          Endkontrakt mit. Passen gleich zu Beginn alle vier Spieler, ist die Runde durchgepasst.
+          Dann gibt es keinen Kontrakt und keinen Alleinspieler.
+        </p>
+
+        <h3 id="die-geheime-sprache">Die „geheime Sprache“</h3>
+        <p>
+          Ein Gebot ist ein Angebot für den Kontrakt und zugleich eine Mitteilung an den Partner. In
+          den ersten Durchgängen zählt vor allem die Mitteilung. Damit der Partner sie versteht,
+          legen beide vorher fest, was jede Ansage bedeutet. Eine Sammlung solcher Vereinbarungen
+          heißt Reizsystem. Forum D ist ein in Deutschland verbreitetes Reizsystem. Es wirkt wie ein
+          Wörterbuch: Zu jeder Ansage steht darin, welche Stärke und welche Farblängen sie zeigt.
+        </p>
+        <p>
+          Viele Gebote sind natürlich. Wer 1<span class="suit" data-suit="spades">♠</span> eröffnet,
+          hält viele Piks. Andere Gebote sind künstlich, weil sie nichts über die genannte Farbe
+          sagen. Die Antwort 2<span class="suit" data-suit="clubs">♣</span> auf 1&nbsp;SA fragt zum
+          Beispiel nach den Oberfarben und verspricht keine Treffs. Ein künstliches Gebot mit fester
+          Bedeutung heißt Konvention.
+        </p>
+        <p>
+          Geheim ist diese Sprache nur im übertragenen Sinn. Die Bridgeregeln verbieten geheime
+          Absprachen. Die Gegner dürfen nach der Bedeutung jeder Ansage fragen, und die Partner
+          müssen ihre Vereinbarung dann vollständig erklären. Rätselhaft bleibt eine Reizung nur für
+          Zuschauer, die das System nicht gelernt haben.
+        </p>
+        <p>
+          Der Wortschatz ist klein. Er besteht aus 35 Geboten und den Ansagen Passe, Kontra und
+          Rekontra. Jedes Gebot verbraucht außerdem Platz, weil danach nur noch höhere Gebote
+          erlaubt sind. Forum D regelt deshalb auch, welche Auskunft zuerst kommt.
+        </p>
+        <p>
+          Die Regeln der folgenden Abschnitte gelten für das Regelwerk „D“. Die Unterschiede im
+          Regelwerk „D plus“ stehen im Abschnitt
+          <a href="#was-d-plus-aendert">Was „D plus“ ändert</a>.
+        </p>
+
+        <h3 id="punkte-zaehlen">Punkte zählen und Verteilung beschreiben</h3>
+        <p>
+          Die Partner können sich die Stärke ihrer Blätter nur mitteilen, wenn beide sie auf
+          dieselbe Weise messen. Forum D misst die Stärke in Punkten und kennt dafür drei
+          Zählweisen: F, FL und FV.
+        </p>
+
+        <h4 id="figurenpunkte">Figurenpunkte (F)</h4>
+        <p>
+          Ein Ass zählt 4 Punkte, ein König 3, eine Dame 2 und ein Bube 1. Alle vier Blätter
+          zusammen enthalten 40&nbsp;F. Ein durchschnittliches Blatt hat also 10&nbsp;F.
+        </p>
+
+        <h4 id="laengenpunkte">Figuren- und Längenpunkte (FL)</h4>
+        <p>
+          Lange Farben bringen zusätzliche Stiche. FL sind deshalb die Figurenpunkte plus ein
+          Längenpunkt für jede Karte ab der fünften in einer Farbe. Der Trainer zählt Längenpunkte
+          nur in Farben, die mindestens 3&nbsp;F enthalten. FL gelten, solange kein Fit feststeht.
+        </p>
+        <div class="example">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;D&nbsp;10&nbsp;8&nbsp;6
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;9&nbsp;7&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;A</span
+            >
+          </p>
+          <p>
+            Das Blatt hat 14&nbsp;F: 6 in Pik, 3 in Cœur, 1 in Karo und 4 in Treff. Die fünfte
+            Pikkarte bringt einen Längenpunkt. Die fünfte Karokarte bringt keinen, weil die
+            Karofarbe nur 1&nbsp;F enthält. Das Blatt hat also 15&nbsp;FL.
+          </p>
+        </div>
+
+        <h4 id="verteilung">Verteilung</h4>
+        <p>
+          Die Verteilung nennt die Zahl der Karten in jeder Farbe. Kurz schreibt man die vier Längen
+          in absteigender Folge, zum Beispiel 5-4-2-2. Eine Farbe mit vier Karten heißt Viererfarbe,
+          eine mit fünf Karten Fünferfarbe.
+        </p>
+        <ul>
+          <li><strong>Gleichmäßig</strong> sind die Verteilungen 4-3-3-3, 4-4-3-2 und 5-3-3-2.</li>
+          <li>
+            Ein <strong>Einfärber</strong> hat eine Farbe mit mindestens sechs Karten und daneben
+            höchstens Dreierfarben.
+          </li>
+          <li>
+            Ein <strong>Zweifärber</strong> hat neben seiner längsten Farbe eine zweite mit
+            mindestens vier Karten.
+          </li>
+          <li>
+            Ein <strong>Double</strong> sind zwei Karten in einer Farbe, ein
+            <strong>Single</strong> ist eine Karte, eine <strong>Chicane</strong> ist eine Farbe
+            ohne Karte.
+          </li>
+        </ul>
+
+        <h4 id="fit-und-verteilungspunkte">Fit und Verteilungspunkte (FV)</h4>
+        <p>
+          Ein Fit ist eine Farbe, in der beide Partner zusammen mindestens acht Karten halten. Eine
+          solche Farbe ist als Trumpf geeignet, weil den Gegnern dann höchstens fünf Trümpfe
+          bleiben.
+        </p>
+        <p>
+          Steht der Fit fest, steigt der Wert kurzer Nebenfarben. In einer kurzen Farbe kann deine
+          Seite früh mit Trumpf stechen. Du zählst dein Blatt dann neu, und zwar in FV. FV sind die
+          Figurenpunkte plus diese Verteilungspunkte:
+        </p>
+        <ul>
+          <li>In jeder Nebenfarbe zählt eine Chicane 3 Punkte, ein Single 2 und ein Double 1.</li>
+          <li>In jeder Nebenfarbe zählen die Längenpunkte wie bei FL.</li>
+          <li>
+            Der neunte gemeinsame Trumpf zählt 2 Punkte, jeder weitere 1. Gemeinsam sind deine
+            Trümpfe und die Trümpfe, die der Partner mit seinen Geboten mindestens versprochen hat.
+          </li>
+        </ul>
+        <div class="example" data-hand="♠D74 ♥83 ♦K9652 ♣1073" data-auction="1♠ P" data-call="2♠">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;7&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;9&nbsp;6&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;7&nbsp;3</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="spades">♠</span>, Gegner Passe.</p>
+          <p>
+            Dein Partner hat 1<span class="suit" data-suit="spades">♠</span> eröffnet und damit fünf
+            Piks versprochen. Mit deinen drei Piks ist der Fit sicher. Du hast 5&nbsp;F, dazu 1
+            Punkt für das Double in Cœur und 1 Längenpunkt in Karo. Das sind 7&nbsp;FV. Zusammen
+            sind es acht Trümpfe, also gibt es keinen Punkt für einen neunten Trumpf. Mit 6 bis
+            10&nbsp;FV hebst du auf 2<span class="suit" data-suit="spades">♠</span>.
+          </p>
+        </div>
+
+        <h4 id="guete-und-stopper">Güte einer Farbe und Stopper</h4>
+        <p>
+          Manche Regeln verlangen eine gute Farbe. Der Trainer misst die Güte an den hohen Karten.
+        </p>
+        <table>
+          <caption>
+            Güte einer Farbe, wie der Trainer sie bestimmt
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Güte</th>
+              <th scope="col">Bedingung</th>
+              <th scope="col">Beispiel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">annehmbar</th>
+              <td>mindestens 3&nbsp;F in der Farbe</td>
+              <td>K 8 6 4 2</td>
+            </tr>
+            <tr>
+              <th scope="row">gut</th>
+              <td>
+                Ass oder König zusammen mit Bube oder Zehn, oder zwei der Karten A, K, D, oder D B
+                10
+              </td>
+              <td>K B 9 5 3</td>
+            </tr>
+            <tr>
+              <th scope="row">sehr gut</th>
+              <td>
+                A, K und D, oder zwei dieser Karten zusammen mit Bube oder Zehn. Ab sieben Karten
+                genügen zwei dieser Karten.
+              </td>
+              <td>A D 10 7 4</td>
+            </tr>
+            <tr>
+              <th scope="row">stehend</th>
+              <td>A K D B, oder A K D in einer Farbe ab sieben Karten</td>
+              <td>A K D B 6 3</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Ein Stopper ist eine Karte, die verhindert, dass die Gegner in einer Farbe sofort viele
+          Stiche gewinnen. Er zählt vor allem für Kontrakte in Sans-Atout, weil dort kein Trumpf
+          hilft. Als Stopper gelten das Ass, der König mit einer weiteren Karte, die Dame mit zwei
+          weiteren Karten und der Bube mit drei weiteren Karten. In manchen Erklärungen nennt der
+          Trainer den Stopper „Halt“.
+        </p>
+
+        <h4 id="punkte-fuer-vollspiel-und-schlemm">Punkte für Vollspiel und Schlemm</h4>
+        <p>
+          Die Tabelle zeigt, mit wie vielen gemeinsamen Punkten der Trainer einen Kontrakt für
+          erreichbar hält. Ohne Fit rechnet er mit FL, mit Fit rechnet er mit FV.
+        </p>
+        <table>
+          <caption>
+            Gemeinsame Punkte, ab denen der Trainer Vollspiel oder Schlemm ansteuert
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Kontrakt</th>
+              <th scope="col">Stiche</th>
+              <th scope="col">Punkte beider Partner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>9</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                4<span class="suit" data-suit="hearts">♥</span> oder 4<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </th>
+              <td>10</td>
+              <td>26</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                5<span class="suit" data-suit="clubs">♣</span> oder 5<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </th>
+              <td>11</td>
+              <td>29</td>
+            </tr>
+            <tr>
+              <th scope="row">Kleinschlemm (Sechserstufe)</th>
+              <td>12</td>
+              <td>33</td>
+            </tr>
+            <tr>
+              <th scope="row">Großschlemm (Siebenerstufe)</th>
+              <td>13</td>
+              <td>37</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Ein Vollspiel in einer Unterfarbe braucht elf Stiche und 29 Punkte. Die Reizung sucht
+          deshalb zuerst einen Fit in einer Oberfarbe. Findet sie keinen, prüft sie 3&nbsp;SA.
+        </p>
+
+        <h3 id="forcierend-einladend-abschluss">Forcierend, einladend, Abschluss</h3>
+        <p>
+          Jedes Gebot sagt dem Partner auch, ob er passen darf. Forum D verwendet dafür feste
+          Begriffe.
+        </p>
+        <table>
+          <caption>
+            Was ein Gebot vom Partner verlangt
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Begriff</th>
+              <th scope="col">Bedeutung</th>
+              <th scope="col">Beispiel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">nicht forcierend</th>
+              <td>Der Partner darf passen.</td>
+              <td>Antwort 1&nbsp;SA auf 1<span class="suit" data-suit="hearts">♥</span></td>
+            </tr>
+            <tr>
+              <th scope="row">forcierend</th>
+              <td>Der Partner darf bei seiner nächsten Ansage nicht passen.</td>
+              <td>
+                Antwort 1<span class="suit" data-suit="spades">♠</span> auf 1<span
+                  class="suit"
+                  data-suit="hearts"
+                  >♥</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">selbstforcierend</th>
+              <td>
+                Der Partner darf nicht passen, und wer so bietet, verspricht selbst noch ein
+                weiteres Gebot.
+              </td>
+              <td>
+                Antwort 2<span class="suit" data-suit="diamonds">♦</span> auf 1<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">partieforcierend</th>
+              <td>
+                Beide Partner bieten weiter, bis ein Vollspiel erreicht ist. „Partie“ ist ein
+                anderes Wort für Vollspiel.
+              </td>
+              <td>Eröffnung 2<span class="suit" data-suit="diamonds">♦</span></td>
+            </tr>
+            <tr>
+              <th scope="row">semiforcierend</th>
+              <td>
+                Der Partner muss einmal antworten und darf danach mit einem sehr schwachen Blatt
+                passen.
+              </td>
+              <td>Eröffnung 2<span class="suit" data-suit="clubs">♣</span></td>
+            </tr>
+            <tr>
+              <th scope="row">einladend</th>
+              <td>
+                Der Partner passt mit der unteren Hälfte seiner gezeigten Stärke und bietet mit der
+                oberen Hälfte das Vollspiel. Das Gebot heißt Einladung.
+              </td>
+              <td>
+                Antwort 3<span class="suit" data-suit="spades">♠</span> auf 1<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Abschluss</th>
+              <td>Der Kontrakt steht fest, der Partner soll passen.</td>
+              <td>Antwort 3&nbsp;SA auf 1&nbsp;SA</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Die übrigen Fachwörter der Regeln:</p>
+        <ul>
+          <li>
+            <strong>Hebung:</strong> Du bietest die Farbe deines Partners auf einer höheren Stufe
+            und bestätigst damit den Fit.
+          </li>
+          <li>
+            <strong>Minimum und Maximum:</strong> das untere und das obere Ende der Stärke, die ein
+            Spieler schon gezeigt hat.
+          </li>
+          <li>
+            <strong>Relais:</strong> ein künstliches Gebot, das nur dem Partner das Wort zurückgibt.
+          </li>
+          <li>
+            <strong>Transfer:</strong> ein künstliches Gebot, das die nächsthöhere Farbe zeigt. Der
+            Partner bietet diese Farbe.
+          </li>
+          <li>
+            <strong>Überruf:</strong> ein Gebot in der Farbe der Gegner. Es ist künstlich und zeigt
+            ein starkes Blatt.
+          </li>
+          <li><strong>Wiedergebot:</strong> das zweite Gebot des Eröffners.</li>
+        </ul>
+
+        <h3 id="eroeffnungen">Eröffnungen</h3>
+        <p>
+          Das erste Gebot einer Reizung ist die Eröffnung, und wer es abgibt, ist der Eröffner. Die
+          Tabelle nennt alle Eröffnungen. Eine starke Eröffnung geht einer Eröffnung auf der
+          Einerstufe vor, wenn beide passen.
+        </p>
+        <table>
+          <caption>
+            Alle Eröffnungen im Überblick
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Eröffnung</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Blatt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Passe</th>
+              <td>unter 13&nbsp;FL und unter 12&nbsp;F</td>
+              <td>kein Blatt für eine Sperreröffnung</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                1<span class="suit" data-suit="clubs">♣</span>, 1<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </th>
+              <td>13–23&nbsp;FL, 12&nbsp;F genügen</td>
+              <td>
+                mindestens drei Karten, keine Fünfer-Oberfarbe, die gleich lang oder länger ist
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                1<span class="suit" data-suit="hearts">♥</span>, 1<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </th>
+              <td>13–23&nbsp;FL, 12&nbsp;F genügen</td>
+              <td>mindestens fünf Karten</td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;SA</th>
+              <td>15–17&nbsp;FL</td>
+              <td>gleichmäßig, keine Fünfer-Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="clubs">♣</span></th>
+              <td>20–23&nbsp;FL</td>
+              <td>
+                künstlich und stark, siehe <a href="#starke-eroeffnungen">Starke Eröffnungen</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="diamonds">♦</span></th>
+              <td>ab 24&nbsp;FL</td>
+              <td>künstlich, jede Verteilung</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                2<span class="suit" data-suit="hearts">♥</span>, 2<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </th>
+              <td>6–10&nbsp;F</td>
+              <td>gute Farbe mit genau sechs Karten, höchstens ein Ass</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>20–21&nbsp;FL</td>
+              <td>gleichmäßig, keine Fünfer-Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                3<span class="suit" data-suit="clubs">♣</span>, 3<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </th>
+              <td>5–10&nbsp;F</td>
+              <td>sehr gute Farbe mit genau sieben Karten, höchstens ein Ass</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                3<span class="suit" data-suit="hearts">♥</span>, 3<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </th>
+              <td>5–10&nbsp;F</td>
+              <td>gute Farbe mit genau sieben Karten, höchstens ein Ass</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>höchstens 13&nbsp;F</td>
+              <td>
+                stehende Unterfarbe ab sieben Karten, in den anderen Farben weder Ass noch König,
+                keine Vierer-Oberfarbe
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                4<span class="suit" data-suit="clubs">♣</span>, 4<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </th>
+              <td>4–8&nbsp;F</td>
+              <td>
+                gute Farbe ab acht Karten, oder sieben Karten und vier Karten in der anderen
+                Unterfarbe, höchstens ein Ass
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                4<span class="suit" data-suit="hearts">♥</span>, 4<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </th>
+              <td>7–13&nbsp;F</td>
+              <td>
+                gute Farbe ab acht Karten. Sieben Karten genügen, wenn die Farbe stehend ist oder
+                daneben eine Unterfarbe mit vier Karten liegt.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                5<span class="suit" data-suit="clubs">♣</span>, 5<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </th>
+              <td>7–13&nbsp;F</td>
+              <td>sehr gute Farbe ab acht Karten</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Die meisten Blätter mit Eröffnungsstärke eröffnest du auf der Einerstufe. Die Farbe wählst
+          du so:
+        </p>
+        <ol>
+          <li>
+            Hast du eine Farbe mit mindestens fünf Karten, eröffnest du die längste Farbe. Von zwei
+            gleich langen Farben nimmst du die ranghöhere.
+          </li>
+          <li>
+            Hast du keine Fünferfarbe, eröffnest du die längere Unterfarbe. Mit je vier Karten in
+            Treff und Karo eröffnest du 1<span class="suit" data-suit="diamonds">♦</span>, mit je
+            drei Karten 1<span class="suit" data-suit="clubs">♣</span>.
+          </li>
+        </ol>
+        <p>
+          Die Eröffnungen 1<span class="suit" data-suit="clubs">♣</span> und 1<span
+            class="suit"
+            data-suit="diamonds"
+            >♦</span
+          >
+          versprechen deshalb nur drei Karten. Die Eröffnungen 1<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          und 1<span class="suit" data-suit="spades">♠</span> versprechen fünf.
+        </p>
+        <div class="example" data-hand="♠AD1086 ♥K3 ♦B9752 ♣A" data-auction="" data-call="1♠">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;D&nbsp;10&nbsp;8&nbsp;6
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;9&nbsp;7&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;A</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>
+            15&nbsp;FL und zwei Fünferfarben: Du eröffnest die ranghöhere, also 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >.
+          </p>
+        </div>
+        <div class="example" data-hand="♠K7 ♥A94 ♦DB83 ♣K1072" data-auction="" data-call="1♦">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;7
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;9&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;B&nbsp;8&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;10&nbsp;7&nbsp;2</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>
+            13&nbsp;F ohne Fünferfarbe, je vier Karten in Karo und Treff: 1<span
+              class="suit"
+              data-suit="diamonds"
+              >♦</span
+            >.
+          </p>
+        </div>
+        <div class="example" data-hand="♠AD74 ♥KB5 ♦D93 ♣1084" data-auction="" data-call="1♣">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;D&nbsp;7&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;B&nbsp;5
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;9&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;8&nbsp;4</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>
+            12&nbsp;F genügen für die Eröffnung. Ohne Fünferfarbe und mit je drei Karten in den
+            Unterfarben eröffnest du 1<span class="suit" data-suit="clubs">♣</span>.
+          </p>
+        </div>
+        <div class="example" data-hand="♠KB5 ♥AD4 ♦K1072 ♣D93" data-auction="" data-call="1SA">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;B&nbsp;5
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;D&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;10&nbsp;7&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;9&nbsp;3</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>15&nbsp;FL, gleichmäßig, keine Fünfer-Oberfarbe: 1&nbsp;SA.</p>
+        </div>
+        <div class="example" data-hand="♠D962 ♥K84 ♦B73 ♣A105" data-auction="" data-call="P">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;9&nbsp;6&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;8&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;7&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;A&nbsp;10&nbsp;5</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>
+            10&nbsp;F reichen nicht für eine Eröffnung, und für eine Sperreröffnung fehlt die lange
+            Farbe: Passe.
+          </p>
+        </div>
+        <p>
+          Ein gleichmäßiges Blatt ohne Fünfer-Oberfarbe zeigst du je nach Stärke auf einem anderen
+          Weg.
+        </p>
+        <table>
+          <caption>
+            Gleichmäßige Blätter ohne Fünfer-Oberfarbe, wenn der Partner mit einer Farbe antwortet
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Stärke</th>
+              <th scope="col">Eröffnung</th>
+              <th scope="col">Wiedergebot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12–14&nbsp;FL</th>
+              <td>
+                1<span class="suit" data-suit="clubs">♣</span> oder 1<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </td>
+              <td>Sans-Atout so niedrig wie möglich</td>
+            </tr>
+            <tr>
+              <th scope="row">15–17&nbsp;FL</th>
+              <td>1&nbsp;SA</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">18–19&nbsp;FL</th>
+              <td>
+                1<span class="suit" data-suit="clubs">♣</span> oder 1<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </td>
+              <td>Sans-Atout im Sprung</td>
+            </tr>
+            <tr>
+              <th scope="row">20–21&nbsp;FL</th>
+              <td>2&nbsp;SA</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">22–23&nbsp;FL</th>
+              <td>2<span class="suit" data-suit="clubs">♣</span></td>
+              <td>2&nbsp;SA</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 id="antworten-auf-farberoeffnungen">Antworten auf Farberöffnungen</h3>
+        <p>
+          Der Partner des Eröffners ist der Antwortende. Die Regeln dieses Abschnitts gelten, wenn
+          der Gegner zwischen Eröffnung und Antwort passt. Mit weniger als 6 Punkten passt der
+          Antwortende, weil die gemeinsamen Punkte dann nur selten für ein Vollspiel reichen.
+        </p>
+
+        <h4 id="antworten-auf-oberfarbe">
+          Antworten auf die Eröffnung in Oberfarbe (1<span class="suit" data-suit="hearts">♥</span>
+          oder 1<span class="suit" data-suit="spades">♠</span>)
+        </h4>
+        <p>
+          Die Eröffnung verspricht fünf Karten. Hast du drei Karten in dieser Farbe, steht der Fit
+          fest. Du zählst FV und hebst die Farbe. Ohne Fit zählst du FL und beschreibst dein eigenes
+          Blatt.
+        </p>
+        <table>
+          <caption>
+            Antworten auf 1<span class="suit" data-suit="hearts">♥</span>
+            und 1<span class="suit" data-suit="spades">♠</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Blatt</th>
+              <th scope="col">Für den Eröffner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Passe</th>
+              <td>unter 6&nbsp;FV mit Fit, unter 6&nbsp;FL ohne Fit</td>
+              <td>–</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Zweierstufe</th>
+              <td>6–10&nbsp;FV</td>
+              <td>mindestens drei Karten in Partners Farbe</td>
+              <td>nicht forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Dreierstufe</th>
+              <td>11–12&nbsp;FV</td>
+              <td>mindestens drei Karten in Partners Farbe</td>
+              <td>einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Viererstufe</th>
+              <td>13–14&nbsp;FV</td>
+              <td>mindestens drei Karten in Partners Farbe</td>
+              <td>Abschluss</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                1<span class="suit" data-suit="spades">♠</span> nach 1<span
+                  class="suit"
+                  data-suit="hearts"
+                  >♥</span
+                >
+              </th>
+              <td>ab 6&nbsp;FL</td>
+              <td>mindestens vier Piks</td>
+              <td>forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;SA</th>
+              <td>6–10&nbsp;FL</td>
+              <td>
+                kein Fit, nach 1<span class="suit" data-suit="hearts">♥</span> auch keine vier Piks
+              </td>
+              <td>nicht forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>11–12&nbsp;FL</td>
+              <td>gleichmäßig, kein Fit, Stopper in den drei anderen Farben</td>
+              <td>einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>13–14&nbsp;FL</td>
+              <td>
+                gleichmäßig, kein Fit, Stopper in den drei anderen Farben, keine Vierer-Oberfarbe
+              </td>
+              <td>Abschluss</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe auf der Zweierstufe</th>
+              <td>ab 11&nbsp;FL</td>
+              <td>
+                mindestens vier Karten, für 2<span class="suit" data-suit="hearts">♥</span> nach
+                1<span class="suit" data-suit="spades">♠</span> mindestens fünf
+              </td>
+              <td>selbstforcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe im Sprung</th>
+              <td>ab 18&nbsp;FL</td>
+              <td>Einfärber mit sehr guter Farbe ab sechs Karten, kein Fit</td>
+              <td>partieforcierend</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Die Antwort 1&nbsp;SA ist hier kein Vorschlag für Sans-Atout. Sie sagt nur: 6 bis
+          10&nbsp;FL, kein Fit und keine Farbe, die sich auf der Einerstufe bieten lässt. Für eine
+          neue Farbe auf der Zweierstufe reicht diese Stärke nicht.
+        </p>
+        <p>
+          Mit Fit und mindestens 15&nbsp;FV ist dein Blatt für die Hebung auf die Viererstufe zu
+          stark. Du bietest dann zuerst eine neue Farbe und zeigst den Fit im nächsten Durchgang.
+        </p>
+        <div class="example" data-hand="♠83 ♥K74 ♦D9652 ♣B73" data-auction="1♠ P" data-call="1SA">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;7&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;9&nbsp;6&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;B&nbsp;7&nbsp;3</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="spades">♠</span>, Gegner Passe.</p>
+          <p>
+            6&nbsp;F, nur zwei Piks, und für 2<span class="suit" data-suit="diamonds">♦</span>
+            fehlen die 11&nbsp;FL: 1&nbsp;SA.
+          </p>
+        </div>
+        <div class="example" data-hand="♠D74 ♥83 ♦AK652 ♣1073" data-auction="1♠ P" data-call="3♠">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;7&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;K&nbsp;6&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;7&nbsp;3</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="spades">♠</span>, Gegner Passe.</p>
+          <p>
+            Drei Piks, 9&nbsp;F, dazu 1 Punkt für das Double und 1 Längenpunkt in Karo: 11&nbsp;FV.
+            Du lädst mit 3<span class="suit" data-suit="spades">♠</span> ein.
+          </p>
+        </div>
+        <div class="example" data-hand="♠84 ♥K3 ♦AD1074 ♣D852" data-auction="1♠ P" data-call="2♦">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;8&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;D&nbsp;10&nbsp;7&nbsp;4
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;8&nbsp;5&nbsp;2</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="spades">♠</span>, Gegner Passe.</p>
+          <p>
+            Kein Fit, aber 12&nbsp;FL und eine Fünferfarbe: 2<span class="suit" data-suit="diamonds"
+              >♦</span
+            >. Das Gebot ist selbstforcierend, du bietest also noch einmal.
+          </p>
+        </div>
+        <div class="example" data-hand="♠KB84 ♥73 ♦D952 ♣1063" data-auction="1♥ P" data-call="1♠">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;B&nbsp;8&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;7&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;9&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;6&nbsp;3</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="hearts">♥</span>, Gegner Passe.</p>
+          <p>
+            Ab 6&nbsp;FL zeigst du nach 1<span class="suit" data-suit="hearts">♥</span> eine
+            Viererfarbe in Pik. Der Eröffner darf darauf nicht passen.
+          </p>
+        </div>
+
+        <h4 id="antworten-auf-unterfarbe">
+          Antworten auf die Eröffnung in Unterfarbe (1<span class="suit" data-suit="clubs">♣</span>
+          oder 1<span class="suit" data-suit="diamonds">♦</span>)
+        </h4>
+        <p>
+          Die Eröffnung verspricht nur drei Karten, und ein Vollspiel in Unterfarbe ist teuer. Der
+          Antwortende zeigt deshalb zuerst jede Oberfarbe mit mindestens vier Karten. Die Unterfarbe
+          des Partners hebt er nur ohne Vierer-Oberfarbe.
+        </p>
+        <table>
+          <caption>
+            Antworten auf 1<span class="suit" data-suit="clubs">♣</span>
+            und 1<span class="suit" data-suit="diamonds">♦</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Blatt</th>
+              <th scope="col">Für den Eröffner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Passe</th>
+              <td>unter 6&nbsp;FL</td>
+              <td>–</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                1<span class="suit" data-suit="hearts">♥</span> oder 1<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </th>
+              <td>ab 6&nbsp;FL</td>
+              <td>mindestens vier Karten</td>
+              <td>forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                1<span class="suit" data-suit="diamonds">♦</span> nach 1<span
+                  class="suit"
+                  data-suit="clubs"
+                  >♣</span
+                >
+              </th>
+              <td>ab 6&nbsp;FL</td>
+              <td>mindestens vier Karos, keine Oberfarbe mit Vorrang</td>
+              <td>forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Zweierstufe</th>
+              <td>6–10&nbsp;FV</td>
+              <td>mindestens fünf Karten in Partners Farbe, keine Vierer-Oberfarbe</td>
+              <td>nicht forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Dreierstufe</th>
+              <td>11–12&nbsp;FV</td>
+              <td>mindestens fünf Karten in Partners Farbe, keine Vierer-Oberfarbe</td>
+              <td>einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;SA</th>
+              <td>6–10&nbsp;FL</td>
+              <td>keine Vierer-Oberfarbe, keine Hebung möglich</td>
+              <td>nicht forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                2<span class="suit" data-suit="clubs">♣</span> nach 1<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </th>
+              <td>ab 11&nbsp;FL</td>
+              <td>mindestens vier Treffs</td>
+              <td>selbstforcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>11–12&nbsp;FL</td>
+              <td>gleichmäßig, keine Vierer-Oberfarbe, Stopper in den drei anderen Farben</td>
+              <td>einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>13–14&nbsp;FL</td>
+              <td>gleichmäßig, keine Vierer-Oberfarbe, Stopper in den drei anderen Farben</td>
+              <td>Abschluss</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe im Sprung</th>
+              <td>ab 18&nbsp;FL</td>
+              <td>Einfärber mit sehr guter Farbe ab sechs Karten</td>
+              <td>partieforcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">höhere Farbe im Doppelsprung auf die Dreierstufe</th>
+              <td>4–8&nbsp;F</td>
+              <td>gute Farbe ab sieben Karten</td>
+              <td>nicht forcierend</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Welche Farbe du zuerst zeigst, hängt von deiner Stärke ab. Unter 13&nbsp;FL und unter
+          12&nbsp;F hat die Oberfarbe Vorrang. Von zwei Oberfarben bietest du die längere, mit je
+          vier Karten 1<span class="suit" data-suit="hearts">♥</span> und mit je fünf Karten 1<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >. Mit einem stärkeren Blatt bietest du deine längste Farbe zuerst. Von mehreren
+          Viererfarben nimmst du dann die niedrigste.
+        </p>
+        <p>
+          Nach 1<span class="suit" data-suit="diamonds">♦</span> darfst du mit vier Karos auf 2<span
+            class="suit"
+            data-suit="diamonds"
+            >♦</span
+          >
+          heben, wenn du daneben mindestens fünf Treffs hast.
+        </p>
+        <div class="example" data-hand="♠K84 ♥D1072 ♦93 ♣B652" data-auction="1♦ P" data-call="1♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;8&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;D&nbsp;10&nbsp;7&nbsp;2
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;9&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;B&nbsp;6&nbsp;5&nbsp;2</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="diamonds">♦</span>, Gegner Passe.</p>
+          <p>6&nbsp;F und vier Cœurs: 1<span class="suit" data-suit="hearts">♥</span>.</p>
+        </div>
+        <div class="example" data-hand="♠K8 ♥D72 ♦KB932 ♣1065" data-auction="1♦ P" data-call="2♦">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;8
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;D&nbsp;7&nbsp;2
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;B&nbsp;9&nbsp;3&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;6&nbsp;5</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="diamonds">♦</span>, Gegner Passe.</p>
+          <p>
+            Fünf Karos, keine Vierer-Oberfarbe, 9&nbsp;F und 1 Punkt für das Double: 10&nbsp;FV und
+            damit die Hebung auf 2<span class="suit" data-suit="diamonds">♦</span>.
+          </p>
+        </div>
+        <div class="example" data-hand="♠D84 ♥K7 ♦B932 ♣10652" data-auction="1♣ P" data-call="1♦">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;8&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;7
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;9&nbsp;3&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;6&nbsp;5&nbsp;2</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="clubs">♣</span>, Gegner Passe.</p>
+          <p>
+            6&nbsp;F, keine Vierer-Oberfarbe, vier Karos: 1<span class="suit" data-suit="diamonds"
+              >♦</span
+            >.
+          </p>
+        </div>
+
+        <h3 id="das-zweite-gebot">Das zweite Gebot</h3>
+        <p>
+          Nach Eröffnung und Antwort wissen beide Partner erst wenig voneinander. Mit dem zweiten
+          Gebot grenzt jeder seine Stärke ein und zeigt, ob sein Blatt gleichmäßig ist, eine lange
+          Farbe hat oder zwei Farben.
+        </p>
+
+        <h4 id="zweites-gebot-des-eroeffners">Zweites Gebot des Eröffners</h4>
+        <p>
+          Der Eröffner hat bisher 13 bis 23&nbsp;FL gezeigt. Sein Wiedergebot teilt diese Spanne in
+          drei Zonen. Bis 16&nbsp;FL hat er ein Minimum, mit 17 bis 19&nbsp;FL hat er Zusatzstärke,
+          und ab 20&nbsp;FL reicht es fast sicher für ein Vollspiel. Je stärker das Blatt, desto
+          höher das Wiedergebot.
+        </p>
+        <table>
+          <caption>
+            Wiedergebot des Eröffners nach einer neuen Farbe auf der Einerstufe
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Blatt des Eröffners</th>
+              <th scope="col">Minimum</th>
+              <th scope="col">Zusatzstärke</th>
+              <th scope="col">stark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">vier Karten in Partners Oberfarbe</th>
+              <td>bis 16&nbsp;FV: Hebung auf die Zweierstufe</td>
+              <td>17–19&nbsp;FV: Hebung auf die Dreierstufe, einladend</td>
+              <td>ab 20&nbsp;FV: Hebung auf die Viererstufe</td>
+            </tr>
+            <tr>
+              <th scope="row">eigene Vierer-Oberfarbe, auf der Einerstufe bietbar</th>
+              <td>bis 19&nbsp;FL: auf der Einerstufe zeigen</td>
+              <td>bis 19&nbsp;FL: auf der Einerstufe zeigen</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">gleichmäßig</th>
+              <td>12–14&nbsp;FL: 1&nbsp;SA</td>
+              <td>18–19&nbsp;FL: 2&nbsp;SA im Sprung, einladend</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">Einfärber</th>
+              <td>bis 16&nbsp;FL: Farbe wiederholen</td>
+              <td>17–19&nbsp;FL: Farbe im Sprung wiederholen, einladend</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">Zweifärber, zweite Farbe rangniedriger als die erste</th>
+              <td>zweite Farbe ohne Sprung</td>
+              <td>zweite Farbe ohne Sprung</td>
+              <td>20–23&nbsp;FL: zweite Farbe im Sprung, partieforcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">Zweifärber, zweite Farbe ranghöher als die erste</th>
+              <td>Eröffnungsfarbe mit fünf Karten wiederholen, sonst 1&nbsp;SA</td>
+              <td>ab 17&nbsp;FL: zweite Farbe auf der Zweierstufe, forcierend</td>
+              <td>zweite Farbe auf der Zweierstufe, forcierend</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Nach 1<span class="suit" data-suit="hearts">♥</span> und der Antwort 1<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >
+          hat der Eröffner eine Fünferfarbe und kann trotzdem gleichmäßig verteilt sein. Dann gelten
+          für Sans-Atout andere Grenzen: 1&nbsp;SA bis 15&nbsp;FL, 2&nbsp;SA mit 16 bis 18&nbsp;FL
+          und 3&nbsp;SA mit 19 bis 21&nbsp;FL.
+        </p>
+        <p>
+          Die letzte Zeile der Tabelle hat einen Grund. Zeigt der Eröffner nach 1<span
+            class="suit"
+            data-suit="clubs"
+            >♣</span
+          >
+          und der Antwort 1<span class="suit" data-suit="spades">♠</span> mit 2<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          eine ranghöhere zweite Farbe, muss der Partner für die Rückkehr zu Treff auf die
+          Dreierstufe. Das ist nur mit Zusatzstärke sicher. Dieses Gebot heißt Reverse. Der Trainer
+          nennt eine solche zweite Farbe „teuer“ und eine rangniedrigere „billig“.
+        </p>
+        <div
+          class="example"
+          data-hand="♠7 ♥AD94 ♦K83 ♣AKB62"
+          data-auction="1♣ P 1♠ P"
+          data-call="2♥"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;7
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;D&nbsp;9&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;8&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;A&nbsp;K&nbsp;B&nbsp;6&nbsp;2</span
+            >
+          </p>
+          <p>
+            Bisher: du 1<span class="suit" data-suit="clubs">♣</span>, Gegner Passe, Partner 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >, Gegner Passe.
+          </p>
+          <p>
+            18&nbsp;FL und eine zweite Farbe über der Eröffnungsfarbe: 2<span
+              class="suit"
+              data-suit="hearts"
+              >♥</span
+            >
+            zeigt die Zusatzstärke.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠7 ♥AD94 ♦K83 ♣KB962"
+          data-auction="1♣ P 1♠ P"
+          data-call="2♣"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;7
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;D&nbsp;9&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;8&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;B&nbsp;9&nbsp;6&nbsp;2</span
+            >
+          </p>
+          <p>
+            Bisher: du 1<span class="suit" data-suit="clubs">♣</span>, Gegner Passe, Partner 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >, Gegner Passe.
+          </p>
+          <p>
+            Dieselbe Verteilung mit nur 14&nbsp;FL. Für 2<span class="suit" data-suit="hearts"
+              >♥</span
+            >
+            ist das Blatt zu schwach, also wiederholst du die Fünferfarbe: 2<span
+              class="suit"
+              data-suit="clubs"
+              >♣</span
+            >.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠K4 ♥D873 ♦AK92 ♣B65"
+          data-auction="1♦ P 1♥ P"
+          data-call="2♥"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;D&nbsp;8&nbsp;7&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;K&nbsp;9&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;B&nbsp;6&nbsp;5</span
+            >
+          </p>
+          <p>
+            Bisher: du 1<span class="suit" data-suit="diamonds">♦</span>, Gegner Passe, Partner
+            1<span class="suit" data-suit="hearts">♥</span>, Gegner Passe.
+          </p>
+          <p>
+            Vier Karten in Partners Oberfarbe. Mit 13&nbsp;F und 1 Punkt für das Double sind es
+            14&nbsp;FV: Hebung auf 2<span class="suit" data-suit="hearts">♥</span>.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠D4 ♥K73 ♦AKB962 ♣85"
+          data-auction="1♦ P 1♠ P"
+          data-call="2♦"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;7&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span
+              >&nbsp;A&nbsp;K&nbsp;B&nbsp;9&nbsp;6&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;8&nbsp;5</span
+            >
+          </p>
+          <p>
+            Bisher: du 1<span class="suit" data-suit="diamonds">♦</span>, Gegner Passe, Partner
+            1<span class="suit" data-suit="spades">♠</span>, Gegner Passe.
+          </p>
+          <p>Einfärber mit 15&nbsp;FL: Du wiederholst die Farbe ohne Sprung.</p>
+        </div>
+        <p>Nach den anderen Antworten gelten dieselben Zonen:</p>
+        <ul>
+          <li>
+            <strong>Nach der Antwort 1&nbsp;SA</strong> passt der Eröffner mit einem gleichmäßigen
+            Blatt bis 15&nbsp;FL. Mit 16 bis 18&nbsp;FL lädt er mit 2&nbsp;SA ein, ab 19&nbsp;FL
+            bietet er 3&nbsp;SA. Eine Farbwiederholung zeigt jetzt sechs Karten, nur Treff darf er
+            mit fünf Karten wiederholen. Eine rangniedrigere zweite Farbe ist nicht forcierend.
+          </li>
+          <li>
+            <strong
+              >Nach der Hebung auf 2<span class="suit" data-suit="hearts">♥</span> oder 2<span
+                class="suit"
+                data-suit="spades"
+                >♠</span
+              ></strong
+            >
+            passt er bis 16&nbsp;FV. Mit 17 bis 19&nbsp;FV lädt er auf der Dreierstufe ein, ab
+            20&nbsp;FV bietet er das Vollspiel.
+          </li>
+          <li>
+            <strong>Nach der Antwort 2&nbsp;SA</strong> passt er mit höchstens 13&nbsp;FL oder
+            bietet seine Sechserfarbe auf der Dreierstufe als Abschluss. Ab 14&nbsp;FL bietet er
+            3&nbsp;SA, mit einer Sechser-Oberfarbe das Vollspiel in dieser Farbe und mit einem
+            ungleichmäßigen Blatt seine zweite Farbe.
+          </li>
+          <li>
+            <strong>Nach einer neuen Farbe auf der Zweierstufe</strong> ist jedes Gebot unterhalb
+            des Vollspiels forcierend. Bis 16&nbsp;FL wiederholt er meist die Eröffnungsfarbe. Nach
+            1<span class="suit" data-suit="spades">♠</span> und der Antwort 2<span
+              class="suit"
+              data-suit="hearts"
+              >♥</span
+            >
+            hebt er Cœur ab drei Karten.
+          </li>
+          <li>
+            <strong>Nach der Hebung seiner Unterfarbe</strong> prüft er 3&nbsp;SA. Mit Stoppern in
+            den drei anderen Farben und genug Punkten bietet er es selbst. Fehlt ihm ein Stopper,
+            zeigt er mit einer neuen Farbe den niedrigsten Stopper, den er hat. Mit einem Minimum
+            passt er.
+          </li>
+        </ul>
+
+        <h4 id="zweites-gebot-des-antwortenden">Zweites Gebot des Antwortenden</h4>
+        <p>
+          Der Antwortende hat mit einer neuen Farbe auf der Einerstufe nur „ab 6&nbsp;FL“ gezeigt.
+          Jetzt sagt er, in welche der drei Zonen sein Blatt gehört.
+        </p>
+        <table>
+          <caption>
+            Zweites Gebot des Antwortenden nach einer neuen Farbe auf der Einerstufe
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Stärke</th>
+              <th scope="col">Ziel</th>
+              <th scope="col">Gebote</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">6–10&nbsp;FL</th>
+              <td>Teilkontrakt</td>
+              <td>
+                Passe, 1&nbsp;SA, eigene Sechserfarbe wiederholen oder Rückkehr in die erste Farbe
+                des Eröffners. Alle sind nicht forcierend.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">11–12&nbsp;FL oder FV</th>
+              <td>Einladung</td>
+              <td>
+                2&nbsp;SA mit Stoppern in den ungereizten Farben, gute eigene Sechserfarbe im
+                Sprung, Hebung auf die Dreierstufe mit Fit
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">ab 13&nbsp;FL oder FV</th>
+              <td>Vollspiel</td>
+              <td>
+                3&nbsp;SA mit 13–15&nbsp;FL und Stoppern, 4<span class="suit" data-suit="hearts"
+                  >♥</span
+                >
+                oder 4<span class="suit" data-suit="spades">♠</span> mit Fit oder eigener
+                Sechserfarbe, sonst eine neue Farbe als forcierendes Gebot
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Die Rückkehr in die erste Farbe des Eröffners heißt Ausbessern. Sie verspricht keinen Fit.
+          Sie sagt nur, dass diese Farbe dem Antwortenden besser passt als die zweite.
+        </p>
+        <div
+          class="example"
+          data-hand="♠KD852 ♥73 ♦D842 ♣32"
+          data-auction="1♥ P 1♠ P 2♣ P"
+          data-call="2♥"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;D&nbsp;8&nbsp;5&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;7&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;8&nbsp;4&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;3&nbsp;2</span
+            >
+          </p>
+          <p>
+            Bisher: Partner 1<span class="suit" data-suit="hearts">♥</span>, Gegner Passe, du 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >, Gegner Passe, Partner 2<span class="suit" data-suit="clubs">♣</span>, Gegner Passe.
+          </p>
+          <p>
+            7&nbsp;F, also ein schwaches Blatt. Der Eröffner hat Cœur und Treff gezeigt. Beide
+            Farben sind bei dir gleich lang, also besserst du in die erste Farbe aus: 2<span
+              class="suit"
+              data-suit="hearts"
+              >♥</span
+            >.
+          </p>
+        </div>
+        <p>Für starke Blätter ohne klares Gebot gibt es zwei künstliche Fragen:</p>
+        <ul>
+          <li>
+            <strong>Vierte Farbe:</strong> Haben die Partner drei Farben geboten und beschreibt kein
+            anderes Gebot das Blatt, bietet der Antwortende ab 11&nbsp;FL die vierte Farbe. Das
+            Gebot verspricht keine Karten in dieser Farbe und bittet den Eröffner um weitere
+            Beschreibung.
+          </li>
+          <li>
+            <strong>Neue Unterfarbe:</strong> Hat der Eröffner 1&nbsp;SA wiederholt und hält der
+            Antwortende eine Fünfer-Oberfarbe mit mindestens 11&nbsp;FL, bietet er eine neue
+            Unterfarbe. Der Eröffner zeigt daraufhin drei Karten in der Oberfarbe des Partners, mit
+            Minimum auf der Zweierstufe und mit Maximum auf der Dreierstufe.
+          </li>
+        </ul>
+        <p>
+          Nach einer eigenen neuen Farbe auf der Zweierstufe hat der Antwortende schon 11&nbsp;FL
+          gezeigt. Mit 11 bis 12&nbsp;FL bietet er 2&nbsp;SA, wiederholt seine Sechserfarbe oder
+          bessert aus. Mit Fit in der Oberfarbe des Eröffners bietet er bis 15&nbsp;FV das
+          Vollspiel. Ab 16&nbsp;FV springt er auf die Dreierstufe und zeigt so, dass er an einen
+          Schlemm denkt.
+        </p>
+
+        <div class="example" id="beispiel-fit-in-oberfarbe">
+          <h4 id="beispiel-fit-in-oberfarbe-titel">Beispielreizung: Fit in Oberfarbe gefunden</h4>
+          <table>
+            <caption>
+              Die vier Blätter
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Platz</th>
+                <th scope="col">Blatt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Nord</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;D&nbsp;7&nbsp;4
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;5
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;8&nbsp;7&nbsp;3
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;B&nbsp;6&nbsp;2</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Ost</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;B&nbsp;10&nbsp;6
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;B&nbsp;8&nbsp;7
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;9&nbsp;6&nbsp;5
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;7&nbsp;5</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Süd (du), Geber</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;8&nbsp;5&nbsp;2
+                    <span class="suit" data-suit="hearts">♥</span
+                    >&nbsp;A&nbsp;D&nbsp;9&nbsp;6&nbsp;3
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;4
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;8&nbsp;3</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">West</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;9&nbsp;3
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;10&nbsp;4&nbsp;2
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;10&nbsp;2
+                    <span class="suit" data-suit="clubs">♣</span
+                    >&nbsp;A&nbsp;K&nbsp;10&nbsp;9&nbsp;4</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>
+              Die Reizung Schritt für Schritt
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Platz</th>
+                <th scope="col">Ansage</th>
+                <th scope="col">Erklärung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-hand="♠K852 ♥AD963 ♦K4 ♣83" data-auction="" data-call="1♥">
+                <th scope="row">Süd (du)</th>
+                <td>1<span class="suit" data-suit="hearts">♥</span></td>
+                <td>
+                  12&nbsp;F und 1 Längenpunkt in Cœur, also 13&nbsp;FL. Die längste Farbe hat fünf
+                  Karten: 1<span class="suit" data-suit="hearts">♥</span>.
+                </td>
+              </tr>
+              <tr data-hand="♠93 ♥1042 ♦B102 ♣AK1094" data-auction="1♥" data-call="P">
+                <th scope="row">West</th>
+                <td>Passe</td>
+                <td>
+                  8&nbsp;F und eine Fünferfarbe in Treff. Für ein Gebot auf der Zweierstufe ist das
+                  zu wenig.
+                </td>
+              </tr>
+              <tr data-hand="♠AD74 ♥K5 ♦D873 ♣B62" data-auction="1♥ P" data-call="1♠">
+                <th scope="row">Nord</th>
+                <td>1<span class="suit" data-suit="spades">♠</span></td>
+                <td>
+                  12&nbsp;F, nur zwei Cœurs, vier Piks. Die neue Farbe auf der Einerstufe ist
+                  forcierend.
+                </td>
+              </tr>
+              <tr data-hand="♠B106 ♥B87 ♦A965 ♣D75" data-auction="1♥ P 1♠" data-call="P">
+                <th scope="row">Ost</th>
+                <td>Passe</td>
+                <td>8&nbsp;F. Der Partner hat nichts gezeigt, also passt Ost.</td>
+              </tr>
+              <tr data-hand="♠K852 ♥AD963 ♦K4 ♣83" data-auction="1♥ P 1♠ P" data-call="2♠">
+                <th scope="row">Süd (du)</th>
+                <td>2<span class="suit" data-suit="spades">♠</span></td>
+                <td>
+                  Vier Karten in Partners Oberfarbe. Zu 12&nbsp;F kommen 2 Punkte für die Doubles in
+                  Karo und Treff und 1 Längenpunkt in Cœur: 15&nbsp;FV. Bis 16&nbsp;FV hebt der
+                  Eröffner auf die Zweierstufe.
+                </td>
+              </tr>
+              <tr data-hand="♠93 ♥1042 ♦B102 ♣AK1094" data-auction="1♥ P 1♠ P 2♠" data-call="P">
+                <th scope="row">West</th>
+                <td>Passe</td>
+                <td>West hat weiter keinen Grund zu bieten.</td>
+              </tr>
+              <tr data-hand="♠AD74 ♥K5 ♦D873 ♣B62" data-auction="1♥ P 1♠ P 2♠ P" data-call="4♠">
+                <th scope="row">Nord</th>
+                <td>4<span class="suit" data-suit="spades">♠</span></td>
+                <td>
+                  Der Fit steht fest. Zu 12&nbsp;F kommt 1 Punkt für das Double in Cœur: 13&nbsp;FV.
+                  Mit 13 bis 16&nbsp;FV bietet der Antwortende das Vollspiel.
+                </td>
+              </tr>
+              <tr data-hand="♠B106 ♥B87 ♦A965 ♣D75" data-auction="1♥ P 1♠ P 2♠ P 4♠" data-call="P">
+                <th scope="row">Ost</th>
+                <td>Passe</td>
+                <td>Ost passt.</td>
+              </tr>
+              <tr data-hand="♠K852 ♥AD963 ♦K4 ♣83" data-auction="1♥ P 1♠ P 2♠ P 4♠ P" data-call="P">
+                <th scope="row">Süd (du)</th>
+                <td>Passe</td>
+                <td>Das Vollspiel ist erreicht, und für einen Schlemm reicht es nicht.</td>
+              </tr>
+              <tr
+                data-hand="♠93 ♥1042 ♦B102 ♣AK1094"
+                data-auction="1♥ P 1♠ P 2♠ P 4♠ P P"
+                data-call="P"
+              >
+                <th scope="row">West</th>
+                <td>Passe</td>
+                <td>
+                  Mit dem dritten Passe endet die Reizung. Endkontrakt 4<span
+                    class="suit"
+                    data-suit="spades"
+                    >♠</span
+                  >, Alleinspieler ist Nord, weil Nord zuerst Pik geboten hat.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="eroeffnung-1-sa">Die Eröffnung 1&nbsp;SA mit Stayman und Transfer</h3>
+        <p>
+          Die Eröffnung 1&nbsp;SA beschreibt das Blatt sehr genau: 15 bis 17&nbsp;FL, gleichmäßig,
+          keine Fünfer-Oberfarbe. Der Antwortende kann deshalb ausrechnen, ob die gemeinsamen Punkte
+          für ein Vollspiel reichen. Offen ist nur noch, ob es einen Fit in einer Oberfarbe gibt.
+          Danach fragen zwei Konventionen.
+        </p>
+        <table>
+          <caption>
+            Antworten auf 1&nbsp;SA
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Bedeutung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Passe</th>
+              <td>bis 8&nbsp;FL</td>
+              <td>keine Fünfer-Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="clubs">♣</span></th>
+              <td>ab 9&nbsp;FL</td>
+              <td>Stayman: fragt nach Vierer-Oberfarben. Der Antwortende hat selbst eine.</td>
+            </tr>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="diamonds">♦</span></th>
+              <td>jede</td>
+              <td>Transfer: mindestens fünf Cœurs</td>
+            </tr>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="hearts">♥</span></th>
+              <td>jede</td>
+              <td>Transfer: mindestens fünf Piks</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>9&nbsp;FL</td>
+              <td>einladend, keine Vierer-Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                3<span class="suit" data-suit="clubs">♣</span>, 3<span
+                  class="suit"
+                  data-suit="diamonds"
+                  >♦</span
+                >
+              </th>
+              <td>ab 15&nbsp;FL</td>
+              <td>gute Farbe ab sechs Karten, partieforcierend, denkt an Schlemm</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>10–15&nbsp;FL</td>
+              <td>Abschluss, keine Vierer-Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">4<span class="suit" data-suit="diamonds">♦</span></th>
+              <td>11–13&nbsp;FV</td>
+              <td>
+                beide Oberfarben mit mindestens fünf Karten. Der Eröffner wählt 4<span
+                  class="suit"
+                  data-suit="hearts"
+                  >♥</span
+                >
+                oder 4<span class="suit" data-suit="spades">♠</span>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">4&nbsp;SA</th>
+              <td>16–17&nbsp;FL</td>
+              <td>lädt zu 6&nbsp;SA ein. Der Eröffner bietet den Schlemm mit Maximum.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 id="stayman">Stayman</h4>
+        <p>
+          Mit einer Vierer-Oberfarbe und mindestens 9&nbsp;FL fragt der Antwortende mit 2<span
+            class="suit"
+            data-suit="clubs"
+            >♣</span
+          >, ob der Eröffner dieselbe Oberfarbe hat. Das Gebot ist künstlich und sagt nichts über
+          Treff.
+        </p>
+        <table>
+          <caption>
+            Antworten des Eröffners auf Stayman
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Bedeutung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="diamonds">♦</span></th>
+              <td>keine Vierer-Oberfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="hearts">♥</span></th>
+              <td>vier Cœurs, keine vier Piks</td>
+            </tr>
+            <tr>
+              <th scope="row">2<span class="suit" data-suit="spades">♠</span></th>
+              <td>vier Piks, keine vier Cœurs</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>beide Oberfarben mit je vier Karten</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Hat sich ein Fit gefunden, hebt der Antwortende mit höchstens 10&nbsp;FV einladend auf die
+          Dreierstufe. Mit 11 bis 15&nbsp;FV bietet er das Vollspiel. Ohne Fit bietet er 2&nbsp;SA
+          mit 9&nbsp;FL und 3&nbsp;SA mit 10 bis 15&nbsp;FL.
+        </p>
+
+        <h4 id="transfer">Transfer</h4>
+        <p>
+          Würde der Antwortende seine lange Oberfarbe selbst bieten, wäre er der Alleinspieler. Das
+          starke Blatt des Eröffners läge dann offen auf dem Tisch, und die Gegner könnten ihr Spiel
+          danach ausrichten. Der Transfer vermeidet das: Der Antwortende bietet die Farbe unter
+          seiner langen Farbe, und der Eröffner bietet die lange Farbe selbst.
+        </p>
+        <p>
+          2<span class="suit" data-suit="diamonds">♦</span> zeigt also mindestens fünf Cœurs, 2<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          zeigt mindestens fünf Piks. Die Stärke ist beliebig. Der Eröffner führt den Transfer aus
+          und bietet 2<span class="suit" data-suit="hearts">♥</span> oder 2<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >. Hat er vier Karten in der Farbe und 17&nbsp;FL, springt er auf die Dreierstufe.
+        </p>
+        <table>
+          <caption>
+            Zweites Gebot des Antwortenden nach ausgeführtem Transfer
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Gebot</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Blatt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Passe</th>
+              <td>bis 8&nbsp;FL</td>
+              <td>Der Kontrakt in der Oberfarbe wird gespielt.</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>9&nbsp;FL</td>
+              <td>Fünferfarbe, einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>10–15&nbsp;FL</td>
+              <td>
+                Fünferfarbe. Der Eröffner wählt zwischen 3&nbsp;SA und dem Vollspiel in der
+                Oberfarbe.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung der eigenen Farbe auf die Dreierstufe</th>
+              <td>9–10&nbsp;FV</td>
+              <td>Sechserfarbe, einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">Vollspiel in der eigenen Farbe</th>
+              <td>11–15&nbsp;FV</td>
+              <td>Sechserfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Unterfarbe auf der Dreierstufe</th>
+              <td>ab 10&nbsp;FL</td>
+              <td>zweite Farbe mit mindestens vier Karten, partieforcierend</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="example" data-hand="♠D9742 ♥83 ♦K65 ♣1074" data-auction="1SA P" data-call="2♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;9&nbsp;7&nbsp;4&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;6&nbsp;5
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;7&nbsp;4</span
+            >
+          </p>
+          <p>Bisher: Partner 1&nbsp;SA, Gegner Passe.</p>
+          <p>
+            Fünf Piks und 5&nbsp;F. Auch mit einem schwachen Blatt zeigst du die Farbe über den
+            Transfer 2<span class="suit" data-suit="hearts">♥</span>.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠A83 ♥KD4 ♦AB92 ♣K85"
+          data-auction="1SA P 2♥ P"
+          data-call="2♠"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;D&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;B&nbsp;9&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;8&nbsp;5</span
+            >
+          </p>
+          <p>
+            Bisher: du 1&nbsp;SA, Gegner Passe, Partner 2<span class="suit" data-suit="hearts"
+              >♥</span
+            >, Gegner Passe.
+          </p>
+          <p>
+            Der Eröffner führt den Transfer aus. Für den Sprung auf 3<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >
+            fehlt ihm die vierte Pikkarte.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠D9742 ♥83 ♦K65 ♣1074"
+          data-auction="1SA P 2♥ P 2♠ P"
+          data-call="P"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;9&nbsp;7&nbsp;4&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;6&nbsp;5
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;7&nbsp;4</span
+            >
+          </p>
+          <p>
+            Bisher: Partner 1&nbsp;SA, Gegner Passe, du 2<span class="suit" data-suit="hearts"
+              >♥</span
+            >, Gegner Passe, Partner 2<span class="suit" data-suit="spades">♠</span>, Gegner Passe.
+          </p>
+          <p>
+            Mit 5&nbsp;FL ist 2<span class="suit" data-suit="spades">♠</span> der richtige Kontrakt.
+            In Pik ist dein Blatt mehr wert als in Sans-Atout.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠KB742 ♥83 ♦A65 ♣D74"
+          data-auction="1SA P 2♥ P 2♠ P"
+          data-call="3SA"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;B&nbsp;7&nbsp;4&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;6&nbsp;5
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;7&nbsp;4</span
+            >
+          </p>
+          <p>
+            Bisher: Partner 1&nbsp;SA, Gegner Passe, du 2<span class="suit" data-suit="hearts"
+              >♥</span
+            >, Gegner Passe, Partner 2<span class="suit" data-suit="spades">♠</span>, Gegner Passe.
+          </p>
+          <p>
+            Dasselbe Blattmuster mit 11&nbsp;FL: Jetzt reicht es für das Vollspiel. 3&nbsp;SA
+            überlässt dem Eröffner die Wahl.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠A83 ♥KD4 ♦AB92 ♣K85"
+          data-auction="1SA P 2♥ P 2♠ P 3SA P"
+          data-call="4♠"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;D&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;B&nbsp;9&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;8&nbsp;5</span
+            >
+          </p>
+          <p>
+            Bisher: du 1&nbsp;SA, Gegner Passe, Partner 2<span class="suit" data-suit="hearts"
+              >♥</span
+            >, Gegner Passe, du 2<span class="suit" data-suit="spades">♠</span>, Gegner Passe,
+            Partner 3&nbsp;SA, Gegner Passe.
+          </p>
+          <p>
+            Der Eröffner hat drei Piks, zusammen sind es acht. Er bessert in 4<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >
+            aus.
+          </p>
+        </div>
+        <p>
+          Nach der Eröffnung 2&nbsp;SA gelten Stayman und Transfer eine Stufe höher: 3<span
+            class="suit"
+            data-suit="clubs"
+            >♣</span
+          >
+          fragt nach Oberfarben, 3<span class="suit" data-suit="diamonds">♦</span> und 3<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          sind Transfers. Weil der Eröffner 20 bis 21&nbsp;FL hat, genügen für Stayman und für
+          3&nbsp;SA schon 5&nbsp;FL. Dieselben Antworten gelten mit angepassten Punkten, wenn dein
+          Partner 1&nbsp;SA als Gegenreizung geboten hat.
+        </p>
+
+        <div class="example" id="beispiel-stayman">
+          <h4 id="beispiel-stayman-titel">Beispielreizung: 1&nbsp;SA und Stayman</h4>
+          <table>
+            <caption>
+              Die vier Blätter
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Platz</th>
+                <th scope="col">Blatt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Nord, Geber</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;D&nbsp;4
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;B&nbsp;7&nbsp;3
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;9&nbsp;5
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;8&nbsp;2</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Ost</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;B&nbsp;10&nbsp;7
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;10&nbsp;9&nbsp;8
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;B&nbsp;6&nbsp;2
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;9&nbsp;5</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Süd (du)</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;8&nbsp;5&nbsp;2
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;D&nbsp;6&nbsp;4
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;8&nbsp;3
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;B&nbsp;7&nbsp;4</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">West</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;9&nbsp;6&nbsp;3
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;5&nbsp;2
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;10&nbsp;7&nbsp;4
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;A&nbsp;10&nbsp;6&nbsp;3</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>
+              Die Reizung Schritt für Schritt
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Platz</th>
+                <th scope="col">Ansage</th>
+                <th scope="col">Erklärung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-hand="♠KD4 ♥AB73 ♦K95 ♣D82" data-auction="" data-call="1SA">
+                <th scope="row">Nord</th>
+                <td>1&nbsp;SA</td>
+                <td>15&nbsp;F, Verteilung 4-3-3-3, keine Fünfer-Oberfarbe.</td>
+              </tr>
+              <tr data-hand="♠B107 ♥1098 ♦AB62 ♣K95" data-auction="1SA" data-call="P">
+                <th scope="row">Ost</th>
+                <td>Passe</td>
+                <td>9&nbsp;F und keine lange Farbe: Passe.</td>
+              </tr>
+              <tr data-hand="♠A852 ♥KD64 ♦83 ♣B74" data-auction="1SA P" data-call="2♣">
+                <th scope="row">Süd (du)</th>
+                <td>2<span class="suit" data-suit="clubs">♣</span></td>
+                <td>
+                  10&nbsp;F und zwei Vierer-Oberfarben. Zusammen sind es mindestens 25 Punkte.
+                  Stayman fragt nach einem Fit in Oberfarbe.
+                </td>
+              </tr>
+              <tr data-hand="♠963 ♥52 ♦D1074 ♣A1063" data-auction="1SA P 2♣" data-call="P">
+                <th scope="row">West</th>
+                <td>Passe</td>
+                <td>West passt mit 6&nbsp;F.</td>
+              </tr>
+              <tr data-hand="♠KD4 ♥AB73 ♦K95 ♣D82" data-auction="1SA P 2♣ P" data-call="2♥">
+                <th scope="row">Nord</th>
+                <td>2<span class="suit" data-suit="hearts">♥</span></td>
+                <td>Nord hat vier Cœurs und keine vier Piks.</td>
+              </tr>
+              <tr data-hand="♠B107 ♥1098 ♦AB62 ♣K95" data-auction="1SA P 2♣ P 2♥" data-call="P">
+                <th scope="row">Ost</th>
+                <td>Passe</td>
+                <td>Ost passt.</td>
+              </tr>
+              <tr data-hand="♠A852 ♥KD64 ♦83 ♣B74" data-auction="1SA P 2♣ P 2♥ P" data-call="4♥">
+                <th scope="row">Süd (du)</th>
+                <td>4<span class="suit" data-suit="hearts">♥</span></td>
+                <td>
+                  Der Fit in Cœur steht fest. Zu 10&nbsp;F kommt 1 Punkt für das Double in Karo:
+                  11&nbsp;FV. Mit 11 bis 15&nbsp;FV bietet Süd das Vollspiel.
+                </td>
+              </tr>
+              <tr
+                data-hand="♠963 ♥52 ♦D1074 ♣A1063"
+                data-auction="1SA P 2♣ P 2♥ P 4♥"
+                data-call="P"
+              >
+                <th scope="row">West</th>
+                <td>Passe</td>
+                <td>West passt.</td>
+              </tr>
+              <tr
+                data-hand="♠KD4 ♥AB73 ♦K95 ♣D82"
+                data-auction="1SA P 2♣ P 2♥ P 4♥ P"
+                data-call="P"
+              >
+                <th scope="row">Nord</th>
+                <td>Passe</td>
+                <td>Das Vollspiel ist erreicht.</td>
+              </tr>
+              <tr
+                data-hand="♠B107 ♥1098 ♦AB62 ♣K95"
+                data-auction="1SA P 2♣ P 2♥ P 4♥ P P"
+                data-call="P"
+              >
+                <th scope="row">Ost</th>
+                <td>Passe</td>
+                <td>
+                  Endkontrakt 4<span class="suit" data-suit="hearts">♥</span>. Alleinspieler ist
+                  Nord, weil Nord zuerst Cœur geboten hat.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="starke-eroeffnungen">Starke Eröffnungen</h3>
+        <p>
+          Eine Eröffnung auf der Einerstufe darf der Partner mit weniger als 6 Punkten passen. Mit
+          einem sehr starken Blatt wäre das ein Verlust, weil das Vollspiel dann auch ohne Hilfe des
+          Partners möglich ist. Für solche Blätter gibt es zwei künstliche Eröffnungen, auf die der
+          Partner antworten muss.
+        </p>
+
+        <h4 id="eroeffnung-2-treff">
+          Die Eröffnung 2<span class="suit" data-suit="clubs">♣</span> (Treff)
+        </h4>
+        <p>
+          2<span class="suit" data-suit="clubs">♣</span> zeigt in der Regel 20 bis 23&nbsp;FL und
+          eines dieser Blätter:
+        </p>
+        <ul>
+          <li>ein gleichmäßiges Blatt mit 22 bis 23&nbsp;FL,</li>
+          <li>
+            eine gute Oberfarbe ab sechs Karten ohne zweite lange Farbe mit 20 bis 23&nbsp;FL,
+          </li>
+          <li>eine sehr gute Fünfer-Oberfarbe mit 22 bis 23&nbsp;FL,</li>
+          <li>eine gute Unterfarbe ab sieben Karten mit 20 bis 23&nbsp;FL,</li>
+          <li>
+            beide Oberfarben sehr gut und mit je mindestens fünf Karten, dann genügen 18 bis
+            21&nbsp;F.
+          </li>
+        </ul>
+        <p>
+          Der Partner antwortet immer 2<span class="suit" data-suit="diamonds">♦</span>. Diese
+          Antwort ist ein Relais und sagt nichts über sein Blatt. Danach beschreibt der Eröffner
+          sein Blatt: 2<span class="suit" data-suit="hearts">♥</span> oder 2<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >
+          zeigt die lange Oberfarbe, 3<span class="suit" data-suit="clubs">♣</span> oder 3<span
+            class="suit"
+            data-suit="diamonds"
+            >♦</span
+          >
+          die lange Unterfarbe, 2&nbsp;SA das gleichmäßige Blatt und 3&nbsp;SA beide Oberfarben.
+        </p>
+        <p>
+          2<span class="suit" data-suit="clubs">♣</span> ist semiforcierend. Nach 2<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          oder 2<span class="suit" data-suit="spades">♠</span> darf der Antwortende mit weniger als
+          4&nbsp;FL passen. Mit Fit und 5 bis 9&nbsp;FV bietet er das Vollspiel. Mit Fit und
+          mindestens 10&nbsp;FV hebt er nur auf die Dreierstufe und lässt so Platz für die Suche
+          nach einem Schlemm.
+        </p>
+        <div class="example" data-hand="♠AKD1085 ♥A7 ♦KD3 ♣95" data-auction="" data-call="2♣">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span
+              >&nbsp;A&nbsp;K&nbsp;D&nbsp;10&nbsp;8&nbsp;5
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;7
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;D&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;9&nbsp;5</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>18&nbsp;F und 2 Längenpunkte in Pik: 20&nbsp;FL mit einer guten Sechser-Oberfarbe.</p>
+        </div>
+        <div class="example" data-hand="♠9742 ♥83 ♦B65 ♣10742" data-auction="2♣ P" data-call="2♦">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;9&nbsp;7&nbsp;4&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;6&nbsp;5
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;10&nbsp;7&nbsp;4&nbsp;2</span
+            >
+          </p>
+          <p>Bisher: Partner 2<span class="suit" data-suit="clubs">♣</span>, Gegner Passe.</p>
+          <p>
+            Die Antwort 2<span class="suit" data-suit="diamonds">♦</span> ist Pflicht, auch mit
+            1&nbsp;F.
+          </p>
+        </div>
+
+        <h4 id="eroeffnung-2-karo">
+          Die Eröffnung 2<span class="suit" data-suit="diamonds">♦</span> (Karo)
+        </h4>
+        <p>
+          2<span class="suit" data-suit="diamonds">♦</span> zeigt mindestens 24&nbsp;FL mit jeder
+          Verteilung und ist partieforcierend. Der Antwortende bietet 2<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          als Relais, meist mit einem schwachen Blatt. Ab 8&nbsp;F zeigt er sein Blatt: 2&nbsp;SA
+          mit gleichmäßiger Verteilung oder eine Fünferfarbe, die mindestens 3&nbsp;F enthält. Cœur
+          zeigt er dabei mit 3<span class="suit" data-suit="hearts">♥</span>, weil 2<span
+            class="suit"
+            data-suit="hearts"
+            >♥</span
+          >
+          das Relais ist.
+        </p>
+        <p>
+          Nach dem Relais bietet der Eröffner 2&nbsp;SA mit einem gleichmäßigen Blatt oder ohne
+          Fünferfarbe. Sonst zeigt er seine längste Farbe.
+        </p>
+        <div class="example" data-hand="♠AK7 ♥AD4 ♦AKB6 ♣KD3" data-auction="" data-call="2♦">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;K&nbsp;7
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;D&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;K&nbsp;B&nbsp;6
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;D&nbsp;3</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>26&nbsp;F: Das Blatt ist für jede andere Eröffnung zu stark.</p>
+        </div>
+
+        <h3 id="sperreroeffnungen">Sperreröffnungen</h3>
+        <p>
+          Mit einem schwachen Blatt und einer langen Farbe gewinnst du nur wenige Stiche, wenn die
+          Gegner den Kontrakt spielen. Ist deine Farbe Trumpf, gewinnst du mehr. Eine Sperreröffnung
+          nutzt das: Du eröffnest gleich auf der Zweier-, Dreier- oder Viererstufe. Den Gegnern
+          fehlt dann der Platz, um ihre Blätter in Ruhe zu beschreiben. Dein Partner erfährt mit
+          einem Gebot Länge und Stärke.
+        </p>
+        <p>
+          Die Bedingungen stehen in der Tabelle der <a href="#eroeffnungen">Eröffnungen</a>. Die
+          Eröffnungen 2<span class="suit" data-suit="hearts">♥</span> und 2<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >
+          heißen Weak Two. Wer die Stärke für eine Eröffnung auf der Einerstufe hat, eröffnet auf
+          der Einerstufe. Nur die Eröffnungen 3&nbsp;SA, 4<span class="suit" data-suit="hearts"
+            >♥</span
+          >, 4<span class="suit" data-suit="spades">♠</span>, 5<span class="suit" data-suit="clubs"
+            >♣</span
+          >
+          und 5<span class="suit" data-suit="diamonds">♦</span> gehen ihr vor.
+        </p>
+        <div class="example" data-hand="♠83 ♥KD10954 ♦B72 ♣64" data-auction="" data-call="2♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span
+              >&nbsp;K&nbsp;D&nbsp;10&nbsp;9&nbsp;5&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;7&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;6&nbsp;4</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>6&nbsp;F und eine gute Sechserfarbe in Cœur: Weak Two.</p>
+        </div>
+        <div class="example" data-hand="♠5 ♥KD108642 ♦B93 ♣72" data-auction="" data-call="3♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;5
+              <span class="suit" data-suit="hearts">♥</span
+              >&nbsp;K&nbsp;D&nbsp;10&nbsp;8&nbsp;6&nbsp;4&nbsp;2
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;9&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;7&nbsp;2</span
+            >
+          </p>
+          <p>Bisher hat niemand angesagt.</p>
+          <p>Dieselben Figuren mit sieben Cœurs: Sperreröffnung auf der Dreierstufe.</p>
+        </div>
+        <table>
+          <caption>
+            Antworten auf 2<span class="suit" data-suit="hearts">♥</span>
+            und 2<span class="suit" data-suit="spades">♠</span>
+            (Weak Two)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Blatt</th>
+              <th scope="col">Bedeutung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Passe</th>
+              <td>kein Fit oder zu wenig für ein Vollspiel</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Dreierstufe</th>
+              <td>genau drei Trümpfe, 6–14&nbsp;FV</td>
+              <td>verlängert die Sperre, keine Einladung</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Viererstufe</th>
+              <td>
+                vier Trümpfe und bis 14&nbsp;FV, oder mindestens zwei Trümpfe und ab 18&nbsp;FV
+              </td>
+              <td>Abschluss</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>mindestens zwei Trümpfe, 15–17&nbsp;FV</td>
+              <td>künstlich, fragt nach der Stärke</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>gleichmäßig, zwei Trümpfe, ab 17&nbsp;FL, Stopper in den drei anderen Farben</td>
+              <td>Abschluss</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe</th>
+              <td>höchstens ein Trumpf, ab 16&nbsp;FL, eigene gute Farbe ab sechs Karten</td>
+              <td>forcierend</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Auf die Frage 2&nbsp;SA bietet der Eröffner mit 9 bis 10&nbsp;F das Vollspiel in seiner
+          Farbe. Mit 6 bis 8&nbsp;F kehrt er auf der Dreierstufe in seine Farbe zurück.
+        </p>
+        <div class="example" data-hand="♠A74 ♥D83 ♦K652 ♣B74" data-auction="2♥ P" data-call="3♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;7&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;D&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;6&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;B&nbsp;7&nbsp;4</span
+            >
+          </p>
+          <p>Bisher: Partner 2<span class="suit" data-suit="hearts">♥</span>, Gegner Passe.</p>
+          <p>
+            Drei Trümpfe und 10&nbsp;F. Die Hebung nimmt den Gegnern weiteren Platz. Sie lädt nicht
+            zum Vollspiel ein.
+          </p>
+        </div>
+        <p>
+          Die Eröffnung 3&nbsp;SA zeigt eine stehende Unterfarbe. Der Partner passt, wenn er Stopper
+          in beiden Oberfarben und in einer Unterfarbe hat. Sonst bietet er 4<span
+            class="suit"
+            data-suit="clubs"
+            >♣</span
+          >. Der Eröffner passt darauf mit Treff und bessert mit Karo in 4<span
+            class="suit"
+            data-suit="diamonds"
+            >♦</span
+          >
+          aus.
+        </p>
+
+        <h3 id="gegenreizung">Gegenreizung und Informationskontra</h3>
+        <p>
+          Haben die Gegner eröffnet, ist deine Seite in der Gegenreizung. Ein Gebot ist jetzt
+          riskanter, weil ein Gegner schon ein starkes Blatt gezeigt hat. Forum D verlangt deshalb
+          für ein Farbgebot eine Farbe mit mindestens fünf Karten.
+        </p>
+        <table>
+          <caption>
+            Gegenreizung nach einer Eröffnung der Gegner auf der Einerstufe in Farbe
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Ansage</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Blatt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Farbe auf der Einerstufe</th>
+              <td>9–18&nbsp;FL</td>
+              <td>mindestens fünf Karten. Unter 13&nbsp;FL muss die Farbe gut sein.</td>
+            </tr>
+            <tr>
+              <th scope="row">Unterfarbe auf der Zweierstufe ohne Sprung</th>
+              <td>11–18&nbsp;FL</td>
+              <td>
+                bis 14&nbsp;FL eine gute Sechserfarbe, ab 15&nbsp;FL eine Sechserfarbe oder eine
+                gute Fünferfarbe
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                2<span class="suit" data-suit="hearts">♥</span> nach 1<span
+                  class="suit"
+                  data-suit="spades"
+                  >♠</span
+                >
+              </th>
+              <td>11–18&nbsp;FL</td>
+              <td>
+                bis 14&nbsp;FL eine gute Sechserfarbe, ab 15&nbsp;FL eine Sechserfarbe. Eine gute
+                Fünferfarbe genügt ab 13&nbsp;FL.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;SA</th>
+              <td>15–18&nbsp;FL</td>
+              <td>gleichmäßig, Stopper in der Farbe der Gegner</td>
+            </tr>
+            <tr>
+              <th scope="row">Kontra</th>
+              <td>ab 12&nbsp;F</td>
+              <td>
+                Informationskontra: höchstens zwei Karten in der Farbe der Gegner, mindestens drei
+                in jeder anderen Farbe
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Kontra</th>
+              <td>ab 19&nbsp;FL</td>
+              <td>jede Verteilung</td>
+            </tr>
+            <tr>
+              <th scope="row">Farbe im Sprung auf die Zweierstufe</th>
+              <td>6–10&nbsp;F</td>
+              <td>gute Farbe mit sechs Karten, als Sperre</td>
+            </tr>
+            <tr>
+              <th scope="row">Farbe im Sprung auf die Dreierstufe</th>
+              <td>6–10&nbsp;F</td>
+              <td>gute Farbe ab sieben Karten, als Sperre</td>
+            </tr>
+            <tr>
+              <th scope="row">Passe</th>
+              <td>–</td>
+              <td>kein anderes Gebot passt</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Dieselbe Tabelle gilt im Regelwerk „D“ für die Wiederbelebung. So heißt die Lage, in der
+          nach der Eröffnung zwei Spieler gepasst haben und du als Letzter an der Reihe bist. Passt
+          du auch, endet die Reizung.
+        </p>
+        <p>
+          Das <strong>Informationskontra</strong> ist das deutlichste Beispiel für die vereinbarte
+          Sprache. Dem Wort nach bestreitest du den Kontrakt der Gegner. Nach der Vereinbarung sagst
+          du etwas anderes: Du hast Eröffnungsstärke, bist kurz in der Farbe der Gegner und kannst
+          jede andere Farbe mitspielen. Dein Partner soll seine beste Farbe nennen.
+        </p>
+        <p>Ein Kontra, das den Kontrakt der Gegner wirklich bestreitet, heißt Strafkontra.</p>
+        <div class="example" data-hand="♠KD1074 ♥83 ♦A65 ♣742" data-auction="1♦" data-call="1♠">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;D&nbsp;10&nbsp;7&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;6&nbsp;5
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;7&nbsp;4&nbsp;2</span
+            >
+          </p>
+          <p>Bisher: Gegner 1<span class="suit" data-suit="diamonds">♦</span>.</p>
+          <p>
+            10&nbsp;FL und eine gute Fünferfarbe: Du bietest 1<span class="suit" data-suit="spades"
+              >♠</span
+            >
+            über die Eröffnung 1<span class="suit" data-suit="diamonds">♦</span>.
+          </p>
+        </div>
+        <div class="example" data-hand="♠KB5 ♥AD4 ♦K1072 ♣D93" data-auction="1♦" data-call="1SA">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;B&nbsp;5
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;D&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;K&nbsp;10&nbsp;7&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;9&nbsp;3</span
+            >
+          </p>
+          <p>Bisher: Gegner 1<span class="suit" data-suit="diamonds">♦</span>.</p>
+          <p>15&nbsp;FL, gleichmäßig, und der König stoppt die Karofarbe der Gegner: 1&nbsp;SA.</p>
+        </div>
+        <div class="example" data-hand="♠KD74 ♥8 ♦AB65 ♣K742" data-auction="1♥" data-call="X">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;D&nbsp;7&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;B&nbsp;6&nbsp;5
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;7&nbsp;4&nbsp;2</span
+            >
+          </p>
+          <p>Bisher: Gegner 1<span class="suit" data-suit="hearts">♥</span>.</p>
+          <p>
+            13&nbsp;F, ein Single in der Farbe der Gegner und vier Karten in jeder anderen Farbe:
+            Informationskontra.
+          </p>
+        </div>
+
+        <h4 id="antworten-auf-gegenreizung">Antworten auf die Gegenreizung des Partners</h4>
+        <p>
+          Dein Partner hat mit seinem Farbgebot auf der Einerstufe fünf Karten versprochen. Mit drei
+          Karten in seiner Farbe steht der Fit fest, und du zählst FV. Ohne Fit zählst du
+          Figurenpunkte.
+        </p>
+        <table>
+          <caption>
+            Antworten auf ein Farbgebot des Partners auf der Einerstufe in der Gegenreizung
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Blatt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Hebung auf die Zweierstufe</th>
+              <td>6–10&nbsp;FV</td>
+              <td>mindestens drei Trümpfe</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung im Sprung auf die Dreierstufe</th>
+              <td>8–12&nbsp;FV</td>
+              <td>mindestens vier Trümpfe, ungleichmäßig</td>
+            </tr>
+            <tr>
+              <th scope="row">Vollspiel in Partners Farbe</th>
+              <td>8–14&nbsp;FV</td>
+              <td>mindestens fünf Trümpfe, ungleichmäßig</td>
+            </tr>
+            <tr>
+              <th scope="row">Überruf</th>
+              <td>ab 11&nbsp;FV mit Fit, sonst ab 11&nbsp;F</td>
+              <td>künstlich und forcierend, für Blätter, die zu keinem anderen Gebot passen</td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;SA</th>
+              <td>8–12&nbsp;F</td>
+              <td>Stopper in der Farbe der Gegner</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>13–14&nbsp;F</td>
+              <td>Stopper in der Farbe der Gegner, einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>ab 15&nbsp;F</td>
+              <td>Stopper in der Farbe der Gegner</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe auf der Einerstufe</th>
+              <td>ab 8&nbsp;F</td>
+              <td>mindestens fünf Karten, forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe auf der Zweierstufe</th>
+              <td>8–12&nbsp;F</td>
+              <td>mindestens sechs Karten, nicht forcierend</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="example" data-hand="♠B74 ♥83 ♦A652 ♣K742" data-auction="1♦ 1♠ P" data-call="2♠">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;B&nbsp;7&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;A&nbsp;6&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;7&nbsp;4&nbsp;2</span
+            >
+          </p>
+          <p>
+            Bisher: Gegner 1<span class="suit" data-suit="diamonds">♦</span>, Partner 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >, Gegner Passe.
+          </p>
+          <p>
+            Dein Partner hat 1<span class="suit" data-suit="spades">♠</span> über die Eröffnung
+            1<span class="suit" data-suit="diamonds">♦</span> geboten. Du hast drei Piks, 8&nbsp;F
+            und 1 Punkt für das Double: 9&nbsp;FV und damit die Hebung auf 2<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >.
+          </p>
+        </div>
+
+        <h4 id="antworten-auf-informationskontra">
+          Antworten auf das Informationskontra des Partners
+        </h4>
+        <p>
+          Passt der Gegner nach dem Kontra deines Partners, darfst du nicht passen. Sonst spielen
+          die Gegner ihren kontrierten Kontrakt, und zwar in ihrer besten Farbe. Du bietest deshalb
+          auch mit null Punkten. Eine Oberfarbe mit vier Karten hat dabei Vorrang vor einer längeren
+          Unterfarbe.
+        </p>
+        <table>
+          <caption>
+            Antworten auf das Informationskontra des Partners, wenn der Gegner dazwischen passt
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Stärke</th>
+              <th scope="col">Antwort</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">bis 7&nbsp;F</th>
+              <td>die beste Farbe so niedrig wie möglich</td>
+            </tr>
+            <tr>
+              <th scope="row">8–10&nbsp;F</th>
+              <td>
+                Viererfarbe auf der Zweierstufe, Fünferfarbe auf der Dreierstufe. Mit Stopper und
+                ohne ungereizte Vierer-Oberfarbe: 1&nbsp;SA.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">11–12&nbsp;F</th>
+              <td>2&nbsp;SA mit Stopper</td>
+            </tr>
+            <tr>
+              <th scope="row">ab 11&nbsp;F</th>
+              <td>
+                Vollspiel in einer Fünfer-Oberfarbe. Ohne passendes natürliches Gebot: Überruf.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">ab 13&nbsp;F</th>
+              <td>3&nbsp;SA mit Stopper</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Bietet der Gegner nach dem Kontra selbst, bist du von der Pflicht befreit. Mit höchstens
+          4&nbsp;F passt du. Mit 5 bis 10&nbsp;F nennst du deine beste Farbe ab vier Karten, wenn du
+          dafür höchstens auf die Zweierstufe musst.
+        </p>
+        <p>
+          Nach einer Eröffnung der Gegner mit 1&nbsp;SA oder einem höheren Gebot bietet der Trainer
+          nur mit einer guten Sechserfarbe und 13 bis 18&nbsp;FL. Das ist eine eigene Festlegung des
+          Trainers.
+        </p>
+
+        <div class="example" id="beispiel-informationskontra">
+          <h4 id="beispiel-informationskontra-titel">Beispielreizung: Informationskontra</h4>
+          <table>
+            <caption>
+              Die vier Blätter
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Platz</th>
+                <th scope="col">Blatt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Nord</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;10&nbsp;7&nbsp;4
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;D&nbsp;3
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;9&nbsp;8&nbsp;2
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;7&nbsp;3</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Ost, Geber</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;B&nbsp;6
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;10&nbsp;9&nbsp;2
+                    <span class="suit" data-suit="diamonds">♦</span
+                    >&nbsp;A&nbsp;K&nbsp;10&nbsp;7&nbsp;6
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;B&nbsp;8</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Süd (du)</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;A&nbsp;D&nbsp;8&nbsp;3
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;B&nbsp;7&nbsp;4
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;5
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;10&nbsp;6&nbsp;2</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">West</th>
+                <td>
+                  <span class="hand"
+                    ><span class="suit" data-suit="spades">♠</span>&nbsp;9&nbsp;5&nbsp;2
+                    <span class="suit" data-suit="hearts">♥</span>&nbsp;8&nbsp;6&nbsp;5
+                    <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;4&nbsp;3
+                    <span class="suit" data-suit="clubs">♣</span>&nbsp;A&nbsp;9&nbsp;5&nbsp;4</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>
+              Die Reizung Schritt für Schritt
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Platz</th>
+                <th scope="col">Ansage</th>
+                <th scope="col">Erklärung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-hand="♠B6 ♥A1092 ♦AK1076 ♣B8" data-auction="" data-call="1♦">
+                <th scope="row">Ost</th>
+                <td>1<span class="suit" data-suit="diamonds">♦</span></td>
+                <td>
+                  13&nbsp;F und 1 Längenpunkt in Karo. Die längste Farbe hat fünf Karten: 1<span
+                    class="suit"
+                    data-suit="diamonds"
+                    >♦</span
+                  >.
+                </td>
+              </tr>
+              <tr data-hand="♠AD83 ♥KB74 ♦5 ♣K1062" data-auction="1♦" data-call="X">
+                <th scope="row">Süd (du)</th>
+                <td>Kontra</td>
+                <td>
+                  13&nbsp;F, ein Single in Karo, je vier Karten in den drei anderen Farben. Das
+                  Kontra bittet Nord, eine Farbe zu wählen.
+                </td>
+              </tr>
+              <tr data-hand="♠952 ♥865 ♦D43 ♣A954" data-auction="1♦ X" data-call="P">
+                <th scope="row">West</th>
+                <td>Passe</td>
+                <td>6&nbsp;F und nur drei Karos: Passe.</td>
+              </tr>
+              <tr data-hand="♠K1074 ♥D3 ♦B982 ♣D73" data-auction="1♦ X P" data-call="2♠">
+                <th scope="row">Nord</th>
+                <td>2<span class="suit" data-suit="spades">♠</span></td>
+                <td>
+                  Nord darf nicht passen. Er hat 8&nbsp;F und vier Piks. Mit 8 bis 10&nbsp;F bietet
+                  er die Viererfarbe auf der Zweierstufe. 1<span class="suit" data-suit="spades"
+                    >♠</span
+                  >
+                  hätte höchstens 7&nbsp;F gezeigt.
+                </td>
+              </tr>
+              <tr data-hand="♠B6 ♥A1092 ♦AK1076 ♣B8" data-auction="1♦ X P 2♠" data-call="P">
+                <th scope="row">Ost</th>
+                <td>Passe</td>
+                <td>Ost hat sein Blatt mit der Eröffnung beschrieben.</td>
+              </tr>
+              <tr data-hand="♠AD83 ♥KB74 ♦5 ♣K1062" data-auction="1♦ X P 2♠ P" data-call="P">
+                <th scope="row">Süd (du)</th>
+                <td>Passe</td>
+                <td>
+                  Nord hat höchstens 10&nbsp;F gezeigt. Mit den Punkten von Süd reicht das nicht für
+                  ein Vollspiel.
+                </td>
+              </tr>
+              <tr data-hand="♠952 ♥865 ♦D43 ♣A954" data-auction="1♦ X P 2♠ P P" data-call="P">
+                <th scope="row">West</th>
+                <td>Passe</td>
+                <td>
+                  Endkontrakt 2<span class="suit" data-suit="spades">♠</span>, Alleinspieler ist
+                  Nord.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="eingriff-der-gegner">Wenn die Gegner eingreifen</h3>
+        <p>
+          Hat dein Partner eröffnet und bietet der Gegner vor dir, ändern sich deine Antworten.
+          Manche Gebote sind nicht mehr möglich. Dafür stehen dir Kontra, Rekontra und der Überruf
+          zur Verfügung.
+        </p>
+
+        <h4 id="nach-farbgebot-des-gegners">Nach einem Farbgebot des Gegners</h4>
+        <p>
+          Mit Fit hebst du mit denselben Punkten wie ohne Eingriff. Neu ist der Überruf für starke
+          Blätter mit Fit.
+        </p>
+        <table>
+          <caption>
+            Antworten nach einem Farbgebot des Gegners über die Eröffnung des Partners
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Stärke</th>
+              <th scope="col">Blatt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Hebung auf die Zweierstufe</th>
+              <td>6–10&nbsp;FV</td>
+              <td>Fit</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung auf die Dreierstufe</th>
+              <td>11–12&nbsp;FV</td>
+              <td>Fit, einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">Hebung einer Oberfarbe auf die Viererstufe</th>
+              <td>13–14&nbsp;FV</td>
+              <td>Fit</td>
+            </tr>
+            <tr>
+              <th scope="row">Überruf</th>
+              <td>ab 15&nbsp;FV</td>
+              <td>Fit, partieforcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe auf der Einerstufe</th>
+              <td>ab 7&nbsp;FL</td>
+              <td>mindestens vier Karten, forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe auf der Zweierstufe</th>
+              <td>ab 11&nbsp;FL</td>
+              <td>mindestens fünf Karten, forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">neue Farbe auf der Dreierstufe</th>
+              <td>ab 13&nbsp;FL</td>
+              <td>mindestens fünf Karten, forcierend</td>
+            </tr>
+            <tr>
+              <th scope="row">Kontra</th>
+              <td>ab 7&nbsp;FL</td>
+              <td>Negativkontra, siehe unten</td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;SA</th>
+              <td>7–10&nbsp;FL</td>
+              <td>gleichmäßig, Stopper in der Farbe der Gegner</td>
+            </tr>
+            <tr>
+              <th scope="row">2&nbsp;SA</th>
+              <td>11–12&nbsp;FL</td>
+              <td>gleichmäßig, Stopper in der Farbe der Gegner, einladend</td>
+            </tr>
+            <tr>
+              <th scope="row">3&nbsp;SA</th>
+              <td>13–15&nbsp;FL</td>
+              <td>gleichmäßig, Stopper in der Farbe der Gegner</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Als Fit genügen in einer Oberfarbe drei Karten. In einer Unterfarbe brauchst du fünf
+          Karten und darfst keine ungereizte Vierer-Oberfarbe haben.
+        </p>
+        <p>
+          Oft hat der Gegner dir das Gebot weggenommen, mit dem du eine Vierer-Oberfarbe zeigen
+          wolltest. Dafür gibt es das <strong>Negativkontra</strong>. Es zeigt ab 7&nbsp;FL die
+          Oberfarbe mit vier Karten, die noch niemand geboten hat. Sind beide Oberfarben ungereizt,
+          zeigt es beide. Je höher der Gegner geboten hat, desto mehr Punkte verlangt das
+          Negativkontra.
+        </p>
+        <div class="example" data-hand="♠83 ♥KB74 ♦D52 ♣K963" data-auction="1♦ 1♠" data-call="X">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;B&nbsp;7&nbsp;4
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;9&nbsp;6&nbsp;3</span
+            >
+          </p>
+          <p>
+            Bisher: Partner 1<span class="suit" data-suit="diamonds">♦</span>, Gegner 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >.
+          </p>
+          <p>
+            Dein Partner hat 1<span class="suit" data-suit="diamonds">♦</span> eröffnet, der Gegner
+            hat 1<span class="suit" data-suit="spades">♠</span> geboten. Für 2<span
+              class="suit"
+              data-suit="hearts"
+              >♥</span
+            >
+            fehlen dir die fünfte Karte und die 11&nbsp;FL. Das Negativkontra zeigt die vier Cœurs.
+          </p>
+        </div>
+        <div class="example" data-hand="♠83 ♥KB7 ♦D52 ♣K9632" data-auction="1♥ 1♠" data-call="3♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;B&nbsp;7
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;9&nbsp;6&nbsp;3&nbsp;2</span
+            >
+          </p>
+          <p>
+            Bisher: Partner 1<span class="suit" data-suit="hearts">♥</span>, Gegner 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >.
+          </p>
+          <p>
+            Drei Cœurs, 9&nbsp;F, 1 Punkt für das Double und 1 Längenpunkt in Treff: 11&nbsp;FV. Du
+            lädst wie ohne Eingriff mit 3<span class="suit" data-suit="hearts">♥</span> ein.
+          </p>
+        </div>
+
+        <h4 id="nach-informationskontra-des-gegners">Nach einem Informationskontra des Gegners</h4>
+        <p>
+          Ab 10&nbsp;F bietest du Rekontra und zeigst damit, dass deine Seite die Mehrheit der
+          Punkte hält. Mit Fit und 6 bis 10&nbsp;FV hebst du wie ohne Eingriff. Eine neue Farbe auf
+          der Einerstufe zeigt mindestens vier Karten und 7&nbsp;FL und ist forcierend. Mit einem
+          gleichmäßigen Blatt und 7 bis 10&nbsp;FL bietest du 1&nbsp;SA.
+        </p>
+        <div class="example" data-hand="♠K3 ♥D72 ♦B852 ♣K963" data-auction="1♥ X" data-call="2♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;D&nbsp;7&nbsp;2
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;B&nbsp;8&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;9&nbsp;6&nbsp;3</span
+            >
+          </p>
+          <p>Bisher: Partner 1<span class="suit" data-suit="hearts">♥</span>, Gegner Kontra.</p>
+          <p>
+            Drei Cœurs, 9&nbsp;F und 1 Punkt für das Double: 10&nbsp;FV. Für Rekontra fehlt
+            1&nbsp;F, also hebst du auf 2<span class="suit" data-suit="hearts">♥</span>.
+          </p>
+        </div>
+
+        <h4 id="nach-sa-gebot-des-gegners">
+          Nach 1&nbsp;SA des Gegners und nach einem Eingriff über 1&nbsp;SA
+        </h4>
+        <p>
+          Bietet der Gegner nach der Eröffnung deines Partners 1&nbsp;SA, bietest du ab 9&nbsp;F
+          Kontra. Das ist ein Strafkontra. Mit 5 bis 8&nbsp;F und einer Sechserfarbe oder einer sehr
+          guten Fünferfarbe bietest du diese Farbe.
+        </p>
+        <p>
+          Hat dein Partner 1&nbsp;SA eröffnet und bietet der Gegner eine Farbe auf der Zweierstufe,
+          bleiben Stayman und Transfer so weit wie möglich erhalten. Hat der Gegner genau das Gebot
+          belegt, das du für Stayman oder einen Transfer brauchst, tritt Kontra an seine Stelle. Nur
+          das Kontra auf 2<span class="suit" data-suit="spades">♠</span> ist ein Strafkontra.
+        </p>
+
+        <h4 id="wiederbelebung-durch-den-eroeffner">Der Eröffner nach einem Eingriff</h4>
+        <p>
+          Hat der Gegner links vom Eröffner eine Farbe geboten und haben danach beide anderen
+          Spieler gepasst, darf der Eröffner die Reizung offen halten. Mit höchstens einer Karte in
+          der Farbe der Gegner und drei Karten in jeder anderen Farbe bietet er Kontra. Sonst
+          wiederholt er eine gute Sechserfarbe oder zeigt als Zweifärber seine zweite Farbe. In
+          allen anderen Fällen passt er.
+        </p>
+
+        <h3 id="schlemm-und-assfrage">Schlemm und Assfrage</h3>
+        <p>
+          Für einen Kleinschlemm darf die Seite höchstens einen Stich abgeben. Punkte allein sichern
+          das nicht, denn zwei fehlende Asse kosten sofort zwei Stiche. Vor dem Schlemm fragt
+          deshalb ein Partner mit 4&nbsp;SA nach den Schlüsselkarten. Schlüsselkarten sind die vier
+          Asse und der König der Trumpffarbe.
+        </p>
+        <table>
+          <caption>
+            Antworten auf die Assfrage 4&nbsp;SA
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Antwort</th>
+              <th scope="col">Schlüsselkarten</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">5<span class="suit" data-suit="clubs">♣</span></th>
+              <td>keine oder drei</td>
+            </tr>
+            <tr>
+              <th scope="row">5<span class="suit" data-suit="diamonds">♦</span></th>
+              <td>eine oder vier</td>
+            </tr>
+            <tr>
+              <th scope="row">5<span class="suit" data-suit="hearts">♥</span></th>
+              <td>zwei, ohne die Dame der Trumpffarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">5<span class="suit" data-suit="spades">♠</span></th>
+              <td>zwei, mit der Dame der Trumpffarbe</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Der Trainer stellt die Assfrage, wenn ein Fit feststeht und beide Blätter zusammen
+          mindestens 33 Punkte haben. Fehlt höchstens eine Schlüsselkarte, bietet er den Schlemm.
+          Fehlen zwei, bleibt er auf der Fünferstufe in der Trumpffarbe.
+        </p>
+        <p>
+          Direkt nach einer Eröffnung in Sans-Atout ist 4&nbsp;SA keine Assfrage. Das Gebot lädt
+          dann zu 6&nbsp;SA ein.
+        </p>
+
+        <h3 id="was-d-plus-aendert">Was „D plus“ ändert</h3>
+        <p>
+          FORUM D PLUS 2015 baut auf Forum D auf und verfeinert vor allem die Reizung gegen die
+          Gegner. Stand Dezember 2026 enthält der Trainer aus „D plus“ nur die Regeln für die
+          Gegenreizung und für den Eingriff der Gegner. Eröffnungen, Antworten ohne Eingriff,
+          Wiedergebote, Stayman, Transfer und die starken Eröffnungen sind in beiden Regelwerken
+          gleich.
+        </p>
+        <table>
+          <caption>
+            Unterschiede zwischen „D“ und „D plus“ im Trainer, Stand Dezember 2026
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Lage</th>
+              <th scope="col">„D“</th>
+              <th scope="col">„D plus“</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Farbgebot auf der Einerstufe als Gegenreizung</th>
+              <td>9–18&nbsp;FL, unter 13&nbsp;FL nur mit guter Farbe</td>
+              <td>9–18&nbsp;FL, die Güte der Farbe spielt keine Rolle</td>
+            </tr>
+            <tr>
+              <th scope="row">Unterfarbe auf der Zweierstufe als Gegenreizung</th>
+              <td>bis 14&nbsp;FL nur mit guter Sechserfarbe</td>
+              <td>11–18&nbsp;FL mit Sechserfarbe oder sehr guter Fünferfarbe</td>
+            </tr>
+            <tr>
+              <th scope="row">Informationskontra</th>
+              <td>ab 12&nbsp;F</td>
+              <td>ab 13&nbsp;FL oder ab 12&nbsp;F</td>
+            </tr>
+            <tr>
+              <th scope="row">Wiederbelebung nach Eröffnung und zweimal Passe</th>
+              <td>wie die Gegenreizung direkt nach der Eröffnung</td>
+              <td>
+                eigene, leichtere Regeln: Farbe mit 8–16&nbsp;FL, 1&nbsp;SA mit 11–14&nbsp;FL,
+                Kontra ab 8&nbsp;F mit passender Verteilung oder ab 17&nbsp;FL
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                neue Farbe auf der Einerstufe als Antwort auf Partners Gegenreizung
+              </th>
+              <td>mindestens fünf Karten</td>
+              <td>mindestens vier Karten</td>
+            </tr>
+            <tr>
+              <th scope="row">Oberfarbfit nach einem Farbgebot des Gegners, ab 11&nbsp;FV</th>
+              <td>Hebung auf die Dreierstufe oder ins Vollspiel</td>
+              <td>
+                Überruf. Nur mit vier Trümpfen, 13–14&nbsp;FV und höchstens 9&nbsp;F: Vollspiel im
+                Sprung.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Hebung im Sprung auf die Dreierstufe nach einem Farbgebot des Gegners
+              </th>
+              <td>11–12&nbsp;FV, einladend</td>
+              <td>vier Trümpfe und 8–10&nbsp;FV, keine Einladung</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Oberfarbfit mit vier Trümpfen nach einem Informationskontra des Gegners
+              </th>
+              <td>Hebung nur mit 6–10&nbsp;FV</td>
+              <td>
+                2&nbsp;SA mit 11–12&nbsp;FV, 3&nbsp;SA mit 13–15&nbsp;FV, beide künstlich. Hebung im
+                Sprung mit 8–10&nbsp;FV.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Farbgebot des Gegners über Partners 1&nbsp;SA, außer 2<span
+                  class="suit"
+                  data-suit="clubs"
+                  >♣</span
+                >
+              </th>
+              <td>Kontra ersetzt Stayman oder Transfer</td>
+              <td>
+                Negativkontra ab 6&nbsp;FL mit Vierer-Oberfarbe. Eine Fünferfarbe auf der
+                Zweierstufe will mit 5–8&nbsp;FL spielen.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;SA des Gegners über die Eröffnung des Partners</th>
+              <td>Kontra ab 9&nbsp;F, sonst eine lange Farbe oder Passe</td>
+              <td>
+                zusätzlich Hebungen mit höchstens 8&nbsp;F: auf die Zweierstufe mit 6–10&nbsp;FV,
+                auf die Dreierstufe mit 11–12&nbsp;FV
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Dazu kommen kleinere Änderungen bei den Hebungen in der Gegenreizung und bei Unterfarben.
+        </p>
+        <div class="example" data-hand="♠D8742 ♥K5 ♦863 ♣KB4" data-auction="1♦" data-call="P">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;8&nbsp;7&nbsp;4&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;5
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;8&nbsp;6&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;B&nbsp;4</span
+            >
+          </p>
+          <p>Bisher: Gegner 1<span class="suit" data-suit="diamonds">♦</span>.</p>
+          <p>Regelwerk „D“: 9&nbsp;FL und fünf Piks, aber die Farbe ist nicht gut. Du passt.</p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠D8742 ♥K5 ♦863 ♣KB4"
+          data-auction="1♦"
+          data-call="1♠"
+          data-rules="D+"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;D&nbsp;8&nbsp;7&nbsp;4&nbsp;2
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;5
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;8&nbsp;6&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;B&nbsp;4</span
+            >
+          </p>
+          <p>Bisher: Gegner 1<span class="suit" data-suit="diamonds">♦</span>.</p>
+          <p>
+            Regelwerk „D plus“: Mit demselben Blatt bietest du 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >, weil die Güte der Farbe hier nicht zählt.
+          </p>
+        </div>
+        <div class="example" data-hand="♠K94 ♥AB5 ♦D873 ♣D62" data-auction="1♥ P P" data-call="P">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;9&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;B&nbsp;5
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;8&nbsp;7&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;6&nbsp;2</span
+            >
+          </p>
+          <p>
+            Bisher: Gegner 1<span class="suit" data-suit="hearts">♥</span>, Partner Passe, Gegner
+            Passe.
+          </p>
+          <p>
+            Regelwerk „D“: Für 1&nbsp;SA fehlen 3&nbsp;FL und für das Kontra die Kürze in Cœur. Du
+            passt, und die Gegner spielen 1<span class="suit" data-suit="hearts">♥</span>.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠K94 ♥AB5 ♦D873 ♣D62"
+          data-auction="1♥ P P"
+          data-call="1SA"
+          data-rules="D+"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;K&nbsp;9&nbsp;4
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;A&nbsp;B&nbsp;5
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;8&nbsp;7&nbsp;3
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;D&nbsp;6&nbsp;2</span
+            >
+          </p>
+          <p>
+            Bisher: Gegner 1<span class="suit" data-suit="hearts">♥</span>, Partner Passe, Gegner
+            Passe.
+          </p>
+          <p>
+            Regelwerk „D plus“: In der Wiederbelebung zeigt 1&nbsp;SA nur 11 bis 14&nbsp;FL. Mit
+            12&nbsp;FL und Stopper in Cœur bietest du es.
+          </p>
+        </div>
+        <div class="example" data-hand="♠83 ♥KB72 ♦D52 ♣K963" data-auction="1♥ 1♠" data-call="3♥">
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;B&nbsp;7&nbsp;2
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;9&nbsp;6&nbsp;3</span
+            >
+          </p>
+          <p>
+            Bisher: Partner 1<span class="suit" data-suit="hearts">♥</span>, Gegner 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >.
+          </p>
+          <p>
+            Regelwerk „D“: Vier Cœurs, 9&nbsp;F, 1 Punkt für das Double und 2 Punkte für den neunten
+            Trumpf, also 12&nbsp;FV. Du lädst mit 3<span class="suit" data-suit="hearts">♥</span>
+            ein.
+          </p>
+        </div>
+        <div
+          class="example"
+          data-hand="♠83 ♥KB72 ♦D52 ♣K963"
+          data-auction="1♥ 1♠"
+          data-call="2♠"
+          data-rules="D+"
+        >
+          <p>
+            <span class="hand"
+              ><span class="suit" data-suit="spades">♠</span>&nbsp;8&nbsp;3
+              <span class="suit" data-suit="hearts">♥</span>&nbsp;K&nbsp;B&nbsp;7&nbsp;2
+              <span class="suit" data-suit="diamonds">♦</span>&nbsp;D&nbsp;5&nbsp;2
+              <span class="suit" data-suit="clubs">♣</span>&nbsp;K&nbsp;9&nbsp;6&nbsp;3</span
+            >
+          </p>
+          <p>
+            Bisher: Partner 1<span class="suit" data-suit="hearts">♥</span>, Gegner 1<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >.
+          </p>
+          <p>
+            Regelwerk „D plus“: Mit Fit und mindestens 11&nbsp;FV bietest du den Überruf 2<span
+              class="suit"
+              data-suit="spades"
+              >♠</span
+            >. Die Hebung auf 3<span class="suit" data-suit="hearts">♥</span> wäre hier ein
+            schwaches Gebot.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="wie-funktioniert-der-reiztrainer">Wie funktioniert der Reiztrainer</h2>
+
+        <h3 id="eine-runde">Eine Runde von Anfang bis Ende</h3>
+        <p>
+          Der Trainer teilt in jeder Runde alle 52 Karten aus. Du sitzt immer auf Süd und siehst
+          zunächst nur dein Blatt. Nord ist dein Partner, Ost und West sind die Gegner. Alle drei
+          sagen genau nach den Regeln an.
+        </p>
+        <p>
+          Oben links steht die Nummer der Runde. Am Tisch markiert das Wort „Geber“ den Spieler, der
+          zuerst ansagt. Aufgaben und Erklärungen stehen in einem weißen Feld. Auf einem breiten
+          Bildschirm liegt es rechts neben dem Tisch, auf dem Handy unter deinem Blatt.
+        </p>
+
+        <h4 id="blatt-bewerten">Blatt bewerten</h4>
+        <p>
+          Jede Runde beginnt mit der Aufgabe „Bewerte dein Blatt“. Du stellst sechs Werte ein:
+          „Figurenpunkte (F)“, „Mit Längenpunkten (FL)“ und unter „Verteilung“ die Zahl der Karten
+          in jeder Farbe. Die Knöpfe mit Minus und Plus ändern einen Wert um eins. Hältst du einen
+          Knopf gedrückt, zählt er weiter.
+        </p>
+        <p>
+          Die vier Farben stehen dort in der Folge Pik, Cœur, Treff, Karo. In derselben Folge liegen
+          die Karten in deinem Blatt, damit sich schwarze und rote Farben abwechseln.
+        </p>
+        <p>
+          Der Knopf „Prüfen“ ist gesperrt, solange die vier Farben zusammen nicht 13 Karten ergeben.
+          Nach „Prüfen“ zeigt der Trainer „Richtig“ oder „Nicht ganz“ und darunter die richtigen
+          Werte. Für jede Farbe steht dort, wie viele Figurenpunkte, Karten und Längenpunkte sie
+          beiträgt. Als richtig zählt die Bewertung nur, wenn alle sechs Werte stimmen.
+        </p>
+        <p>
+          „Lösung anzeigen“ zeigt die richtigen Werte, ohne dass du etwas einstellst. „Weiter“
+          startet die Reizung. Von da an steht die Bewertung klein unter deinem Blatt, zum Beispiel
+          „13&nbsp;F · 15&nbsp;FL · 6-3-2-2“.
+        </p>
+
+        <h4 id="bieten">Bieten</h4>
+        <p>
+          Die anderen Spieler sagen der Reihe nach an. Jede Ansage erscheint neben dem Namen des
+          Spielers. Ein Strich neben dem Namen bedeutet, dass der Spieler noch nicht an der Reihe
+          war.
+        </p>
+        <p>
+          Bist du an der Reihe, steht in der Mitte des Tischs „Du bist dran“, und unter deinem Blatt
+          erscheint die Bietbox. Für ein Gebot wählst du zuerst die Stufe von 1 bis 7 und dann die
+          Farbe oder „SA“. Ein zweiter Druck auf die Stufe nimmt die Wahl zurück. „Passe“, „Kontra“
+          und „Rekontra“ wählst du ohne Stufe. Ansagen, die nach den Bridgeregeln gerade nicht
+          erlaubt sind, sind grau.
+        </p>
+        <p>
+          Sofort nach deiner Ansage zeigt der Trainer sein Urteil. Bei „Richtig“ nennt er die Regel
+          hinter der Ansage. Bei „Nicht ganz“ zeigt er deine Ansage durchgestrichen und darunter die
+          richtige Ansage mit ihrer Regel. Ein weiterer Satz sagt, warum deine Ansage nicht zum
+          Blatt passt. Der Knopf zum Fortfahren heißt dann zum Beispiel „Weiter mit 1<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >“.
+        </p>
+        <p>
+          „Antwort anzeigen“ in der Bietbox zeigt die richtige Ansage, ohne dass du bietest. Der
+          Trainer nennt deine Ansage in seinen Texten „Gebot“, auch wenn du passt oder kontrierst.
+        </p>
+
+        <h4 id="quiz">Quiz zu den Ansagen der anderen</h4>
+        <p>
+          Bevor du an die Reihe kommst und bevor die Runde endet, fragt der Trainer nach den Ansagen
+          der anderen Spieler, zum Beispiel: „Was zeigt Nord mit 2<span
+            class="suit"
+            data-suit="spades"
+            >♠</span
+          >?“ Darunter stehen bis zu fünf Aussagen wie „Hat mindestens 3 Piks“ oder „Der Partner
+          darf nicht passen“. Kreuze jede Aussage an, die aus der Ansage sicher folgt. Eine Aussage,
+          die nur möglich ist, bleibt leer. Meist treffen mehrere Aussagen zu. „OK“ wertet aus,
+          „Lösung anzeigen“ zeigt die Antwort sofort.
+        </p>
+        <p>
+          Maßstab ist die Vereinbarung. Das wirkliche Blatt des Spielers kennst du erst am Ende der
+          Runde. Hebt Nord zum Beispiel auf 2<span class="suit" data-suit="spades">♠</span>, sind
+          drei Piks sicher. Vier Piks sind möglich, aber die Ansage verspricht sie nicht.
+        </p>
+        <p>
+          Nach der Auswertung steht bei jeder Aussage „trifft zu“ oder „nicht sicher“ und darunter
+          die Begründung. Davor steht das Urteil über deine Antwort:
+        </p>
+        <ul>
+          <li>
+            „Richtig“: Du hast eine zutreffende Aussage angekreuzt oder eine unsichere leer
+            gelassen.
+          </li>
+          <li>„Verpasst“: Die Aussage trifft zu, und du hast sie nicht angekreuzt.</li>
+          <li>„Falsch“: Du hast eine Aussage angekreuzt, die nicht sicher ist.</li>
+        </ul>
+        <p>Gelöst ist ein Quiz nur, wenn jede Aussage das Urteil „Richtig“ trägt.</p>
+        <p>
+          Zu deinen eigenen Ansagen gibt es kein Quiz. Bei den anderen Spielern fragt der Trainer
+          nach jedem Gebot, Kontra und Rekontra. Nach einem Passe fragt er nur, wenn es das erste
+          Passe dieses Spielers seit der Eröffnung ist. Folgt aus einer Ansage nichts sicher,
+          entfällt die Frage.
+        </p>
+
+        <h4 id="rundenende">Rundenende</h4>
+        <p>
+          Nach der letzten Ansage deckt der Trainer alle vier Blätter auf. Im Feld steht der
+          Endkontrakt, zum Beispiel „Endkontrakt 4<span class="suit" data-suit="spades">♠</span>“,
+          und darunter der Alleinspieler. Haben alle vier Spieler gepasst, steht dort
+          „Durchgepasst“. Es folgen der nächste Geber und die Kennung der Runde. „Nächste Runde“
+          teilt neu aus. Der Geber wechselt mit jeder Runde im Uhrzeigersinn.
+        </p>
+
+        <h4 id="spieler-antippen">Spieler antippen</h4>
+        <p>
+          Am Rundenende steht unter jedem Blatt ein Knopf, zum Beispiel „Nord: Gebote erklären“. Er
+          zeigt Punkte und Verteilung dieses Spielers und zu jeder seiner Ansagen die Regel. Oft
+          folgt eine Zeile, die mit „Nicht“ beginnt. Sie nennt die naheliegendste andere Ansage und
+          sagt, warum sie nicht passt.
+        </p>
+        <p>
+          Bei Süd steht zusätzlich „Dein Gebot war …“, wenn du in der Runde anders angesagt hast.
+          „Zurück zum Ergebnis“ führt wieder zum Endkontrakt.
+        </p>
+
+        <h3 id="die-richtige-ansage-zaehlt">Warum immer die richtige Ansage weiterzählt</h3>
+        <p>
+          Hast du anders angesagt, als die Regel verlangt, legt der Trainer trotzdem die richtige
+          Ansage auf den Tisch und reizt von dort weiter. Die anderen Spieler deuten deine Ansage
+          nämlich nach Forum D. Nach einer falschen Ansage würden sie ein Blatt annehmen, das du
+          nicht hast. Alle weiteren Ansagen und Erklärungen der Runde wären dann für das Üben
+          wertlos.
+        </p>
+        <p>
+          Diese Festlegung hat eine zweite Folge. Die ganze Reizung einer Runde steht fest, sobald
+          Regelwerk, Geber und Karten feststehen. Deshalb kannst du jede Runde über ihre
+          <a href="#kennung-einer-runde">Kennung</a> wiederholen und bekommst dieselben Ansagen und
+          dieselben Fragen.
+        </p>
+        <p>
+          Dein Fehler geht dabei nicht verloren. Er zählt im Lernstand, und am Rundenende steht er
+          in der Erklärung zu Süd.
+        </p>
+
+        <h3 id="stufe-1-und-stufe-2">Stufe 1 und Stufe 2</h3>
+        <p>
+          Die Knöpfe „Stufe 1“ und „Stufe 2“ in der Kopfzeile legen fest, wie lange die Ansagen am
+          Tisch sichtbar bleiben. Mit der Stufe eines Gebots haben sie nichts zu tun.
+        </p>
+        <p>
+          In Stufe 1 bleiben alle Ansagen stehen. In Stufe 2 steht nur die letzte Ansage am Tisch,
+          und sie verschwindet nach zweieinhalb Sekunden. Bei einem Spieler, der schon angesagt hat,
+          stehen dann drei Punkte. Du musst dir die Reizung also merken wie an einem echten
+          Bridgetisch. Die anderen Spieler sagen in Stufe 2 langsamer an, damit du jede Ansage lesen
+          kannst.
+        </p>
+        <p>
+          Am Rundenende sind auch in Stufe 2 alle Ansagen sichtbar. Ein Wechsel der Stufe wirkt
+          sofort.
+        </p>
+
+        <h3 id="d-und-d-plus">„D“ und „D plus“</h3>
+        <p>
+          Die Knöpfe „D“ und „D plus“ in der Kopfzeile wählen das Regelwerk. „D“ folgt FORUM D 2012,
+          „D plus“ nimmt die Regeln aus FORUM D PLUS 2015 hinzu. Ein Wechsel gilt erst ab der
+          nächsten Runde, weil die Reizung der laufenden Runde schon feststeht. Bis dahin steht über
+          dem Tisch ein Hinweis, zum Beispiel „D plus gilt ab der nächsten Runde.“
+        </p>
+        <p class="note">
+          Stand Dezember 2026 enthält „D plus“ im Trainer nur die Regeln für die Gegenreizung und
+          für den Eingriff der Gegner. Alle anderen Ansagen sind in beiden Regelwerken gleich. Die
+          Unterschiede stehen im Abschnitt <a href="#was-d-plus-aendert">Was „D plus“ ändert</a>.
+        </p>
+
+        <h3 id="aufgabenauswahl">Welche Runden der Trainer auswählt</h3>
+        <p>
+          In zufällig verteilten Karten kommen manche Lagen selten vor, und in vielen Runden passt
+          Süd nur. Der Trainer wählt die Runden deshalb in der Voreinstellung gezielt aus. Im Menü
+          heißt sie unter „Aufgaben“ „gezielt: was schwerfällt, öfter“.
+        </p>
+        <p>
+          Vor jeder Runde teilt der Trainer dann 24 Runden zur Probe aus und sieht nach, welche
+          Arten von Aufgaben Süd darin bekommt. Eine Runde wählt er umso eher, je öfter du eine
+          ihrer Aufgaben falsch gelöst hast und je seltener du sie bisher gesehen hast. Runden, in
+          denen Süd nur passt, wählt er seltener. Ausgeschlossen ist keine Runde.
+        </p>
+        <p>
+          Mit „rein zufällig“ nimmt der Trainer die erste zufällige Runde, ohne auf deinen Lernstand
+          zu sehen.
+        </p>
+
+        <h3 id="menue-und-einstellungen">Menü und Einstellungen</h3>
+        <p>
+          Der Knopf mit den drei Strichen oben rechts öffnet das Menü. „Schließen“ oder die Taste
+          <kbd>Esc</kbd> schließt es wieder. Jede Einstellung bleibt auf diesem Gerät gespeichert.
+        </p>
+        <table>
+          <caption>
+            Einstellungen im Menü
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Einstellung</th>
+              <th scope="col">Auswahl</th>
+              <th scope="col">Wirkung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Quiz zu Ansagen</th>
+              <td>„von allen Spielern“ (Voreinstellung), „nur vom Partner“, „aus“</td>
+              <td>
+                legt fest, zu wessen Ansagen der Trainer Fragen stellt. Mit „nur vom Partner“ fragt
+                er nur nach den Ansagen von Nord.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Aufgaben</th>
+              <td>„gezielt: was schwerfällt, öfter“ (Voreinstellung), „rein zufällig“</td>
+              <td>bestimmt, wie der Trainer die nächste Runde auswählt.</td>
+            </tr>
+            <tr>
+              <th scope="row">Kartenfarben</th>
+              <td>„zwei“ (Voreinstellung), „vier“</td>
+              <td>
+                Mit „zwei“ sind Pik und Treff schwarz, Cœur und Karo rot. Mit „vier“ ist Karo blau
+                und Treff grün, damit sich die Farben leichter unterscheiden lassen.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Installationshinweis</th>
+              <td>„an“ (Voreinstellung), „aus“</td>
+              <td>
+                Mit „an“ weist der Trainer am Rundenende gelegentlich darauf hin, dass er sich
+                installieren lässt.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Weiter enthält das Menü:</p>
+        <ul>
+          <li>„Als App installieren“, wenn dein Browser die Installation anbietet,</li>
+          <li>„Benutzerhandbuch“ öffnet dieses Handbuch in einem neuen Fenster,</li>
+          <li>„Einführung“ zeigt den kurzen Text vom ersten Start noch einmal,</li>
+          <li>den <a href="#lernstand">Lernstand</a>,</li>
+          <li>
+            unter „Runde“ die <a href="#kennung-einer-runde">Kennung</a> der laufenden Runde und das
+            Feld für eine andere Kennung,
+          </li>
+          <li>unter „Über“ die Grundlage der Regeln.</li>
+        </ul>
+
+        <h3 id="lernstand">Lernstand</h3>
+        <p>
+          Der Lernstand im Menü zählt für jede Art von Aufgabe, wie oft der Trainer sie gestellt hat
+          und wie oft du sie richtig gelöst hast. Hast du dir die Lösung anzeigen lassen, zählt die
+          Aufgabe als gestellt und nicht als richtig. Die Tabelle zeigt nur Arten, die schon
+          vorgekommen sind.
+        </p>
+        <table>
+          <caption>
+            Zeilen des Lernstands
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Zeile</th>
+              <th scope="col">Was sie zählt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Blatt bewerten</th>
+              <td>die Bewertung am Anfang jeder Runde</td>
+            </tr>
+            <tr>
+              <th scope="row">Ansagen deuten</th>
+              <td>alle Quizfragen</td>
+            </tr>
+            <tr>
+              <th scope="row">Eröffnen</th>
+              <td>deine Eröffnung und dein Passe, solange noch niemand eröffnet hat</td>
+            </tr>
+            <tr>
+              <th scope="row">Antworten</th>
+              <td>deine erste Antwort auf eine Farberöffnung des Partners</td>
+            </tr>
+            <tr>
+              <th scope="row">Zweites Gebot des Eröffners, Zweites Gebot des Antwortenden</th>
+              <td>dein zweites Gebot in der jeweiligen Rolle</td>
+            </tr>
+            <tr>
+              <th scope="row">Nach Sans-Atout-Eröffnung</th>
+              <td>Antworten auf 1&nbsp;SA und 2&nbsp;SA, Stayman und Transfer</td>
+            </tr>
+            <tr>
+              <th scope="row">Nach starker Eröffnung, Nach Weak Two, Nach 3-SA-Eröffnung</th>
+              <td>Ansagen nach diesen Eröffnungen</td>
+            </tr>
+            <tr>
+              <th scope="row">Schlemm</th>
+              <td>die Assfrage, die Antworten darauf und spätere Schlemmgebote</td>
+            </tr>
+            <tr>
+              <th scope="row">Gegenreizung, Antwort auf Gegenreizung, Antwort auf Kontra</th>
+              <td>Ansagen nach einer Eröffnung der Gegner</td>
+            </tr>
+            <tr>
+              <th scope="row">Nach Einmischung der Gegner</th>
+              <td>Ansagen, nachdem die Gegner in die Reizung deiner Seite eingegriffen haben</td>
+            </tr>
+            <tr>
+              <th scope="row">Spätere Reizrunden</th>
+              <td>Ansagen, für die der Trainer seine eigenen Festlegungen anwendet</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          „Lernstand zurücksetzen“ fragt nach: „Wirklich alle Ergebnisse löschen?“ Mit „Ja, löschen“
+          sind alle Zahlen gelöscht, und die gezielte Auswahl beginnt von vorn. „Abbrechen“ lässt
+          den Lernstand unverändert.
+        </p>
+
+        <h3 id="kennung-einer-runde">Kennung einer Runde</h3>
+        <p>Jede Runde hat eine Kennung, zum Beispiel D-N-5012. Sie besteht aus drei Angaben:</p>
+        <ul>
+          <li>dem Regelwerk: D für „D“, P für „D plus“,</li>
+          <li>dem Geber: N, O, S oder W,</li>
+          <li>der Nummer der Kartenverteilung.</li>
+        </ul>
+        <p>
+          Dieselbe Kennung ergibt dieselben Karten, dieselbe Reizung und dieselben Quizfragen. Du
+          kannst eine Runde also wiederholen oder die Kennung einer anderen Person geben, die dann
+          dieselbe Runde übt.
+        </p>
+        <p>
+          Die Kennung der laufenden Runde steht im Menü unter „Runde“ und am Rundenende. Um eine
+          bestimmte Runde zu beginnen, tippst du ihre Kennung in das Feld „Runde mit Kennung neu
+          beginnen“ und drückst „Beginnen“. Die laufende Runde bricht dabei ab. Groß- und
+          Kleinschreibung spielen keine Rolle. Hat die Eingabe eine falsche Form, meldet der
+          Trainer: „Die Kennung hat die Form D-N-12345.“
+        </p>
+        <p>
+          Ändert eine neue Version des Trainers eine Regel, kann dieselbe Kennung danach eine andere
+          Reizung ergeben.
+        </p>
+
+        <h3 id="tastatur">Tastatur</h3>
+        <p>
+          An einem Gerät mit Tastatur lässt sich der Trainer ohne Maus bedienen. Solange das Menü
+          oder die Einführung offen ist, wirken die Tasten der Tabelle nicht.
+        </p>
+        <table>
+          <caption>
+            Tasten des Trainers
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Wann</th>
+              <th scope="col">Taste</th>
+              <th scope="col">Wirkung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">immer</th>
+              <td><kbd>Enter</kbd></td>
+              <td>
+                drückt den grünen Knopf des Felds, zum Beispiel „Prüfen“, „OK“, „Weiter“ oder
+                „Nächste Runde“
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">immer</th>
+              <td><kbd>M</kbd></td>
+              <td>öffnet das Menü</td>
+            </tr>
+            <tr>
+              <th scope="row">Blatt bewerten</th>
+              <td><kbd>↑</kbd> und <kbd>↓</kbd></td>
+              <td>
+                ändern den Wert, in dessen Feld du gerade stehst. Mit <kbd>Tab</kbd> wechselst du
+                das Feld.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Blatt bewerten, Quiz</th>
+              <td><kbd>L</kbd></td>
+              <td>„Lösung anzeigen“</td>
+            </tr>
+            <tr>
+              <th scope="row">Bieten</th>
+              <td><kbd>1</kbd> bis <kbd>7</kbd></td>
+              <td>wählt die Stufe</td>
+            </tr>
+            <tr>
+              <th scope="row">Bieten</th>
+              <td><kbd>T</kbd>, <kbd>K</kbd>, <kbd>C</kbd>, <kbd>P</kbd>, <kbd>S</kbd></td>
+              <td>bietet Treff, Karo, Cœur, Pik oder Sans-Atout auf der gewählten Stufe</td>
+            </tr>
+            <tr>
+              <th scope="row">Bieten</th>
+              <td><kbd>0</kbd>, <kbd>X</kbd>, <kbd>R</kbd></td>
+              <td>Passe, Kontra, Rekontra</td>
+            </tr>
+            <tr>
+              <th scope="row">Bieten</th>
+              <td><kbd>A</kbd></td>
+              <td>„Antwort anzeigen“</td>
+            </tr>
+            <tr>
+              <th scope="row">Quiz</th>
+              <td><kbd>1</kbd> bis <kbd>5</kbd></td>
+              <td>kreuzt die Aussage mit dieser Nummer an oder nimmt das Kreuz weg</td>
+            </tr>
+            <tr>
+              <th scope="row">Rundenende</th>
+              <td><kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd>, <kbd>W</kbd></td>
+              <td>erklärt die Ansagen von Nord, Ost, Süd oder West</td>
+            </tr>
+            <tr>
+              <th scope="row">Rundenende</th>
+              <td><kbd>Esc</kbd></td>
+              <td>„Zurück zum Ergebnis“</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 id="installation-und-offline-betrieb">Installation und Betrieb ohne Internet</h3>
+        <p>
+          Der Trainer läuft im Browser und braucht keine Installation. Nach dem ersten Aufruf
+          speichert der Browser alle Teile des Trainers auf dem Gerät. Danach kannst du auch ohne
+          Internetverbindung üben.
+        </p>
+        <p>
+          Wenn du den Trainer installierst, startet er wie eine App mit eigenem Symbol und in einem
+          eigenen Fenster. Der Weg hängt vom Gerät ab:
+        </p>
+        <ul>
+          <li>
+            Bietet dein Browser die Installation an, steht im Menü der Knopf „Als App installieren“.
+          </li>
+          <li>
+            Auf iPhone und iPad tippst du im Browser auf den Teilen-Knopf und wählst „Zum
+            Home-Bildschirm“.
+          </li>
+          <li>
+            Browser ohne diese Möglichkeit zeigen keinen Knopf. Der Trainer läuft dort im Browser.
+          </li>
+        </ul>
+        <p>
+          Lässt sich der Trainer auf deinem Gerät installieren, fragt er nach der ersten und nach
+          jeder zehnten beendeten Runde: „Trainer installieren?“ „Installieren“ startet die
+          Installation, „Später“ blendet die Frage aus. Mit „Nicht mehr zeigen“ schaltest du die
+          Einstellung „Installationshinweis“ aus.
+        </p>
+        <p>
+          Liegt eine neue Version vor, meldet der Trainer am Rundenende: „Eine neue Version ist
+          bereit.“ „Neue Version laden“ lädt sie sofort. Drückst du den Knopf nicht, übernimmt der
+          Browser die neue Version, sobald alle Fenster des Trainers geschlossen waren.
+        </p>
+
+        <h3 id="gespeicherte-daten-und-datenschutz">Gespeicherte Daten und Datenschutz</h3>
+        <p>
+          Der Trainer speichert seine Daten nur im Browser deines Geräts. Es gibt kein
+          Benutzerkonto, und der Trainer sendet weder deine Ansagen noch deinen Lernstand an einen
+          Server. Der Server liefert nur die Dateien des Trainers aus. Wie bei jeder Webseite
+          erfährt er dabei, dass ein Gerät sie abgerufen hat.
+        </p>
+        <p>Gespeichert sind:</p>
+        <ul>
+          <li>deine Einstellungen, auch Stufe und Regelwerk,</li>
+          <li>der Lernstand,</li>
+          <li>die Zahl der begonnenen und beendeten Runden und der nächste Geber,</li>
+          <li>
+            die laufende Runde mit deinem Fortschritt, damit du sie nach einer Pause fortsetzen
+            kannst,
+          </li>
+          <li>der Vermerk, dass du die Einführung gesehen hast.</li>
+        </ul>
+        <p>
+          Die Daten bleiben an Gerät und Browser gebunden. Auf einem zweiten Gerät beginnt der
+          Lernstand bei null. Löschst du im Browser die Daten dieser Webseite, sind auch
+          Einstellungen und Lernstand gelöscht.
+        </p>
+        <p>
+          Manche Browser lassen das Speichern nicht zu, etwa in einem privaten Fenster. Der Trainer
+          meldet dann über dem Tisch: „Einstellungen und Lernstand können hier nicht gespeichert
+          werden.“ Du kannst trotzdem üben, aber nach dem Schließen des Fensters ist alles
+          vergessen.
+        </p>
+
+        <h3 id="grenzen-des-trainers">Grenzen des Trainers</h3>
+        <p>
+          Der Trainer kennt zu jeder Lage genau eine richtige Ansage. Am Tisch gibt es Blätter, bei
+          denen zwei Ansagen vertretbar sind. Solche Abwägungen bildet der Trainer nicht ab.
+        </p>
+        <p>
+          Die Regeln aus Forum D decken im Trainer die Eröffnung, die erste Antwort, das zweite
+          Gebot beider Partner, die Konventionen und den Anfang der Gegenreizung ab. In späteren
+          Durchgängen der Reizung und in seltenen Lagen fehlt dem Trainer eine solche Regel. Er
+          entscheidet dann nach eigenen Festlegungen. Dabei rechnet er die gezeigten Punkte beider
+          Partner zusammen und vergleicht sie mit den Punkten für
+          <a href="#punkte-fuer-vollspiel-und-schlemm">Vollspiel und Schlemm</a>. Bei jeder solchen
+          Ansage steht der Satz: „Forum D sagt zu dieser Lage nichts. Das ist eine eigene Festlegung
+          des Trainers.“ Deine Lehrerin, dein Lehrer oder dein Partner können an diesen Stellen
+          anders reizen.
+        </p>
+        <p>Weitere Grenzen:</p>
+        <ul>
+          <li>
+            Der Trainer übt nur die Reizung. Das Kartenspiel nach der Reizung kommt nicht vor.
+          </li>
+          <li>Er rechnet keine Ergebnisse ab.</li>
+          <li>Nord, Ost und West machen keine Fehler und weichen nie von den Regeln ab.</li>
+          <li>
+            „D plus“ ist nur zum Teil enthalten, wie im Abschnitt
+            <a href="#d-und-d-plus">„D“ und „D plus“</a> beschrieben.
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

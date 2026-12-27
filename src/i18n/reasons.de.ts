@@ -280,7 +280,7 @@ export const ruleReasons: Readonly<Record<string, string>> = {
   GXB1: 'Der rechte Gegner hat geboten: Mit 0 bis 4 F wird gepasst.',
   GXB2: 'Ab 5 F: die beste Farbe ab vier Karten, wenn sie bis zur Zweierstufe bietbar ist.',
   GXB3: 'Kein billiges Gebot möglich: Passe.',
-  GH1: 'Gute Sechserfarbe mit 13 bis 18 FL: natürliches Farbgebot ohne Sprung.',
+  GH1: 'Gute Sechserfarbe mit 13 bis 18 FL: natürliches Farbgebot ohne Sprung. Das ist eine eigene Festlegung des Trainers.',
   GH2: 'Sonst Passe.',
   PG01: 'Ab 19 FL: Kontra, gleich welche Verteilung.',
   PG02: '15 bis 18 FL, gleichmäßig, Stopper in der Gegnerfarbe: 1 SA.',

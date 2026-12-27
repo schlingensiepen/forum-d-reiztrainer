@@ -1,0 +1,62 @@
+/* Colours and basics shared by the trainer and the manual. */
+
+:root {
+  --table: #1b4332;
+  --on-table: #ffffff;
+  --on-table-muted: #d1e7dd;
+  --bar: #12301f;
+  --line-dark: #2d5a43;
+  --surface: #ffffff;
+  --on-surface: #111827;
+  --muted: #4b5563;
+  --surface-muted: #f3f4f6;
+  --disabled: #e5e7eb;
+  --on-disabled: #626875;
+  --line: #d1d5db;
+  --primary: #15803d;
+  --right-soft: #dcfce7;
+  --on-right-soft: #14532d;
+  --wrong: #c92a2a;
+  --wrong-soft: #fee2e2;
+  --on-wrong-soft: #991b1b;
+  --suit-black: #111827;
+  --suit-red: #c92a2a;
+  --hearts: var(--suit-red);
+  --diamonds: var(--suit-red);
+  --clubs: var(--suit-black);
+  --spades: var(--suit-black);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.4;
+}
+
+:root[data-colors='four'] {
+  --diamonds: #1d4ed8;
+  --clubs: #15803d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.suit[data-suit='spades'] {
+  color: var(--spades);
+}
+
+.suit[data-suit='hearts'] {
+  color: var(--hearts);
+}
+
+.suit[data-suit='diamonds'] {
+  color: var(--diamonds);
+}
+
+.suit[data-suit='clubs'] {
+  color: var(--clubs);
+}

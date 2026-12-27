@@ -27,6 +27,7 @@ npm run test:e2e   # Build und Browser-Tests
 | Ort                         | Inhalt                                                      |
 | --------------------------- | ----------------------------------------------------------- |
 | `index.html`                | Einstieg und alle Widgets als `<template>`                  |
+| `handbuch.html`             | Benutzerhandbuch, eigene Seite ohne Skript                  |
 | `src/core/`                 | Bridge-Logik ohne Browser: Karten, Regeln, Ablauf           |
 | `src/ui/`                   | Web-Components, die Templates klonen und füllen; Gestaltung |
 | `src/i18n/`                 | Texte, die der Code einsetzt                                |
@@ -36,6 +37,7 @@ npm run test:e2e   # Build und Browser-Tests
 ## Festlegungen
 
 - **Markup steht nur in `index.html`.** Jedes Widget ist dort ein `<template>`. Der Code klont es mit `cloneTemplate` und füllt die Stellen mit `data-part`; er baut selbst keine Elemente. So ist das Aussehen an einer Stelle les- und änderbar. ESLint weist `innerHTML`, `createElement` und Ähnliches ab.
+- **Beispiele im Handbuch werden geprüft.** Jedes Beispielgebot trägt Blatt, bisherige Reizung und Gebot als `data-`Attribute; `tests/unit/manual.test.ts` lässt die Reizregeln darüber laufen. Ändert sich eine Regel, fällt ein überholtes Beispiel auf.
 - **`src/core/` kennt keinen Browser.** Die Reizregeln müssen sich ohne Oberfläche über viele tausend Blätter prüfen lassen. ESLint weist Importe aus `ui`, `i18n` und `sw` ab.
 - **Jede Reizregel steht genau einmal**, als Zeile einer Tabelle in `src/core/rules/tables/`. Gebot, Quiz und Erklärung entstehen aus derselben Zeile und können sich nicht widersprechen. Die Begründung dazu steht in `src/i18n/reasons.de.ts`.
 - **Wo Forum D nichts sagt, entscheidet eine eigene Regel** (`src/core/rules/fallback.ts`). Der Trainer weist im Text darauf hin.

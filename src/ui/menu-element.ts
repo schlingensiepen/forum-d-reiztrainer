@@ -58,6 +58,11 @@ export class MenuElement extends HTMLElement {
     this.#dialog.showModal();
   }
 
+  /** Closes the menu. */
+  close(): void {
+    this.#dialog.close();
+  }
+
   /** Whether the menu covers the trainer. */
   get isOpen(): boolean {
     return this.#dialog.open;
