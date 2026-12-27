@@ -1,17 +1,204 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test('shows the app widget cloned from its template', async ({ page }) => {
+/** Starts a known round: Passe Passe 1♠ Passe 2♠ Passe 3♠ Passe 4♠ and three passes. */
+async function startRound(page: Page, id = 'D-N-101'): Promise<void> {
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Forum-D-Reiztrainer');
-  await expect(page.locator('frd-app main')).toContainText('in Vorbereitung');
-});
+  await page.getByRole('button', { name: 'Menü öffnen' }).click();
+  await page.getByLabel('Runde mit Kennung neu beginnen').fill(id);
+  await page.getByRole('button', { name: 'Beginnen' }).click();
+  await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
+}
 
-test('has no accessibility violations', async ({ page }) => {
-  await page.goto('./');
-  await expect(page.locator('frd-app main')).toBeVisible();
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: true });
+const box = (page: Page) => page.getByRole('region', { name: 'Bietbox' });
+
+async function toFirstCall(page: Page): Promise<void> {
+  await button(page, 'Lösung anzeigen').click();
+  await button(page, 'Weiter').click();
+  await expect(box(page)).toBeVisible();
+}
+
+async function toEnd(page: Page): Promise<void> {
+  const show = page.locator(
+    'frd-bidding-box:not([hidden]) [data-action="show"], .panel [data-action="show"]',
+  );
+  const next = page.locator('.panel [data-action="continue"]');
+  const end = button(page, 'Nächste Runde');
+  for (let step = 0; step < 60; step++) {
+    await expect(show.or(next).or(end).first()).toBeVisible();
+    if (await end.isVisible()) return;
+    await ((await next.isVisible()) ? next : show).click();
+  }
+  throw new Error('The round does not end');
+}
+
+const expectAccessible = async (page: Page) =>
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+test('plays a whole round with right and wrong answers', async ({ page }) => {
+  await startRound(page);
+  await expectAccessible(page);
+
+  // ♠AKD1086 ♥K3 ♦B63 ♣63: 13 F, 15 FL
+  const set = async (name: string, action: 'mehr' | 'weniger', times: number) => {
+    const field = page.getByRole('group', { name, exact: true });
+    for (let i = 0; i < times; i++) await field.getByRole('button', { name: action }).click();
+  };
+  await set('Figurenpunkte', 'mehr', 3);
+  await set('Punkte mit Längenpunkten', 'mehr', 5);
+  await set('Anzahl Piks', 'mehr', 3);
+  await set('Anzahl Cœurs', 'weniger', 1);
+  await expect(button(page, 'Prüfen')).toBeDisabled();
+  await set('Anzahl Treffs', 'weniger', 1);
+  await button(page, 'Prüfen').click();
+  await expect(page.getByRole('heading', { name: 'Richtig' })).toBeVisible();
+  await button(page, 'Weiter').click();
+
+  // Own call, wrong: the right one is taken over.
+  await expect(page.getByText('Du bist dran', { exact: true })).toBeVisible();
+  await expect(button(page, 'Kontra')).toBeDisabled();
+  await expectAccessible(page);
+  await button(page, '1').click();
+  await button(page, 'Cœur').click();
+  await expect(page.getByRole('heading', { name: 'Nicht ganz' })).toBeVisible();
+  await expect(page.locator('.panel')).toContainText('Dein Gebot: 1♥');
+  await expect(page.locator('.panel')).toContainText('Richtig: 1♠');
+  await expectAccessible(page);
+  await button(page, 'Weiter mit 1♠').click();
+
+  // Quiz about the partner's raise.
+  await expect(page.getByRole('heading', { name: 'Was zeigt Nord mit 2♠?' })).toBeVisible();
+  await expect(page.getByRole('checkbox')).toHaveCount(5);
+  await page.getByRole('checkbox', { name: 'Hat mindestens 3 Piks' }).check();
+  await expectAccessible(page);
+  await button(page, 'OK').click();
+  await expect(page.locator('.outcome')).toHaveCount(5);
+  await expect(page.locator('.outcome').filter({ hasText: 'Hat mindestens 3 Piks' })).toContainText(
+    'Richtig · trifft zu',
+  );
+  await expectAccessible(page);
+  await button(page, 'Weiter').click();
+
+  // Own call, right: lower levels are gone.
+  await expect(button(page, '1')).toBeDisabled();
+  await button(page, '3').click();
+  await button(page, 'Pik').click();
+  await expect(page.getByRole('heading', { name: 'Richtig' })).toBeVisible();
+  await button(page, 'Weiter').click();
+
+  await toEnd(page);
+  await expect(page.getByRole('heading', { name: 'Endkontrakt 4♠' })).toBeVisible();
+  await expect(page.locator('.panel')).toContainText('Alleinspieler: Süd (Nord/Süd)');
+  await expect(page.locator('.open-hand .card')).toHaveCount(52);
+  await expectAccessible(page);
+
+  await button(page, 'Süd: Gebote erklären').click();
+  await expect(page.getByRole('heading', { name: 'Süd (du)' })).toBeVisible();
+  await expect(page.locator('.explanations li')).toHaveCount(3);
+  await expect(page.locator('.explanations')).toContainText('Dein Gebot war 1♥.');
+  await expectAccessible(page);
+  await button(page, 'Zurück zum Ergebnis').click();
+  await button(page, 'Nächste Runde').click();
+  await expect(page.getByRole('heading', { name: 'Runde 3' })).toBeVisible();
+  await expect(page.locator('.seat').filter({ hasText: 'Ost' })).toContainText('Geber');
+
+  await button(page, 'Menü öffnen').click();
+  await expect(page.getByRole('row', { name: 'Blatt bewerten 1 1' })).toBeVisible();
+  await expectAccessible(page);
 });
+
+test('level 2 shows only the latest call, and only for a moment', async ({ page }) => {
+  await startRound(page);
+  await button(page, 'Stufe 2').click();
+  await toFirstCall(page);
+  const north = page.locator('.seat').filter({ hasText: 'Nord' });
+  const east = page.locator('.seat').filter({ hasText: 'Ost' });
+  await expect(east.locator('.call')).toHaveText('Passe');
+  await expect(north.locator('.call')).toHaveText('…');
+  await expect(east.locator('.call')).toHaveText('…', { timeout: 4000 });
+  await button(page, 'Stufe 1').click();
+  await expect(north.locator('.call')).toHaveText('Passe');
+  await expect(east.locator('.call')).toHaveText('Passe');
+});
+
+test('continues the round after a reload', async ({ page }) => {
+  await startRound(page);
+  await toFirstCall(page);
+  await page.reload();
+  await expect(box(page)).toBeVisible();
+  await expect(page.getByText('13 F · 15 FL · 6-3-2-2')).toBeVisible();
+  await expect(page.locator('.seat').filter({ hasText: 'Nord' })).toContainText('Passe');
+});
+
+test('starts anew if the stored data cannot be read', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => {
+    localStorage.setItem('frd.v1.round', '{broken');
+    localStorage.setItem('frd.v1.settings', '7');
+  });
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
+});
+
+test('another rule set counts from the next round on', async ({ page }) => {
+  await startRound(page);
+  await button(page, 'D plus').click();
+  await expect(page.getByText('D plus gilt ab der nächsten Runde.')).toBeVisible();
+  await toEnd(page);
+  await expect(page.locator('.panel')).toContainText('Kennung: D-N-101');
+  await button(page, 'Nächste Runde').click();
+  await expect(page.getByText('D plus gilt ab der nächsten Runde.')).toBeHidden();
+});
+
+test('can be played with the keyboard', async ({ page }) => {
+  await startRound(page);
+  await page.keyboard.press('l');
+  await page.keyboard.press('Enter');
+  await expect(box(page)).toBeVisible();
+  await page.keyboard.press('1');
+  await page.keyboard.press('p');
+  await expect(page.getByRole('heading', { name: 'Richtig' })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Was zeigt Nord mit 2♠?' })).toBeVisible();
+  await page.keyboard.press('1');
+  await expect(page.getByRole('checkbox').first()).toBeChecked();
+});
+
+test('refuses an unreadable round id', async ({ page }) => {
+  await page.goto('./');
+  await button(page, 'Menü öffnen').click();
+  await page.getByLabel('Runde mit Kennung neu beginnen').fill('quatsch');
+  await button(page, 'Beginnen').click();
+  await expect(page.getByRole('alert')).toHaveText('Die Kennung hat die Form D-N-12345.');
+});
+
+for (const [name, width, height] of [
+  ['small phone', 360, 640],
+  ['phone on its side', 740, 360],
+  ['tablet', 820, 1180],
+  ['desktop', 1366, 768],
+] as const) {
+  test(`fits on a ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await startRound(page);
+    const fits = async (locator = page.locator('.panel .buttons')) => {
+      // Not 1: rows end between two pixels on some screens.
+      await expect(locator).toBeInViewport({ ratio: 0.98 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    };
+    await fits();
+    await toFirstCall(page);
+    await fits(button(page, 'Antwort anzeigen'));
+    await expect(page.locator('.fan')).toBeInViewport({ ratio: 1 });
+    await toEnd(page);
+    await fits();
+    await button(page, 'West: Gebote erklären').click();
+    await fits();
+    await expect(page.locator('.explanations li').first()).toBeInViewport({ ratio: 1 });
+  });
+}
 
 test('starts offline after the first visit', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'Offline mode for service workers is only reliable here');
@@ -21,5 +208,5 @@ test('starts offline after the first visit', async ({ page, context, browserName
   });
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator('frd-app main')).toContainText('in Vorbereitung');
+  await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
 });

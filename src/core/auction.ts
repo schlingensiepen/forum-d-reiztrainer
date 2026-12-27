@@ -38,7 +38,8 @@ export interface Auction {
   readonly calls: readonly Call[];
 }
 
-interface LastBid {
+/** The highest bid so far with its bidder. */
+export interface LastBid {
   readonly bid: Bid;
   readonly seat: Seat;
   readonly doubling: Doubling;
@@ -48,7 +49,13 @@ const bidRank = (bid: Bid): number => bid.level * STRAINS.length + STRAINS.index
 
 const seatOfCall = (auction: Auction, index: number): Seat => seatAfter(auction.dealer, index);
 
-function lastBid(auction: Auction): LastBid | undefined {
+/**
+ * Finds the bid that has to be overcalled.
+ *
+ * @param auction - Any auction.
+ * @returns The last bid, its bidder and whether it is doubled; undefined before the opening.
+ */
+export function lastBid(auction: Auction): LastBid | undefined {
   let doubling: Doubling = 'none';
   for (let index = auction.calls.length - 1; index >= 0; index--) {
     const call = auction.calls[index] as Call;

@@ -29,6 +29,9 @@ export default tseslint.config(
     extends: [jsdoc.configs['flat/recommended-typescript-error']],
     rules: {
       'jsdoc/tag-lines': ['error', 'any', { startLines: 1 }],
+      // Types and names say what goes in and out; comments explain the rest.
+      'jsdoc/require-param': 'off',
+      'jsdoc/require-returns': 'off',
       'jsdoc/require-jsdoc': [
         'error',
         { publicOnly: true, contexts: ['TSInterfaceDeclaration', 'TSTypeAliasDeclaration'] },

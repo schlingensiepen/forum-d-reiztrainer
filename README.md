@@ -2,7 +2,7 @@
 
 Der Forum-D-Reiztrainer hilft Bridge-Spielenden, das Reizen nach Forum D zu üben: Punkte zählen, selbst bieten und die Gebote der anderen deuten, jeweils mit sofortiger Begründung. Er läuft im Browser, auch ohne Internet, und lässt sich auf Wunsch installieren. Ein Konto gibt es nicht; alle Daten bleiben auf dem Gerät.
 
-**Stand:** Punktezählung, Austeilung und Ablauf der Reizung sind als geprüfte Logik vorhanden. Reizregeln und Oberfläche fehlen noch.
+**Stand:** Eine Runde lässt sich vollständig spielen, von der Blattbewertung bis zur Erklärung aller Gebote. Von FORUM D 2012 sind die Regeln umgesetzt, zu denen die Unterlage Bedingung und Gebot nennt. „D plus“ enthält bisher nur die Teile der Gegen- und Wettbewerbsreizung, die eine Regel aus „D“ ersetzen.
 
 ## Entwickeln
 
@@ -24,19 +24,22 @@ npm run test:e2e   # Build und Browser-Tests
 
 ## Aufbau
 
-| Ort                         | Inhalt                                                 |
-| --------------------------- | ------------------------------------------------------ |
-| `index.html`                | Einstieg, Gestaltung und alle Widgets als `<template>` |
-| `src/core/`                 | Bridge-Logik ohne Browser: Karten, Regeln, Ablauf      |
-| `src/ui/`                   | Web-Components, die Templates klonen und füllen        |
-| `src/i18n/`                 | Texte, die der Code einsetzt                           |
-| `src/sw/`                   | Service Worker für den Offline-Betrieb                 |
-| `tests/unit/`, `tests/e2e/` | Tests ohne und mit Browser                             |
+| Ort                         | Inhalt                                                      |
+| --------------------------- | ----------------------------------------------------------- |
+| `index.html`                | Einstieg und alle Widgets als `<template>`                  |
+| `src/core/`                 | Bridge-Logik ohne Browser: Karten, Regeln, Ablauf           |
+| `src/ui/`                   | Web-Components, die Templates klonen und füllen; Gestaltung |
+| `src/i18n/`                 | Texte, die der Code einsetzt                                |
+| `src/sw/`                   | Service Worker für den Offline-Betrieb                      |
+| `tests/unit/`, `tests/e2e/` | Tests ohne und mit Browser                                  |
 
 ## Festlegungen
 
 - **Markup steht nur in `index.html`.** Jedes Widget ist dort ein `<template>`. Der Code klont es mit `cloneTemplate` und füllt die Stellen mit `data-part`; er baut selbst keine Elemente. So ist das Aussehen an einer Stelle les- und änderbar. ESLint weist `innerHTML`, `createElement` und Ähnliches ab.
 - **`src/core/` kennt keinen Browser.** Die Reizregeln müssen sich ohne Oberfläche über viele tausend Blätter prüfen lassen. ESLint weist Importe aus `ui`, `i18n` und `sw` ab.
+- **Jede Reizregel steht genau einmal**, als Zeile einer Tabelle in `src/core/rules/tables/`. Gebot, Quiz und Erklärung entstehen aus derselben Zeile und können sich nicht widersprechen. Die Begründung dazu steht in `src/i18n/reasons.de.ts`.
+- **Wo Forum D nichts sagt, entscheidet eine eigene Regel** (`src/core/rules/fallback.ts`). Der Trainer weist im Text darauf hin.
+- **Das richtige Gebot zählt immer**, auch wenn anders geboten wurde. Eine Runde ist deshalb durch ihre Kennung (Regelwerk, Geber, Nummer) vollständig bestimmt und wiederholbar.
 - **Kein UI-Framework.** Die Oberfläche besteht aus wenigen Bausteinen; native Web-Components reichen dafür und altern nicht mit einer fremden Bibliothek.
 - **Neue Fassungen warten.** Der Service Worker übernimmt eine neue Fassung erst nach Zustimmung oder wenn alle Fenster geschlossen sind, damit keine laufende Runde abbricht.
 - **TypeScript bleibt vorerst bei Version 6**, weil `typescript-eslint` die Version 7 noch nicht unterstützt.

@@ -3,46 +3,413 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1f5c40" />
+    <meta name="theme-color" content="#12301f" />
     <meta name="description" content="Reizen im Bridge nach Forum D üben" />
     <title>Forum-D-Reiztrainer</title>
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <style>
-      :root {
-        --table: #1f5c40;
-        --on-table: #ffffff;
-        font-family: system-ui, sans-serif;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100dvh;
-        background: var(--table);
-        color: var(--on-table);
-      }
-
-      frd-app {
-        display: block;
-        padding: 1rem;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 1.25rem;
-      }
-    </style>
+    <link rel="stylesheet" href="/src/ui/style.css" />
   </head>
   <body>
+    <!-- Icons, referenced by the widgets below. -->
+    <svg hidden>
+      <symbol id="icon-right" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="icon-wrong" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m9 9 6 6m0-6-6 6" />
+      </symbol>
+      <symbol id="icon-missed" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v6m0 3v.5" />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M6 12h12" /></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12" /></symbol>
+    </svg>
+
     <frd-app></frd-app>
     <noscript>Der Reiztrainer braucht JavaScript.</noscript>
 
-    <!-- Widgets: all markup lives here. Code clones a template and fills its data-part slots. -->
+    <!--
+      Widgets: all markup lives here. Code clones a template and fills its data-part slots;
+      data-action names what a button does.
+    -->
     <template id="tpl-app">
-      <header><h1>Forum-D-Reiztrainer</h1></header>
-      <main>
-        <p data-part="status"></p>
+      <header class="bar">
+        <h1 data-part="round"></h1>
+        <div class="switch" role="group" aria-label="Stufe">
+          <button type="button" data-action="level" data-value="1">Stufe 1</button>
+          <button type="button" data-action="level" data-value="2">Stufe 2</button>
+        </div>
+        <div class="switch" role="group" aria-label="Regelwerk">
+          <button type="button" data-action="rules" data-value="D">D</button>
+          <button type="button" data-action="rules" data-value="D+">D plus</button>
+        </div>
+        <button type="button" class="icon-button" data-action="menu" aria-label="Menü öffnen">
+          <svg aria-hidden="true"><use href="#icon-menu" /></svg>
+        </button>
+      </header>
+      <main class="felt">
+        <p class="notice" data-part="notice" hidden></p>
+        <frd-table></frd-table>
+        <frd-hand></frd-hand>
       </main>
+      <frd-bidding-box hidden></frd-bidding-box>
+      <aside class="panel" data-part="panel" aria-label="Aufgabe und Erklärung"></aside>
+      <p class="visually-hidden" data-part="live" role="status"></p>
+      <frd-menu></frd-menu>
+    </template>
+
+    <!-- Table -->
+    <template id="tpl-table">
+      <section class="table" aria-label="Tisch">
+        <div data-part="north"></div>
+        <div data-part="west"></div>
+        <p class="turn" data-part="turn">Du bist dran</p>
+        <div data-part="east"></div>
+        <div data-part="south"></div>
+      </section>
+    </template>
+    <template id="tpl-seat">
+      <div class="seat">
+        <p class="seat-line">
+          <span class="seat-name" data-part="name"></span>
+          <span class="dealer" data-part="dealer">Geber</span>
+          <span class="calls" data-part="calls"></span>
+        </p>
+        <div class="open-hand" data-part="hand" hidden></div>
+        <button
+          type="button"
+          class="seat-button"
+          data-action="seat"
+          data-part="button"
+          hidden
+        ></button>
+      </div>
+    </template>
+    <template id="tpl-call"><span class="call" data-part="call"></span></template>
+    <template id="tpl-hand">
+      <section class="own-hand" aria-label="Dein Blatt">
+        <div class="fan" data-part="cards"></div>
+        <p class="hand-value" data-part="value"></p>
+      </section>
+    </template>
+    <template id="tpl-card">
+      <span class="card" data-part="card" role="img">
+        <span class="rank" data-part="rank"></span><span class="suit" data-part="suit"></span>
+      </span>
+    </template>
+    <template id="tpl-suit-row">
+      <span class="suit-row">
+        <span class="suit" data-part="suit" aria-hidden="true"></span>
+        <span class="suit-cards" data-part="cards"></span>
+      </span>
+    </template>
+    <template id="tpl-suit"><span class="suit" data-part="suit"></span></template>
+
+    <!-- Bidding box -->
+    <template id="tpl-bidding-box">
+      <section class="box" aria-label="Bietbox">
+        <div class="box-row" role="group" aria-label="Stufe des Gebots">
+          <button type="button" data-action="bid-level" data-value="1">1</button>
+          <button type="button" data-action="bid-level" data-value="2">2</button>
+          <button type="button" data-action="bid-level" data-value="3">3</button>
+          <button type="button" data-action="bid-level" data-value="4">4</button>
+          <button type="button" data-action="bid-level" data-value="5">5</button>
+          <button type="button" data-action="bid-level" data-value="6">6</button>
+          <button type="button" data-action="bid-level" data-value="7">7</button>
+        </div>
+        <div class="box-row" role="group" aria-label="Farbe des Gebots">
+          <button type="button" data-action="bid" data-value="clubs" aria-label="Treff">
+            <span class="suit" data-suit="clubs">♣</span>
+          </button>
+          <button type="button" data-action="bid" data-value="diamonds" aria-label="Karo">
+            <span class="suit" data-suit="diamonds">♦</span>
+          </button>
+          <button type="button" data-action="bid" data-value="hearts" aria-label="Cœur">
+            <span class="suit" data-suit="hearts">♥</span>
+          </button>
+          <button type="button" data-action="bid" data-value="spades" aria-label="Pik">
+            <span class="suit" data-suit="spades">♠</span>
+          </button>
+          <button type="button" data-action="bid" data-value="notrump" aria-label="SA, Sans-Atout">
+            SA
+          </button>
+        </div>
+        <div class="box-row box-words">
+          <button type="button" data-action="word" data-value="pass">Passe</button>
+          <button type="button" data-action="word" data-value="double">Kontra</button>
+          <button type="button" data-action="word" data-value="redouble">Rekontra</button>
+          <button type="button" class="show" data-action="show">Antwort anzeigen</button>
+        </div>
+      </section>
+    </template>
+
+    <!-- Panels -->
+    <template id="tpl-panel-idle">
+      <p class="idle" data-part="text">Die anderen reizen …</p>
+    </template>
+    <template id="tpl-panel-assess">
+      <h2 tabindex="-1">Bewerte dein Blatt</h2>
+      <div class="field" data-field="highCardPoints">
+        <span class="field-name">Figurenpunkte (F)</span>
+        <span class="counter" role="group" aria-label="Figurenpunkte" data-part="F"></span>
+      </div>
+      <div class="field" data-field="lengthPoints">
+        <span class="field-name">Mit Längenpunkten (FL)</span>
+        <span
+          class="counter"
+          role="group"
+          aria-label="Punkte mit Längenpunkten"
+          data-part="FL"
+        ></span>
+      </div>
+      <h3>Verteilung</h3>
+      <div class="suits">
+        <div class="field suit-field" data-field="spades">
+          <span class="suit" data-suit="spades" aria-hidden="true">♠</span>
+          <span class="counter" role="group" aria-label="Anzahl Piks" data-part="spades"></span>
+        </div>
+        <div class="field suit-field" data-field="hearts">
+          <span class="suit" data-suit="hearts" aria-hidden="true">♥</span>
+          <span class="counter" role="group" aria-label="Anzahl Cœurs" data-part="hearts"></span>
+        </div>
+        <div class="field suit-field" data-field="clubs">
+          <span class="suit" data-suit="clubs" aria-hidden="true">♣</span>
+          <span class="counter" role="group" aria-label="Anzahl Treffs" data-part="clubs"></span>
+        </div>
+        <div class="field suit-field" data-field="diamonds">
+          <span class="suit" data-suit="diamonds" aria-hidden="true">♦</span>
+          <span class="counter" role="group" aria-label="Anzahl Karos" data-part="diamonds"></span>
+        </div>
+      </div>
+      <p class="hint" data-part="hint">Die vier Farben müssen zusammen 13 Karten ergeben.</p>
+      <div class="buttons">
+        <button type="button" class="primary" data-action="check" data-part="check">Prüfen</button>
+        <button type="button" data-action="show">Lösung anzeigen</button>
+      </div>
+    </template>
+    <template id="tpl-counter">
+      <button type="button" data-action="less" aria-label="weniger">
+        <svg aria-hidden="true"><use href="#icon-minus" /></svg>
+      </button>
+      <output data-part="value"></output>
+      <button type="button" data-action="more" aria-label="mehr">
+        <svg aria-hidden="true"><use href="#icon-plus" /></svg>
+      </button>
+    </template>
+    <template id="tpl-panel-assessed">
+      <h2 tabindex="-1" class="verdict" data-part="verdict">
+        <svg aria-hidden="true"><use data-part="icon" /></svg>
+        <span data-part="title"></span>
+      </h2>
+      <p class="given wrong" data-part="given"></p>
+      <p class="given right" data-part="right"></p>
+      <ul class="breakdown" data-part="breakdown"></ul>
+      <div class="buttons">
+        <button type="button" class="primary" data-action="continue">Weiter</button>
+      </div>
+    </template>
+    <template id="tpl-breakdown-row"><li data-part="text"></li></template>
+    <template id="tpl-panel-hint">
+      <p class="idle">Nach deinem Gebot steht hier die Begründung.</p>
+    </template>
+    <template id="tpl-panel-feedback">
+      <h2 tabindex="-1" class="verdict" data-part="verdict">
+        <svg aria-hidden="true"><use data-part="icon" /></svg>
+        <span data-part="title"></span>
+      </h2>
+      <p class="given wrong" data-part="given"></p>
+      <p class="given right" data-part="right"></p>
+      <p data-part="reason"></p>
+      <p class="muted" data-part="objection"></p>
+      <p class="muted small" data-part="note"></p>
+      <div class="buttons">
+        <button type="button" class="primary" data-action="continue" data-part="continue"></button>
+      </div>
+    </template>
+    <template id="tpl-panel-quiz">
+      <h2 tabindex="-1" data-part="question"></h2>
+      <p class="muted small">Mehrere Antworten möglich</p>
+      <ul class="statements" data-part="statements"></ul>
+      <div class="buttons">
+        <button type="button" class="primary" data-action="check">OK</button>
+        <button type="button" data-action="show">Lösung anzeigen</button>
+      </div>
+    </template>
+    <template id="tpl-statement">
+      <li>
+        <label class="statement">
+          <input type="checkbox" data-part="box" /><span data-part="text"></span>
+        </label>
+      </li>
+    </template>
+    <template id="tpl-panel-quiz-result">
+      <h2 tabindex="-1" data-part="question"></h2>
+      <ul class="statements" data-part="statements"></ul>
+      <div class="buttons">
+        <button type="button" class="primary" data-action="continue">Weiter</button>
+      </div>
+    </template>
+    <template id="tpl-statement-result">
+      <li class="outcome" data-part="outcome">
+        <svg aria-hidden="true"><use data-part="icon" /></svg>
+        <div>
+          <p><strong data-part="text"></strong> <span class="mark" data-part="mark"></span></p>
+          <p class="small" data-part="reason"></p>
+        </div>
+      </li>
+    </template>
+    <template id="tpl-panel-end">
+      <h2 tabindex="-1" class="result" data-part="result"></h2>
+      <p data-part="declarer"></p>
+      <p class="muted" data-part="next"></p>
+      <p class="muted separated">
+        Tippe auf einen Spieler: Dann siehst du, warum er so gereizt hat.
+      </p>
+      <p class="muted small" data-part="id"></p>
+      <div data-part="extra"></div>
+      <div class="buttons">
+        <button type="button" class="primary" data-action="next-round">Nächste Runde</button>
+      </div>
+    </template>
+    <template id="tpl-install">
+      <section class="extra" aria-label="Installation">
+        <p><strong>Trainer installieren?</strong></p>
+        <p class="small" data-part="how">
+          Dann startet er wie eine App und läuft auch ohne Internet.
+        </p>
+        <p class="small" data-part="how-ios">
+          Teilen-Knopf antippen, dann „Zum Home-Bildschirm“ wählen.
+        </p>
+        <div class="extra-buttons">
+          <button type="button" data-action="install" data-part="install">Installieren</button>
+          <button type="button" data-action="install-later">Später</button>
+          <button type="button" data-action="install-never" data-part="never">
+            Nicht mehr zeigen
+          </button>
+        </div>
+      </section>
+    </template>
+    <template id="tpl-update">
+      <section class="extra" aria-label="Neue Version">
+        <p>Eine neue Version ist bereit.</p>
+        <div class="extra-buttons">
+          <button type="button" data-action="update">Neue Version laden</button>
+        </div>
+      </section>
+    </template>
+    <template id="tpl-panel-player">
+      <h2 tabindex="-1" data-part="name"></h2>
+      <p class="muted" data-part="value"></p>
+      <ol class="explanations" data-part="calls"></ol>
+      <div class="buttons">
+        <button type="button" class="primary" data-action="next-round">Nächste Runde</button>
+        <button type="button" data-action="result">Zurück zum Ergebnis</button>
+      </div>
+    </template>
+    <template id="tpl-explanation">
+      <li>
+        <p><strong data-part="call"></strong> <span data-part="reason"></span></p>
+        <p class="muted small" data-part="given"></p>
+        <p class="muted small" data-part="alternative"></p>
+        <p class="muted small" data-part="note"></p>
+      </li>
+    </template>
+
+    <!-- Menu -->
+    <template id="tpl-menu">
+      <dialog class="menu" aria-labelledby="menu-title">
+        <div class="menu-head">
+          <h2 id="menu-title">Menü</h2>
+          <button type="button" data-action="close">Schließen</button>
+        </div>
+        <label class="setting">
+          <span>Quiz zu Ansagen</span>
+          <select data-setting="quiz">
+            <option value="all">von allen Spielern</option>
+            <option value="partner">nur vom Partner</option>
+            <option value="off">aus</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span>Aufgaben</span>
+          <select data-setting="selection">
+            <option value="targeted">gezielt: was schwerfällt, öfter</option>
+            <option value="random">rein zufällig</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span>Kartenfarben</span>
+          <select data-setting="colors">
+            <option value="two">zwei</option>
+            <option value="four">vier</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span>Installationshinweis</span>
+          <select data-setting="installHint">
+            <option value="on">an</option>
+            <option value="off">aus</option>
+          </select>
+        </label>
+        <button type="button" data-action="install" data-part="install">
+          Als App installieren
+        </button>
+        <p class="small" data-part="install-ios">
+          Als App installieren: Teilen-Knopf antippen, dann „Zum Home-Bildschirm“ wählen.
+        </p>
+        <section>
+          <h3>Lernstand</h3>
+          <p class="muted small" data-part="no-scores">Noch keine Aufgaben gelöst.</p>
+          <table data-part="scores">
+            <thead>
+              <tr>
+                <th scope="col">Aufgabe</th>
+                <th scope="col">gestellt</th>
+                <th scope="col">richtig</th>
+              </tr>
+            </thead>
+            <tbody data-part="rows"></tbody>
+          </table>
+          <button type="button" data-action="reset" data-part="reset">
+            Lernstand zurücksetzen
+          </button>
+          <div data-part="confirm" hidden>
+            <p>Wirklich alle Ergebnisse löschen?</p>
+            <button type="button" data-action="reset-confirmed">Ja, löschen</button>
+            <button type="button" data-action="reset-cancelled">Abbrechen</button>
+          </div>
+        </section>
+        <section>
+          <h3>Runde</h3>
+          <p>Kennung dieser Runde: <span data-part="id"></span></p>
+          <form data-part="start">
+            <label>
+              Runde mit Kennung neu beginnen
+              <input data-part="given-id" autocomplete="off" placeholder="D-N-5012" />
+            </label>
+            <button type="submit">Beginnen</button>
+          </form>
+          <p class="error" data-part="id-error" role="alert"></p>
+        </section>
+        <section>
+          <h3>Über</h3>
+          <p class="small">
+            Grundlage sind FORUM D 2012 und FORUM D PLUS 2015. Alle Daten bleiben auf diesem Gerät.
+          </p>
+        </section>
+      </dialog>
+    </template>
+    <template id="tpl-score-row">
+      <tr>
+        <th scope="row" data-part="name"></th>
+        <td data-part="asked"></td>
+        <td data-part="right"></td>
+      </tr>
     </template>
 
     <script type="module" src="/src/main.ts"></script>
