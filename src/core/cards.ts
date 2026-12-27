@@ -13,12 +13,3 @@ export interface Card {
   readonly suit: Suit;
   readonly rank: Rank;
 }
-
-/**
- * Builds the full deck.
- *
- * @returns 52 different cards in a fixed order.
- */
-export function fullDeck(): readonly Card[] {
-  return SUITS.flatMap((suit) => RANKS.map((rank) => ({ suit, rank })));
-}

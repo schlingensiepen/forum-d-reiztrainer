@@ -2,7 +2,7 @@
 
 Der Forum-D-Reiztrainer hilft Bridge-Spielenden, das Reizen nach Forum D zu üben: Punkte zählen, selbst bieten und die Gebote der anderen deuten, jeweils mit sofortiger Begründung. Er läuft im Browser, auch ohne Internet, und lässt sich auf Wunsch installieren. Ein Konto gibt es nicht; alle Daten bleiben auf dem Gerät.
 
-**Stand:** Grundgerüst. Reizregeln und Übungsablauf fehlen noch.
+**Stand:** Punktezählung, Austeilung und Ablauf der Reizung sind als geprüfte Logik vorhanden. Reizregeln und Oberfläche fehlen noch.
 
 ## Entwickeln
 
