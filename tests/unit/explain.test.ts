@@ -55,7 +55,7 @@ test('explains wrong calls of South', () => {
   const explain = (text: string) => plain(explainWrongCall(round, index, calls(text)[0] as Call));
   // ♠AKD1086 ♥K3 ♦B63 ♣63 opens one spade.
   expect(explain('1♥')).toBe('1♥ verspricht mindestens 5 Cœurs. Die hast du nicht.');
-  expect(explain('1SA')).toBe('1 SA zeigt eine gleichmäßige Hand. Die hast du nicht.');
+  expect(explain('1SA')).toBe('1 SA zeigt ein gleichmäßiges Blatt. Das hast du nicht.');
   expect(explain('P')).toBe('Passe zeigt höchstens 12 FL. Dafür ist dein Blatt zu stark.');
   expect(explain('7SA')).toBe('Für 7 SA gibt es in dieser Lage keine Regel.');
 });

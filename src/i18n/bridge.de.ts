@@ -97,7 +97,7 @@ export function statementText(statement: Statement): string {
     case 'max-length':
       return `Hat höchstens ${statement.value} ${suitPlurals[statement.suit]}`;
     case 'balanced':
-      return 'Hat eine gleichmäßige Hand';
+      return 'Hat ein gleichmäßiges Blatt';
     case 'forcing':
       return 'Der Partner darf nicht passen';
     case 'nothing-about':
@@ -226,7 +226,7 @@ export function wrongCallText(call: Call, objection: Objection, right: Call): st
     case 'too-long':
       return `${name} zeigt höchstens ${objection.length} ${suitPlurals[objection.suit]}. Du hast mehr.`;
     case 'unbalanced':
-      return `${name} zeigt eine gleichmäßige Hand. Die hast du nicht.`;
+      return `${name} zeigt ein gleichmäßiges Blatt. Das hast du nicht.`;
     case 'precedence':
       return `${name} wäre möglich, aber ${callText(right)} geht vor.`;
     case 'other-rule':
