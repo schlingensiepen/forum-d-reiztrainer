@@ -2,6 +2,8 @@
 
 Der Forum-D-Reiztrainer hilft Bridge-Spielenden, das Reizen nach Forum D zu üben: Punkte zählen, selbst bieten und die Gebote der anderen deuten, jeweils mit sofortiger Begründung. Er läuft im Browser, auch ohne Internet, und lässt sich auf Wunsch installieren. Ein Konto gibt es nicht; alle Daten bleiben auf dem Gerät.
 
+**Ausprobieren:** <https://schlingensiepen.github.io/forum-d-reiztrainer/>
+
 **Stand:** Eine Runde lässt sich vollständig spielen, von der Blattbewertung bis zur Erklärung aller Gebote. Von FORUM D 2012 sind die Regeln umgesetzt, zu denen die Unterlage Bedingung und Gebot nennt. „D plus“ enthält bisher nur die Teile der Gegen- und Wettbewerbsreizung, die eine Regel aus „D“ ersetzen.
 
 ## Entwickeln
@@ -21,6 +23,8 @@ npm run test:e2e   # Build und Browser-Tests
 ## Ausliefern
 
 `npm run build` erzeugt den Ordner `dist/`. Sein Inhalt lässt sich unverändert in jedes Verzeichnis einer Webseite kopieren; ein Programm auf dem Server ist nicht nötig. Offline-Betrieb und Installation funktionieren nur über HTTPS (oder `localhost`). Alles in `dist/` ist erzeugt und wird nie von Hand geändert.
+
+Jeder Push auf `main` prüft den Stand auf GitHub und veröffentlicht ihn danach auf GitHub Pages (`.github/workflows/ci.yml`). Schlägt eine Prüfung fehl, bleibt die bisherige Fassung online.
 
 ## Aufbau
 
@@ -46,3 +50,9 @@ npm run test:e2e   # Build und Browser-Tests
 - **Neue Fassungen warten.** Der Service Worker übernimmt eine neue Fassung erst nach Zustimmung oder wenn alle Fenster geschlossen sind, damit keine laufende Runde abbricht.
 - **TypeScript bleibt vorerst bei Version 6**, weil `typescript-eslint` die Version 7 noch nicht unterstützt.
 - **Sprache:** Quelltext und Kommentare englisch, Oberfläche und Dokumentation deutsch.
+
+## Lizenz
+
+Copyright 2026 Jörn Schlingensiepen. Lizenziert unter der Apache License, Version 2.0; der Wortlaut steht in [`LICENSE`](LICENSE). Die Lizenz der mit ausgelieferten Bibliothek Workbox steht in `public/licenses.txt`.
+
+Die Regeln folgen den Systembeschreibungen FORUM D 2012 und FORUM D PLUS 2015. Alle Texte sind eigene Formulierungen. Der Trainer ist keine Veröffentlichung der Herausgeber von Forum D.

@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Übungsprogramm für das Reizen im Bridge nach Forum D",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=22.13"
   },

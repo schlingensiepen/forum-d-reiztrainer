@@ -72,10 +72,14 @@ nav,
   word-spacing: 0.15em;
 }
 
-/* Tables wrap instead of scrolling: nothing is hidden on a phone. */
+/*
+ * Tables wrap instead of scrolling: nothing is hidden on a phone. Long words in the cells carry
+ * soft hyphens, because not every browser can hyphenate German by itself.
+ */
 table {
   width: 100%;
   margin: 1.25rem 0;
+  -webkit-hyphens: auto;
   hyphens: auto;
   border-collapse: collapse;
   font-size: 0.9375rem;

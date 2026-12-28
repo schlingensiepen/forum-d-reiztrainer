@@ -292,7 +292,11 @@ for (const width of [360, 1366]) {
     for (const name of ['Einführung in Forum D', 'Wie funktioniert der Reiztrainer']) {
       await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
     }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const contentWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
+    expect(await contentWidth()).toBe(width);
+    // As in a browser that cannot hyphenate German by itself.
+    await page.addStyleTag({ content: 'table { hyphens: manual !important; }' });
+    expect(await contentWidth()).toBe(width);
     await expectAccessible(page);
   });
 }
