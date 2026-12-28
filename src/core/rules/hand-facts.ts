@@ -28,6 +28,18 @@ export interface HandFacts extends Evaluation {
   readonly stopped: Readonly<Record<Suit, boolean>>;
 }
 
+/** Kinds of distribution: balanced, or named after the number of suits with four or more cards. */
+export const HAND_TYPES = ['balanced', 'oneSuited', 'twoSuited', 'threeSuited'] as const;
+/** One of the {@link HAND_TYPES}. */
+export type HandType = (typeof HAND_TYPES)[number];
+
+/** The kind of a distribution. Every hand has exactly one. */
+export function handType({ balanced, shape }: Pick<HandFacts, 'balanced' | 'shape'>): HandType {
+  if (balanced) return 'balanced';
+  const longSuits = shape.filter((length) => length >= 4).length;
+  return longSuits === 1 ? 'oneSuited' : longSuits === 2 ? 'twoSuited' : 'threeSuited';
+}
+
 const BALANCED_SHAPES = ['4333', '4432', '5332'];
 
 function qualityOf(ranks: readonly Rank[], points: number): number {

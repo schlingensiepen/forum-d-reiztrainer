@@ -125,7 +125,11 @@ export class AppElement extends HTMLElement {
     const round = createRound(id);
     if (writeCalls(round) !== saved.calls) return false;
     this.#round = round;
-    this.#enter(saved.progress);
+    const { phase } = saved.progress;
+    // Evaluations stored by older versions lack the kind of distribution: ask again.
+    const outdated =
+      phase.name === 'assess' && typeof phase.answer === 'object' && !('type' in phase.answer);
+    this.#enter(outdated ? START : saved.progress);
     return true;
   }
 

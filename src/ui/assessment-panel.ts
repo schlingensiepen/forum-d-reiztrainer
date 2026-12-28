@@ -1,5 +1,7 @@
 import type { Suit } from '../core/cards';
 import type { Assessment } from '../core/round';
+import { HAND_TYPES, type HandType } from '../core/rules/hand-facts';
+import { texts } from '../i18n/de';
 import { SUIT_ORDER } from './cards';
 import { cloneTemplate, part } from './template';
 
@@ -24,10 +26,12 @@ export function assessmentPanel(onCheck: (assessment: Assessment) => void): Docu
   };
   const check = part<HTMLButtonElement>(view, 'check');
   const hint = part(view, 'hint');
+  let type: HandType | undefined;
   const updateCheck = () => {
-    const complete = SUIT_ORDER.reduce((sum, suit) => sum + values[suit], 0) === HAND_SIZE;
-    check.disabled = !complete;
-    hint.style.visibility = complete ? 'hidden' : 'visible';
+    const allCards = SUIT_ORDER.reduce((sum, suit) => sum + values[suit], 0) === HAND_SIZE;
+    check.disabled = !allCards || !type;
+    hint.textContent = allCards ? texts.needsType : texts.needsCards;
+    hint.style.visibility = check.disabled ? 'visible' : 'hidden';
   };
   for (const field of Object.keys(values) as Field[]) {
     const slot = part(view, field);
@@ -38,10 +42,17 @@ export function assessmentPanel(onCheck: (assessment: Assessment) => void): Docu
       updateCheck();
     });
   }
+  for (const option of HAND_TYPES) {
+    part(view, option).addEventListener('change', () => {
+      type = option;
+      updateCheck();
+    });
+  }
   updateCheck();
   check.addEventListener('click', () => {
+    if (!type) return;
     const { F, FL, ...lengths } = values;
-    onCheck({ highCardPoints: F, lengthPoints: FL, lengths });
+    onCheck({ highCardPoints: F, lengthPoints: FL, lengths, type });
   });
   return view;
 }

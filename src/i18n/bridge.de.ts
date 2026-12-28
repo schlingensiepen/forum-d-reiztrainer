@@ -5,7 +5,7 @@ import type { FitParts } from '../core/evaluation';
 import type { QuizItem, Statement } from '../core/quiz';
 import type { ExplainedCall } from '../core/rules/bidding';
 import { SMALL_SLAM_POINTS } from '../core/rules/fallback';
-import type { HandFacts } from '../core/rules/hand-facts';
+import { handType, type HandFacts, type HandType } from '../core/rules/hand-facts';
 import { limits, NO_LIMIT, type Measure, type Range, type Tag } from '../core/rules/meaning';
 import { seatAfter, type Seat } from '../core/seats';
 import { ruleReasons } from './reasons.de';
@@ -87,12 +87,17 @@ export const callName = (call: Call): string =>
 /** Suit lengths in descending order, e.g. "5-3-3-2". */
 export const shapeText = (hand: HandFacts): string => hand.shape.join('-');
 
-/** The usual name for a distribution. Every hand has exactly one. */
-export function shapeName({ balanced, shape }: Pick<HandFacts, 'balanced' | 'shape'>): string {
-  if (balanced) return 'gleichmäßig';
-  const longSuits = shape.filter((length) => length >= 4).length;
-  return longSuits === 1 ? 'Einfärber' : longSuits === 2 ? 'Zweifärber' : 'Dreifärber';
-}
+/** The usual names for the kinds of distribution. */
+export const handTypeNames: Readonly<Record<HandType, string>> = {
+  balanced: 'gleichmäßig',
+  oneSuited: 'Einfärber',
+  twoSuited: 'Zweifärber',
+  threeSuited: 'Dreifärber',
+};
+
+/** The usual name for the distribution of a hand. */
+export const shapeName = (hand: Pick<HandFacts, 'balanced' | 'shape'>): string =>
+  handTypeNames[handType(hand)];
 
 /** Points and shape of a hand. */
 export const handText = (hand: HandFacts): string =>

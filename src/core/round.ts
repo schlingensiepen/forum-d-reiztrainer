@@ -4,7 +4,7 @@ import { SUITS, type Suit } from './cards';
 import { quizAbout, type QuizItem, type QuizMode } from './quiz';
 import type { Bidding, RuleSet } from './rules/bidding';
 import { bidOut } from './rules/decide';
-import { handFacts, type HandFacts } from './rules/hand-facts';
+import { handFacts, handType, type HandFacts, type HandType } from './rules/hand-facts';
 import { sameCall } from './rules/strain';
 import { SEATS, type Seat } from './seats';
 
@@ -68,12 +68,14 @@ export interface Assessment {
   readonly highCardPoints: number;
   readonly lengthPoints: number;
   readonly lengths: Readonly<Record<Suit, number>>;
+  readonly type: HandType;
 }
 
 /** Whether all values of an evaluation are right. */
 export const isRightAssessment = (given: Assessment, hand: HandFacts): boolean =>
   given.highCardPoints === hand.highCardPoints &&
   given.lengthPoints === hand.lengthPoints &&
+  given.type === handType(hand) &&
   SUITS.every((suit) => given.lengths[suit] === hand.lengths[suit]);
 
 /** An answer of the player; "shown" if the solution was asked for. */

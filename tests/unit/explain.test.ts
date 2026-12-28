@@ -148,6 +148,7 @@ test('names every distribution', () => {
   const names: [string, number[]][] = [
     ['gleichmäßig', [5, 3, 3, 2]],
     ['Einfärber', [6, 3, 2, 2]],
+    ['Einfärber', [7, 3, 3, 0]],
     ['Zweifärber', [5, 4, 3, 1]],
     ['Zweifärber', [5, 5, 3, 0]],
     ['Dreifärber', [4, 4, 4, 1]],

@@ -90,10 +90,11 @@ test('a stored round continues where it was', () => {
 test('checks every value of the evaluation', () => {
   const { facts } = createRound({ ruleSet: 'D', dealer: 'north', dealNumber: 101 });
   const { highCardPoints, lengthPoints, lengths } = facts.south;
-  const right = { highCardPoints, lengthPoints, lengths };
+  const right = { highCardPoints, lengthPoints, lengths, type: 'oneSuited' } as const;
   expect(isRightAssessment(right, facts.south)).toBe(true);
   expect(isRightAssessment({ ...right, highCardPoints: 1 }, facts.south)).toBe(false);
   expect(isRightAssessment({ ...right, lengthPoints: 1 }, facts.south)).toBe(false);
+  expect(isRightAssessment({ ...right, type: 'balanced' }, facts.south)).toBe(false);
   const swapped = { ...lengths, spades: lengths.hearts, hearts: lengths.spades };
   expect(isRightAssessment({ ...right, lengths: swapped }, facts.south)).toBe(false);
 });

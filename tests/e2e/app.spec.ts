@@ -61,9 +61,15 @@ test('plays a whole round with right and wrong answers', async ({ page }) => {
   await set('Anzahl Piks', 'mehr', 3);
   await set('Anzahl Cœurs', 'weniger', 1);
   await expect(button(page, 'Prüfen')).toBeDisabled();
+  await expect(page.getByText('Die vier Farben müssen zusammen 13 Karten ergeben.')).toBeVisible();
   await set('Anzahl Treffs', 'weniger', 1);
+  await expect(button(page, 'Prüfen')).toBeDisabled();
+  await expect(page.getByText('Wähle noch aus, wie diese Verteilung heißt.')).toBeVisible();
+  await page.getByRole('radio', { name: 'Einfärber' }).check();
+  await expectAccessible(page);
   await button(page, 'Prüfen').click();
   await expect(page.getByRole('heading', { name: 'Richtig' })).toBeVisible();
+  await expect(page.locator('.panel .given.right')).toContainText('Einfärber');
   await button(page, 'Weiter').click();
 
   // Own call, wrong: the right one is taken over.
@@ -140,6 +146,23 @@ test('continues the round after a reload', async ({ page }) => {
   await expect(box(page)).toBeVisible();
   await expect(page.getByText('13 F · 15 FL · Verteilung 6-3-2-2 (Einfärber)')).toBeVisible();
   await expect(page.locator('.seat').filter({ hasText: 'Nord' })).toContainText('Passe');
+});
+
+test('asks again if a stored evaluation lacks the kind of distribution', async ({ page }) => {
+  await startRound(page);
+  await page.evaluate(() => {
+    const round = JSON.parse(localStorage.getItem('frd.v1.round') ?? '') as {
+      progress: { phase: object };
+    };
+    const lengths = { spades: 6, hearts: 2, diamonds: 3, clubs: 2 };
+    round.progress.phase = {
+      name: 'assess',
+      answer: { highCardPoints: 13, lengthPoints: 15, lengths },
+    };
+    localStorage.setItem('frd.v1.round', JSON.stringify(round));
+  });
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
 });
 
 test('starts anew if the stored data cannot be read', async ({ page }) => {

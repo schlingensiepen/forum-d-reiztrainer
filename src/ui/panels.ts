@@ -9,6 +9,7 @@ import {
   type Round,
 } from '../core/round';
 import type { ExplainedCall } from '../core/rules/bidding';
+import { handType } from '../core/rules/hand-facts';
 import { sameCall } from '../core/rules/strain';
 import type { Seat } from '../core/seats';
 import {
@@ -16,6 +17,7 @@ import {
   declarerText,
   meaningText,
   handText,
+  handTypeNames,
   rankSign,
   resultText,
   seatNames,
@@ -61,6 +63,7 @@ const assessmentText = (value: Assessment): string =>
     value.highCardPoints,
     value.lengthPoints,
     SUIT_ORDER.map((suit) => `${suitSymbols[suit]}${value.lengths[suit]}`).join(' '),
+    handTypeNames[value.type],
   );
 
 /** Shows how the own hand is evaluated, suit by suit. */
@@ -70,7 +73,7 @@ export function assessedPanel(round: Round, answer: Answer<Assessment>): Documen
   const right = answer !== 'shown' && isRightAssessment(answer, hand);
   setVerdict(view, answer === 'shown' ? 'shown' : right ? 'right' : 'wrong');
   setOptional(view, 'given', answer === 'shown' || right ? undefined : assessmentText(answer));
-  setText(part(view, 'right'), assessmentText(hand));
+  setText(part(view, 'right'), assessmentText({ ...hand, type: handType(hand) }));
   const row = (suit: Suit) => {
     const cards = round.deal.south.filter((card) => card.suit === suit).map(rankSign);
     const points = hand.suitPoints[suit];
@@ -92,7 +95,8 @@ export function assessedPanel(round: Round, answer: Answer<Assessment>): Documen
   const longestFirst = [...SUIT_ORDER].sort((a, b) => hand.lengths[b] - hand.lengths[a]);
   part(view, 'shape').textContent = texts.shapeText(
     longestFirst.map((suit) => suitCount(hand.lengths[suit], suit)).join(', '),
-    shapeName(hand),
+    shapeText(hand),
+    handType(hand),
   );
   return view;
 }

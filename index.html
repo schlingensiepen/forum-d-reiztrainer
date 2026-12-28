@@ -226,7 +226,28 @@
           <span class="counter" role="group" aria-label="Anzahl Karos" data-part="diamonds"></span>
         </div>
       </div>
-      <p class="hint" data-part="hint">Die vier Farben müssen zusammen 13 Karten ergeben.</p>
+      <fieldset class="hand-types" aria-describedby="hand-type-rule">
+        <legend>Wie heißt diese Verteilung?</legend>
+        <p class="hint" id="hand-type-rule">
+          4-3-3-3, 4-4-3-2 und 5-3-3-2 sind gleichmäßig. Bei allen anderen zählst du die Farben mit
+          mindestens vier Karten.
+        </p>
+        <div class="hand-type-options">
+          <label class="statement">
+            <input type="radio" name="hand-type" data-part="balanced" />gleichmäßig
+          </label>
+          <label class="statement">
+            <input type="radio" name="hand-type" data-part="oneSuited" />Einfärber
+          </label>
+          <label class="statement">
+            <input type="radio" name="hand-type" data-part="twoSuited" />Zweifärber
+          </label>
+          <label class="statement">
+            <input type="radio" name="hand-type" data-part="threeSuited" />Dreifärber
+          </label>
+        </div>
+      </fieldset>
+      <p class="hint" data-part="hint"></p>
       <div class="buttons">
         <button type="button" class="primary" data-action="check" data-part="check">Prüfen</button>
         <button type="button" data-action="show">Lösung anzeigen</button>
