@@ -520,6 +520,8 @@ export const ruleReasons: Readonly<Record<string, string>> = {
   // Partner has opened, the opponent has doubled
   K201: `Ab 10 F wird rekontriert. ${REDOUBLE}`,
   K202: `Das Kontra ändert daran nichts: Der Fit steht fest, das Blatt hat 6 bis 10 FV. ${SIMPLE_RAISE}`,
+  K207: `Der Fit steht fest, für ein Rekontra fehlen aber Figurenpunkte. Mit 11 bis 12 FV wird deshalb gehoben, als hätte der Gegner nicht kontriert. ${INVITE_RAISE} ${OWN}`,
+  K208: `Der Fit steht fest, für ein Rekontra fehlen aber Figurenpunkte. Ab 13 FV wird deshalb gehoben, als hätte der Gegner nicht kontriert. ${GAME_ENOUGH} ${OWN}`,
   K203: `Auch nach dem Kontra genügen vier Karten und 7 FL, um eine Farbe auf der Einerstufe zu zeigen. ${PARTNER_UNLIMITED}`,
   K204: 'Eine gute Sechserfarbe und 6 bis 10 F: Mit 10 F oder mehr wäre meist rekontriert worden. Der Partner weiß also, dass das Gebot nur zum Spielen gedacht ist, und darf passen.',
   K205: 'Das Blatt ist gleichmäßig mit 7 bis 10 FL, ohne Fit und ohne Farbe, die zu zeigen wäre. 1 SA sagt das, und der Partner darf passen.',

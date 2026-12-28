@@ -139,6 +139,36 @@ const K2: RuleTable = [
     forcing: 'none',
   },
   {
+    id: 'K207',
+    task: 'WETT-FIT',
+    situation: [(v) => isMajor(v.partner)],
+    hand: [(v) => v.len(v.partner) >= 3, (v) => v.fv >= 11, (v) => v.fv <= 12],
+    call: { level: 3, in: 'partner' },
+    promise: {
+      strength: [
+        { in: 'FV', min: 11, max: 12 },
+        { in: 'F', max: 9 },
+      ],
+      length: [{ of: 'partner', min: 3 }],
+    },
+    forcing: 'invitational',
+  },
+  {
+    id: 'K208',
+    task: 'WETT-FIT',
+    situation: [(v) => isMajor(v.partner)],
+    hand: [(v) => v.len(v.partner) >= 3, (v) => v.fv >= 13],
+    call: { level: 4, in: 'partner' },
+    promise: {
+      strength: [
+        { in: 'FV', min: 13 },
+        { in: 'F', max: 9 },
+      ],
+      length: [{ of: 'partner', min: 3 }],
+    },
+    forcing: 'none',
+  },
+  {
     id: 'K203',
     task: 'WETT-FARBE',
     choose: cheapestNewAtOne,

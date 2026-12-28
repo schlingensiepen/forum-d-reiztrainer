@@ -442,6 +442,8 @@ export class AppElement extends HTMLElement {
       const hint = cloneTemplate('install');
       part(hint, 'install').hidden = way !== 'button';
       part(hint, 'how-ios').hidden = way !== 'by-hand';
+      // Safari does not tell whether the trainer is on the home screen already.
+      part(hint, 'have').hidden = way !== 'by-hand';
       extras.push(hint);
     }
     return extras;
