@@ -143,6 +143,16 @@ const TERMS: readonly (Term & { readonly pattern: RegExp })[] = [
     pattern: /Strafkontra/,
     text: 'Ein Kontra in der Erwartung, dass die Gegner ihren Kontrakt nicht erfüllen. Der Partner soll passen.',
   },
+  {
+    name: 'Lebensohl',
+    pattern: /Lebensohl/,
+    text: 'Eine Vereinbarung: 2 SA ist künstlich und bittet den Partner um 3♣. Damit lassen sich starke und schwache Blätter unterscheiden, wenn der Gegner auf der Zweierstufe gereizt hat.',
+  },
+  {
+    name: 'Supportkontra',
+    pattern: /Support(re)?kontra/,
+    text: 'Ein Kontra oder Rekontra des Eröffners, das genau drei Karten in der Oberfarbe des Partners zeigt. Eine Hebung verspricht dagegen vier.',
+  },
 ];
 
 /** Finds the technical terms a text uses, in a fixed order. */

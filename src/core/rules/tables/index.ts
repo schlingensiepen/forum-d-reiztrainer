@@ -6,6 +6,8 @@ import { notrump } from './notrump';
 import { strong } from './strong';
 import { defence } from './defence';
 import { competition } from './competition';
+import { competitionPlus } from './competition-plus';
+import { defencePlus } from './defence-plus';
 
 /** All rule tables by the situation they cover. */
 export const TABLES = {
@@ -17,6 +19,8 @@ export const TABLES = {
   ...strong,
   ...defence,
   ...competition,
+  ...defencePlus,
+  ...competitionPlus,
 };
 
 /** Name of a rule table. */

@@ -7,7 +7,20 @@ import type { View } from './view';
 
 /** A suit named by its role: chosen by the rule, or shown by a player. */
 export type Target =
-  Strain | 'chosen' | 'partner' | 'own' | 'theirs' | 'opening' | 'second' | 'fourth' | 'unbidMinor';
+  | Strain
+  | 'chosen'
+  | 'partner'
+  | 'own'
+  | 'theirs'
+  | 'opening'
+  | 'second'
+  | 'fourth'
+  | 'unbidMinor'
+  | 'theirOpening'
+  | 'lowestFree'
+  | 'nextFree'
+  | 'otherMajor'
+  | 'unnamed';
 /** The call of a rule: fixed level, cheapest bid, single jump, or no bid at all. */
 export type CallSpec =
   | 'pass'
@@ -68,6 +81,11 @@ function strainOf(target: Target, position: Position, chosen?: Suit): Strain | u
     case 'second':
     case 'fourth':
     case 'unbidMinor':
+    case 'theirOpening':
+    case 'lowestFree':
+    case 'nextFree':
+    case 'otherMajor':
+    case 'unnamed':
       return position[target];
     default:
       return target;
@@ -197,7 +215,7 @@ export function rulesBehind(
   position: Position,
   call: Call,
 ): { readonly rule: Rule; readonly chosen: Suit | undefined }[] {
-  return table.flatMap((rule) =>
+  const behind = table.flatMap((rule) =>
     (usesChosen(rule.call) ? SUITS : [undefined]).flatMap((chosen) => {
       const own = callOf(rule.call, position, chosen);
       if (!own || !sameCall(own, call)) return [];
@@ -208,6 +226,9 @@ export function rulesBehind(
       return possible ? [{ rule, chosen }] : [];
     }),
   );
+  // Nobody names a suit of the opponents naturally as long as the bid has a conventional meaning.
+  const conventional = behind.filter(({ chosen }) => !chosen || !position.theirSuits.has(chosen));
+  return conventional.length > 0 ? conventional : behind;
 }
 
 /**

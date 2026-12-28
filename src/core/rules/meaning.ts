@@ -29,7 +29,35 @@ export type Tag =
   /** Shows a stopper and asks for further ones on the way to 3NT. */
   | 'stopper'
   /** Shows a stopper only. */
-  | 'shows-stopper';
+  | 'shows-stopper'
+  /** Shows two suits; the partner chooses. */
+  | 'two-suiter'
+  /** Both majors against 1NT. */
+  | 'both-majors'
+  /** Asks for the longer major. */
+  | 'longer-major'
+  /** One long major, still unnamed. */
+  | 'major-suiter'
+  /** One long minor, still unnamed. */
+  | 'minor-suiter'
+  /** Asks which major and how strong. */
+  | 'ask-suiter'
+  /** The partner passes or bids the other major. */
+  | 'correct-major'
+  /** The partner passes or bids the other minor. */
+  | 'correct-minor'
+  /** 2NT that asks for 3 clubs. */
+  | 'lebensohl'
+  /** Double with exactly three cards for the partner's major. */
+  | 'support'
+  /** Double that invites to game in the partner's suit. */
+  | 'game-try'
+  /** Double with the last suit and a doubleton for the partner. */
+  | 'snapdragon'
+  /** Double that shows points only. */
+  | 'values'
+  /** Double that asks for the lead of this suit. */
+  | 'lead';
 
 /** What a call tells everybody at the table about the hand of the caller. */
 export interface Meaning {

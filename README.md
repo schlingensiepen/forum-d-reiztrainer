@@ -4,7 +4,7 @@ Der Forum-D-Reiztrainer hilft Bridge-Spielenden, das Reizen nach Forum D zu übe
 
 **Ausprobieren:** <https://schlingensiepen.github.io/forum-d-reiztrainer/>
 
-**Stand:** Eine Runde lässt sich vollständig spielen, von der Blattbewertung bis zur Erklärung aller Gebote. Von FORUM D 2012 sind die Regeln umgesetzt, zu denen die Unterlage Bedingung und Gebot nennt. „D plus“ enthält bisher nur die Teile der Gegen- und Wettbewerbsreizung, die eine Regel aus „D“ ersetzen.
+**Stand:** Eine Runde lässt sich vollständig spielen, von der Blattbewertung bis zur Erklärung aller Gebote. Von FORUM D 2012 sind die Regeln umgesetzt, zu denen die Unterlage Bedingung und Gebot nennt. „D plus“ ergänzt die Gegenreizung und die Reizung nach einem Eingriff der Gegner; einige seltene Vereinbarungen fehlen noch.
 
 ## Entwickeln
 
@@ -43,7 +43,7 @@ Jeder Push auf `main` prüft den Stand auf GitHub und veröffentlicht ihn danach
 - **Markup steht nur in `index.html`.** Jedes Widget ist dort ein `<template>`. Der Code klont es mit `cloneTemplate` und füllt die Stellen mit `data-part`; er baut selbst keine Elemente. So ist das Aussehen an einer Stelle les- und änderbar. ESLint weist `innerHTML`, `createElement` und Ähnliches ab.
 - **Beispiele im Handbuch werden geprüft.** Jedes Beispielgebot trägt Blatt, bisherige Reizung und Gebot als `data-`Attribute; `tests/unit/manual.test.ts` lässt die Reizregeln darüber laufen. Ändert sich eine Regel, fällt ein überholtes Beispiel auf.
 - **`src/core/` kennt keinen Browser.** Die Reizregeln müssen sich ohne Oberfläche über viele tausend Blätter prüfen lassen. ESLint weist Importe aus `ui`, `i18n` und `sw` ab.
-- **Jede Reizregel steht genau einmal**, als Zeile einer Tabelle in `src/core/rules/tables/`. Gebot, Quiz und Erklärung entstehen aus derselben Zeile und können sich nicht widersprechen. Die Begründung dazu steht in `src/i18n/reasons.de.ts`.
+- **Jede Reizregel steht genau einmal**, als Zeile einer Tabelle in `src/core/rules/tables/`. Gebot, Quiz und Erklärung entstehen aus derselben Zeile und können sich nicht widersprechen. Die Begründung dazu steht in `src/i18n/reasons.de.ts`, die für „D plus“ in `reasons-plus.de.ts`.
 - **Wo Forum D nichts sagt, entscheidet eine eigene Regel** (`src/core/rules/fallback.ts`). Der Trainer weist im Text darauf hin.
 - **Das richtige Gebot zählt immer**, auch wenn anders geboten wurde. Eine Runde ist deshalb durch ihre Kennung (Regelwerk, Geber, Nummer) vollständig bestimmt und wiederholbar.
 - **Kein UI-Framework.** Die Oberfläche besteht aus wenigen Bausteinen; native Web-Components reichen dafür und altern nicht mit einer fremden Bibliothek.

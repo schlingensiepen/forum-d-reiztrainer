@@ -6,7 +6,7 @@ import type { QuizItem, Statement } from '../core/quiz';
 import type { ExplainedCall } from '../core/rules/bidding';
 import { SMALL_SLAM_POINTS } from '../core/rules/fallback';
 import type { HandFacts } from '../core/rules/hand-facts';
-import { limits, NO_LIMIT, type Measure, type Range } from '../core/rules/meaning';
+import { limits, NO_LIMIT, type Measure, type Range, type Tag } from '../core/rules/meaning';
 import { seatAfter, type Seat } from '../core/seats';
 import { ruleReasons } from './reasons.de';
 
@@ -167,6 +167,57 @@ function forcingText({ call, forcing, meaning, seat }: Shown): string {
   }
 }
 
+/** Conventions of the rule set "D plus". */
+const PLUS_CONVENTIONS: readonly (readonly [Tag, string])[] = [
+  [
+    'two-suiter',
+    'Die Ansage ist künstlich und zeigt zwei Farben auf einmal. Der Partner soll die bessere davon wählen.',
+  ],
+  [
+    'both-majors',
+    'Die Ansage ist künstlich und zeigt beide Oberfarben. Der Partner soll die bessere davon wählen.',
+  ],
+  ['longer-major', 'Das Gebot ist künstlich und fragt nach der längeren Oberfarbe.'],
+  [
+    'major-suiter',
+    'Das Gebot ist künstlich und zeigt eine lange Oberfarbe. Welche es ist, erfährt der Partner erst später.',
+  ],
+  [
+    'minor-suiter',
+    'Das Kontra ist künstlich und zeigt eine lange Unterfarbe. Welche es ist, erfährt der Partner erst später.',
+  ],
+  [
+    'ask-suiter',
+    'Das Gebot ist künstlich und fragt, welche Oberfarbe gemeint ist und wie stark das Blatt ist.',
+  ],
+  [
+    'correct-major',
+    'Der Partner passt, wenn das seine lange Oberfarbe ist. Sonst bietet er die andere.',
+  ],
+  [
+    'correct-minor',
+    'Der Partner passt, wenn Treff seine lange Unterfarbe ist. Sonst bietet er Karo.',
+  ],
+  [
+    'lebensohl',
+    'Das Gebot ist künstlich und heißt Lebensohl: Der Partner soll 3♣ bieten. Was gemeint ist, zeigt erst das nächste Gebot.',
+  ],
+  [
+    'support',
+    'Das ist ein Supportkontra oder Supportrekontra: Es zeigt genau drei Karten in der Oberfarbe des Partners.',
+  ],
+  [
+    'game-try',
+    'Dieses Kontra will nicht bestrafen. Es lädt zum Vollspiel in der Farbe des Partners ein.',
+  ],
+  [
+    'snapdragon',
+    'Dieses Kontra will nicht bestrafen. Es zeigt die letzte ungereizte Farbe und zwei Karten in der Farbe des Partners.',
+  ],
+  ['values', 'Die Ansage zeigt Punkte und keine bestimmte Farbe.'],
+  ['lead', 'Das Kontra zeigt eine gute Farbe und bittet den Partner, sie auszuspielen.'],
+];
+
 /** What a conventional call is good for; undefined if the call is natural. */
 function conventionText({ call, meaning }: Shown): string | undefined {
   const { tags, transferTo } = meaning;
@@ -192,6 +243,8 @@ function conventionText({ call, meaning }: Shown): string | undefined {
     return 'Der Partner passt, wenn das seine lange Farbe ist. Sonst bietet er die andere Unterfarbe.';
   }
   if (tags.has('quantitative')) return 'Mit Maximum soll der Partner den Schlemm bieten.';
+  const plus = PLUS_CONVENTIONS.find(([tag]) => tags.has(tag));
+  if (plus) return plus[1];
   if (tags.has('takeout')) {
     return 'Das ist ein Informationskontra: Der Partner soll eine der übrigen Farben nennen.';
   }

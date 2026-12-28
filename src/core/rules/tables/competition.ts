@@ -1,4 +1,4 @@
-import { isMajor } from '../strain';
+import { isMajor, rank } from '../strain';
 import {
   acceptableSixCardSuit,
   cheapestNewAtOne,
@@ -58,6 +58,11 @@ const K1: RuleTable = [
   {
     id: 'K104',
     task: 'WETT-UEBERRUF',
+    // Above four of the partner's major there is no room left for asking.
+    situation: [
+      (v) =>
+        !isMajor(v.partner) || v.cheapestLevel(v.theirs) <= 3 || rank(v.theirs) < rank(v.partner),
+    ],
     hand: [
       (v) => (isMajor(v.partner) ? v.len(v.partner) >= 3 : v.len(v.partner) >= 5),
       (v) => v.fv >= 15,
@@ -65,6 +70,18 @@ const K1: RuleTable = [
     call: { cheapest: 'theirs' },
     promise: { length: [{ of: 'partner', min: 3 }], tags: ['cue-bid', 'artificial'] },
     forcing: 'game',
+  },
+  {
+    id: 'K114',
+    task: 'WETT-FIT',
+    situation: [
+      (v) => isMajor(v.partner),
+      (v) => v.cheapestLevel(v.theirs) > 3 && rank(v.theirs) > rank(v.partner),
+    ],
+    hand: [(v) => v.len(v.partner) >= 3, (v) => v.fv >= 15],
+    call: { level: 4, in: 'partner' },
+    promise: { strength: [{ in: 'FV', min: 15 }], length: [{ of: 'partner', min: 3 }] },
+    forcing: 'none',
   },
   {
     id: 'K108',
@@ -340,11 +357,27 @@ const PK1: RuleTable = [
   {
     id: 'PK102',
     task: 'WETT-UEBERRUF',
-    situation: [(v) => isMajor(v.partner)],
+    situation: [
+      (v) => isMajor(v.partner),
+      // Above four of the partner's suit there is no room left for asking.
+      (v) => v.cheapestLevel(v.theirs) <= 3 || rank(v.theirs) < rank(v.partner),
+    ],
     hand: [(v) => v.len(v.partner) >= 3, (v) => v.fv >= 11],
     call: { cheapest: 'theirs' },
     promise: { length: [{ of: 'partner', min: 3 }], tags: ['cue-bid', 'artificial'] },
     forcing: 'one-round',
+  },
+  {
+    id: 'PK114',
+    task: 'WETT-FIT',
+    situation: [
+      (v) => isMajor(v.partner),
+      (v) => v.cheapestLevel(v.theirs) > 3 && rank(v.theirs) > rank(v.partner),
+    ],
+    hand: [(v) => v.len(v.partner) >= 3, (v) => v.fv >= 11],
+    call: { level: 4, in: 'partner' },
+    promise: { strength: [{ in: 'FV', min: 11 }], length: [{ of: 'partner', min: 3 }] },
+    forcing: 'none',
   },
   {
     id: 'PK103',
@@ -372,7 +405,7 @@ const PK1: RuleTable = [
   {
     id: 'PK105',
     task: 'WETT-UEBERRUF',
-    situation: [(v) => !isMajor(v.partner)],
+    situation: [(v) => !isMajor(v.partner), (v) => v.cheapestLevel(v.theirs) <= 3],
     hand: [
       (v) => v.fl >= 11,
       (v) => v.len(v.partner) >= 5,

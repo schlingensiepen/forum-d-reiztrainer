@@ -137,7 +137,9 @@ test('gives only objections that are true', () => {
 });
 
 test('every rule has a reason and every reason a rule', () => {
-  const ids = Object.values(TABLES).flatMap((table) => table.map((rule) => rule.id));
+  // Tables of "D plus" share some rules with the others, but no id stands for two rules.
+  const rules = new Set(Object.values(TABLES).flat());
+  const ids = [...rules].map((rule) => rule.id);
   expect(new Set(ids).size).toBe(ids.length);
   expect(Object.keys(ruleReasons).sort()).toEqual([...ids].sort());
 });

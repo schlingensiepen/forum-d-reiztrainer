@@ -1,36 +1,36 @@
+import { plusReasons } from './reasons-plus.de';
+import {
+  CUE_ASK,
+  CUE_FIT,
+  DOUBLE_STRONG,
+  GAME_ENOUGH,
+  INVITE_RAISE,
+  OVERCALL_NT,
+  OWN,
+  PENALTY,
+  PREEMPT,
+  SIMPLE_RAISE,
+  TAKEOUT,
+} from './reasons-shared.de';
+
 // Sentences that several rules share.
-const OWN = 'Das ist eine eigene Festlegung des Trainers.';
-const PREEMPT =
-  'Mit so wenigen Punkten und so langer Farbe nimmt das hohe Gebot den Gegnern den Platz, sich über ihre Karten zu verständigen.';
+
 const STRONG_CLUBS =
   'Das Gebot ist künstlich und sagt nichts über Treff. Es kündigt ein sehr starkes Blatt an, das der Eröffner beim nächsten Mal beschreibt.';
 const PARTNER_UNLIMITED =
   'Der Partner darf nicht passen, denn die Stärke ist nach oben offen und das Vollspiel noch möglich.';
-const INVITE_RAISE =
-  'Das Vollspiel gelingt nur, wenn der Eröffner mehr als das Minimum hat. Danach fragt die Einladung.';
-const SIMPLE_RAISE =
-  'Der Partner erfährt, dass die Trumpffarbe gefunden ist, das Blatt aber schwach ist. Er geht nur mit einem deutlich stärkeren Blatt weiter.';
+
 const JUMP_SUIT =
   'Der Sprung zeigt sofort, dass ein Schlemm möglich ist und die Farbe fast allein als Trumpf genügt.';
-const GAME_ENOUGH = 'Mit dem Minimum des Eröffners reicht das zusammen für das Vollspiel.';
-const DOUBLE_STRONG =
-  'Für ein einfaches Farbgebot ist das Blatt zu stark. Der Spieler kontriert deshalb erst und zeigt seine Farbe oder Sans-Atout in der nächsten Runde.';
-const OVERCALL_NT =
-  'Das entspricht einer Eröffnung mit 1 SA. Der Stopper ist nötig, weil die Gegner ihre Farbe ausspielen werden.';
-const TAKEOUT =
-  'Das Kontra will nicht bestrafen. Es bittet den Partner, seine beste Farbe unter den übrigen zu nennen.';
+
 const OVERCALL_ONE =
   'Das Gebot zeigt dem Partner, welche Farbe er ausspielen soll, und macht den Gegnern den Kontrakt streitig.';
-const CUE_FIT =
-  'Mit dem Gebot in der Farbe der Gegner will niemand diese Farbe spielen. Es sagt dem Partner: Fit und ein gutes Blatt, für die einfache Hebung zu stark.';
-const CUE_ASK =
-  'Mit dem Gebot in der Farbe der Gegner will niemand diese Farbe spielen. Es zeigt Stärke und bittet den Partner, sein Blatt näher zu beschreiben.';
+
 const NEGATIVE_DOUBLE =
   'Das Kontra will nicht bestrafen. Für ein Gebot in der Oberfarbe fehlt Länge oder Stärke, der Partner erfährt so trotzdem von ihr.';
 const REDOUBLE =
   'Mit der Eröffnung des Partners hat die eigene Seite die Mehrheit der Punkte. Das Rekontra sagt das und lässt offen, ob selbst gespielt oder der Gegner bestraft wird.';
-const PENALTY =
-  'Mit der Stärke des Partners zusammen hat die eigene Seite klar die Mehrheit der Punkte. Die Gegner werden ihren Kontrakt kaum erfüllen.';
+
 const NEW_SUIT_AFTER_OVERCALL =
   'Je höher das Gebot, desto mehr Stärke ist nötig. Hier genügt sie: auf der Einerstufe ab 7 FL, auf der Zweierstufe ab 11 FL mit fünf Karten, auf der Dreierstufe ab 13 FL.';
 const STOPPERS_FOUND =
@@ -47,7 +47,7 @@ const BOTH_LONG = 'In beiden Oberfarben sind mindestens fünf Karten da.';
  * Reason for each table rule in one to three sentences: what the hand must be like, and why that
  * leads to the call or what the partner learns from it. `{x}` stands for the chosen suit.
  */
-export const ruleReasons: Readonly<Record<string, string>> = {
+const commonReasons: Readonly<Record<string, string>> = {
   // Opening
   E01: 'Ab 24 FL genügt das eigene Blatt fast allein für das Vollspiel. 2♦ sagt nichts über Karo, sondern nur: sehr stark, bitte bis zum Vollspiel weiterbieten.',
   E02: `Beide Oberfarben sind mindestens zu fünft und sehr gut, dazu kommen 18 bis 21 F. Dafür ist die Eröffnung 2♣ da. ${STRONG_CLUBS}`,
@@ -509,6 +509,7 @@ export const ruleReasons: Readonly<Record<string, string>> = {
   K101: `Die Gegenreizung ändert nichts: Der Fit in der Oberfarbe steht fest, dazu kommen bis zu 14 FV. ${GAME_ENOUGH}`,
   K102: `Die Gegenreizung ändert nichts: Der Fit steht fest, für das Vollspiel fehlt noch etwas. ${INVITE_RAISE}`,
   K103: `Die Gegenreizung ändert nichts: Der Fit steht fest, das Blatt hat 6 bis 10 FV. ${SIMPLE_RAISE}`,
+  K114: 'Der Gegner hat so hoch gesperrt, dass ein Gebot in seiner Farbe über das Vollspiel hinausführen würde. Mit drei Trümpfen und mindestens 15 FV wird deshalb 4 in der Farbe des Partners geboten. Dieser Ausweg ist eine eigene Festlegung des Trainers.',
   K104: 'Der Fit ist gut, und die Stärke reicht für das Vollspiel. Das Gebot in der Farbe der Gegner sagt beides. Diese Farbe will niemand spielen, und bis zum Vollspiel darf niemand passen.',
   K108: `Die eigene Farbe wird auch nach der Gegenreizung gezeigt. ${NEW_SUIT_AFTER_OVERCALL}`,
   K109: `Das Kontra zeigt, dass die Oberfarbe, die noch niemand gereizt hat, zu viert da ist, oder beide. ${NEGATIVE_DOUBLE}`,
@@ -605,3 +606,5 @@ export const ruleReasons: Readonly<Record<string, string>> = {
   PK405:
     'Der Partner hat seine Stärke mit 1 SA genau gezeigt, und mit höchstens 8 FL reicht es zusammen kaum für ein Vollspiel. Eine Farbe, für die sich ein Gebot lohnt, ist nicht da. Deshalb: Passe.',
 };
+
+export const ruleReasons: Readonly<Record<string, string>> = { ...commonReasons, ...plusReasons };

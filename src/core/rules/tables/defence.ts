@@ -474,6 +474,69 @@ const PG: RuleTable = [
     forcing: 'one-round',
   },
   {
+    id: 'PG10',
+    task: 'GEG-ZWEIF',
+    situation: [(v) => !isMajor(v.theirs)],
+    hand: [(v) => v.f >= 8, (v) => v.len('hearts') >= 5, (v) => v.len('spades') >= 5],
+    call: { level: 2, in: 'diamonds' },
+    promise: {
+      strength: [{ in: 'F', min: 8 }],
+      length: [
+        { of: 'hearts', min: 5 },
+        { of: 'spades', min: 5 },
+      ],
+      tags: ['two-suiter', 'artificial'],
+    },
+    forcing: 'one-round',
+  },
+  {
+    id: 'PG11',
+    task: 'GEG-ZWEIF',
+    hand: [(v) => v.f >= 8, (v) => v.len(v.lowestFree) >= 5, (v) => v.len(v.nextFree) >= 5],
+    call: { level: 2, in: 'notrump' },
+    promise: {
+      strength: [{ in: 'F', min: 8 }],
+      length: [
+        { of: 'lowestFree', min: 5 },
+        { of: 'nextFree', min: 5 },
+      ],
+      tags: ['two-suiter', 'artificial'],
+    },
+    forcing: 'one-round',
+  },
+  {
+    id: 'PG12',
+    task: 'GEG-ZWEIF',
+    situation: [(v) => isMajor(v.theirs)],
+    hand: [(v) => v.f >= 8, (v) => v.len(v.otherMajor) >= 5, (v) => v.len('clubs') >= 5],
+    call: { cheapest: 'theirs' },
+    promise: {
+      strength: [{ in: 'F', min: 8 }],
+      length: [
+        { of: 'otherMajor', min: 5 },
+        { of: 'clubs', min: 5 },
+      ],
+      tags: ['two-suiter', 'artificial'],
+    },
+    forcing: 'one-round',
+  },
+  {
+    id: 'PG13',
+    task: 'GEG-ZWEIF',
+    situation: [(v) => isMajor(v.theirs)],
+    hand: [(v) => v.f >= 8, (v) => v.len(v.otherMajor) >= 5, (v) => v.len('diamonds') >= 5],
+    call: { level: 3, in: 'clubs' },
+    promise: {
+      strength: [{ in: 'F', min: 8 }],
+      length: [
+        { of: 'otherMajor', min: 5 },
+        { of: 'diamonds', min: 5 },
+      ],
+      tags: ['two-suiter', 'artificial'],
+    },
+    forcing: 'one-round',
+  },
+  {
     id: 'PG02',
     task: 'GEG-SA',
     hand: [(v) => v.fl >= 15, (v) => v.fl <= 18, (v) => v.balanced, (v) => v.stops(v.theirs)],
@@ -484,6 +547,7 @@ const PG: RuleTable = [
   {
     id: 'PG03',
     task: 'GEG-SPERR',
+    situation: [(v, x) => !(x === 'clubs' && isMajor(v.theirs))],
     choose: weakJumpSeven,
     hand: [(v) => v.f >= 6, (v) => v.f <= 10, (v, x) => v.cheapestLevel(x) <= 2],
     call: { level: 3, in: 'chosen' },
@@ -493,7 +557,8 @@ const PG: RuleTable = [
   {
     id: 'PG04',
     task: 'GEG-SPERR',
-    situation: [(v, x) => rank(x) > rank(v.theirs)],
+    // Two diamonds over a club shows both majors.
+    situation: [(v, x) => isMajor(x) && rank(x) > rank(v.theirs)],
     choose: weakJumpSix,
     hand: [(v) => v.f >= 6, (v) => v.f <= 10],
     call: { level: 2, in: 'chosen' },
@@ -512,7 +577,8 @@ const PG: RuleTable = [
   {
     id: 'PG06',
     task: 'GEG-FARBE',
-    situation: [(_, x) => !isMajor(x)],
+    // Two diamonds over a club shows both majors.
+    situation: [(v, x) => !isMajor(x) && !(x === 'diamonds' && v.theirs === 'clubs')],
     choose: overcallTwo,
     hand: [
       (v) => v.fl >= 11,
@@ -554,6 +620,14 @@ const PG: RuleTable = [
 
 /** Wiederbelebung in vierter Hand nach 1 in Farbe – Passe – Passe, Regelwerk D plus */
 const PW: RuleTable = [
+  {
+    id: 'PW07',
+    task: 'GEG-SA',
+    hand: [(v) => v.fl >= 18, (v) => v.fl <= 19, (v) => v.balanced, (v) => v.stops(v.theirs)],
+    call: { level: 2, in: 'notrump' },
+    promise: { strength: [{ in: 'FL', min: 18, max: 19 }], balanced: true },
+    forcing: 'none',
+  },
   {
     id: 'PW01',
     task: 'GEG-KONTRA',

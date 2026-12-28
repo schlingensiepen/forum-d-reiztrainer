@@ -3,6 +3,7 @@ import { sameSide, seatAfter } from '../seats';
 import type { Position } from './bidding';
 import type { Tag } from './meaning';
 import { isBid, isGame, isMajor, rank } from './strain';
+import { plusSituation } from './situation-plus';
 import type { TableId } from './tables';
 
 const isMinor = (strain: Strain): boolean => strain === 'clubs' || strain === 'diamonds';
@@ -22,7 +23,7 @@ const ANSWERS: readonly (readonly [Tag, TableId])[] = [
 ];
 
 /** The bidding from the opening bid on, seen from the player whose turn it is. */
-interface Course {
+export interface Course {
   readonly entries: Position['bidding']['calls'];
   readonly opening: Extract<Call, { type: 'bid' }>;
   /** Call of the right-hand opponent. */
@@ -144,7 +145,7 @@ function defence(position: Position, course: Course): TableId | undefined {
     return plus ? (direct ? 'PG' : 'PW') : 'G';
   }
   if (ours.length > 1 || first !== entries.at(-2)) return undefined;
-  if (!['G', 'PG', 'PW'].includes(first.table ?? '')) return undefined;
+  if (!['G', 'PG', 'PW', 'PS'].includes(first.table ?? '')) return undefined;
   const { call } = first;
   if (call.type === 'double') return isPass(right) || right?.type === 'redouble' ? 'GX' : 'GXB';
   if (call.type !== 'bid') return undefined;
@@ -178,6 +179,10 @@ export function situationOf(position: Position): TableId | undefined {
     right: entries.at(-1)?.call,
     oneOfSuit: opening.level === 1 && opening.strain !== 'notrump',
   };
+  if (position.bidding.ruleSet === 'D+') {
+    const plus = plusSituation(position, course);
+    if (plus) return plus;
+  }
   const convention = conventions(position, course);
   if (convention) return convention;
   if (opener.seat === position.seat) return openersRebid(course);

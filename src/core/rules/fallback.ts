@@ -27,8 +27,16 @@ export interface FallbackDecision {
 const isOurs = (position: Position): boolean =>
   !!position.lastBid && sameSide(position.lastBid.seat, position.seat);
 
-const hasReachedGame = (position: Position): boolean =>
-  isOurs(position) && !!position.lastBid && isGame(position.lastBid.bid);
+/** A bid in the opponents' suit is never meant as the contract, however high it is. */
+const hasReachedGame = (position: Position): boolean => {
+  const last = position.lastBid;
+  return (
+    isOurs(position) &&
+    !!last &&
+    isGame(last.bid) &&
+    !(last.seat === position.partnerSeat && position.lastTags(last.seat).has('cue-bid'))
+  );
+};
 
 const sideHasActed = (position: Position): boolean =>
   position.bidding.calls.some(

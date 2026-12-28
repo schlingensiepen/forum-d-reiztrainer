@@ -329,3 +329,65 @@ export const isNegativeDouble = (view: View): boolean => {
     major === 'hearts' && (view.len('hearts') === 4 || (view.len('hearts') >= 5 && view.fl <= 10))
   );
 };
+
+// Rule set "D plus"
+
+/** Suit of the partner's two-suiter: a major with a fit first, otherwise the longer one. */
+export const suitOfTwo: SuitChoice = (view) => {
+  const suits = view.partnerKnown.shown.filter((suit) => !view.theirSuits.has(suit));
+  const fits = suits.filter((suit) => isMajor(suit) && view.common(suit) >= 8);
+  return longest(view, fits.length > 0 ? fits : suits).at(-1);
+};
+
+/** Longest suit the partner has shown at length and the hand supports. */
+export const partnersLongSuit = best(
+  (view) => SUITS.filter((suit) => view.partnerKnown.minLength[suit] >= 4),
+  atLeast(3),
+);
+export const freeSuit = best(
+  (view) => view.freeSuits.filter((suit) => suit !== view.own),
+  atLeast(4),
+);
+export const longestFree: SuitChoice = (view) => cheapest(view, longest(view, view.freeSuits));
+export const freeMajor = best((view) => view.freeSuits.filter((suit) => isMajor(suit)), atLeast(4));
+/** Major to run to after the double was redoubled. */
+export const onlyFourCardMajor: SuitChoice = (view) => {
+  const long = view.unbidMajors.filter((suit) => atLeast(4)(view, suit));
+  return long.length === 1 && view.cheapestLevel(long[0]) === 1 ? long[0] : undefined;
+};
+export const sevenFreeAtThree = best(free, both(atLeast(7, good), upToLevel(3)));
+export const freeMajorSeven = best(
+  (view) => view.freeSuits.filter((suit) => isMajor(suit)),
+  atLeast(7, good),
+);
+export const sixAcceptableMajor = best(majors, atLeast(6, acceptable));
+export const sixAcceptableMinor = best(minors, atLeast(6, acceptable));
+export const fiveCardMajor = best(majors, atLeast(5));
+export const longerMajor: SuitChoice = (view) =>
+  view.len('hearts') >= view.len('spades') ? 'hearts' : 'spades';
+export const majorToPlay = best(
+  majors,
+  (view, suit) => atLeast(6)(view, suit) || atLeast(5, good)(view, suit),
+);
+export const jumpSixGood = best(free, both(atLeast(6, good), onLevel(2)));
+export const overcallWeakTwo = best(
+  free,
+  (view, suit) => atLeast(6)(view, suit) || atLeast(5, good)(view, suit),
+);
+export const overcallPreempt = best(free, (view, suit) => {
+  const level = view.cheapestLevel(suit);
+  const long = atLeast(6, acceptable)(view, suit);
+  if (level === 3) return long || (atLeast(5, good)(view, suit) && view.fl >= 15);
+  return level === 4 && long && view.fl >= 15;
+});
+export const leadSuit = best(free, both(atLeast(6, good), upToLevel(3)));
+export const fiveWithHonour = best(free, both(atLeast(5, acceptable), upToLevel(3)));
+export const freeFiveAtThree = best(
+  (view) => freeNotPartner(view).filter((suit) => isMajor(suit)),
+  both(atLeast(5), upToLevel(3)),
+);
+/** Weak long suit that can only be shown by way of 2NT. */
+export const lebensohlSuit = best(free, both(atLeast(6), onLevel(3)));
+export const ownSix: SuitChoice = (view) =>
+  view.own && view.len(view.own) >= 6 ? view.own : undefined;
+export const unbidFour = best((view) => view.unbidMajors, atLeast(4));

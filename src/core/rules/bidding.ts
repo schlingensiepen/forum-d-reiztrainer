@@ -13,7 +13,7 @@ import {
 import { SUITS, type Suit } from '../cards';
 import { SEATS, sameSide, seatAfter, type Seat } from '../seats';
 import { addMeaning, NO_MEANING, type Meaning, type Tag } from './meaning';
-import { isMajor, rank } from './strain';
+import { isMajor, MAJORS, rank } from './strain';
 
 /** The two rule sets of the trainer. */
 export type RuleSet = 'D' | 'D+';
@@ -130,6 +130,15 @@ export interface Position {
   readonly own: Suit | undefined;
   /** Last suit an opponent has shown naturally. */
   readonly theirs: Suit | undefined;
+  /** First suit an opponent has shown naturally. */
+  readonly theirOpening: Suit | undefined;
+  /** The two lowest suits no opponent has shown. */
+  readonly lowestFree: Suit | undefined;
+  readonly nextFree: Suit | undefined;
+  /** Major the opponents have not shown, once they have opened the other one. */
+  readonly otherMajor: Suit | undefined;
+  /** Only suit nobody has shown, once the three others have been bid. */
+  readonly unnamed: Suit | undefined;
   /** Last suit of the own side that was shown naturally. */
   readonly trump: Suit | undefined;
   /** First suit the partner has shown naturally. */
@@ -194,6 +203,12 @@ export function positionOf(bidding: Bidding): Position {
     naturalSuits.flatMap(({ caller, suit }) => (sameSide(caller, seat) ? [suit] : [])),
   );
   const unbid = SUITS.filter((suit) => !ourSuits.has(suit));
+  const theirSuits = new Set(
+    SEATS.filter((other) => !sameSide(other, seat)).flatMap((other) => known[other].shown),
+  );
+  const [lowestFree, nextFree] = SUITS.filter((suit) => !theirSuits.has(suit));
+  const theirOpening = naturalSuits.find(({ caller }) => !sameSide(caller, seat))?.suit;
+  const unnamed = unbid.filter((suit) => !theirSuits.has(suit));
   return {
     bidding,
     seat,
@@ -207,6 +222,13 @@ export function positionOf(bidding: Bidding): Position {
     ourSuits,
     isForced: bidding.forced.has(seat),
     theirs: naturalSuits.findLast(({ caller }) => !sameSide(caller, seat))?.suit,
+    theirOpening,
+    lowestFree,
+    nextFree,
+    otherMajor: isMajor(theirOpening)
+      ? MAJORS.find((suit) => suit !== theirOpening && !theirSuits.has(suit))
+      : undefined,
+    unnamed: unnamed.length === 1 ? unnamed[0] : undefined,
     trump: naturalSuits.findLast(({ caller }) => sameSide(caller, seat))?.suit,
     partnerBid: bidding.calls
       .filter((entry) => entry.seat === partnerSeat)
@@ -217,9 +239,7 @@ export function positionOf(bidding: Bidding): Position {
     partnerMax: known[partnerSeat].strength[1],
     ownMax: known[seat].strength[1],
     level: last?.bid.level ?? 0,
-    theirSuits: new Set(
-      SEATS.filter((other) => !sameSide(other, seat)).flatMap((other) => known[other].shown),
-    ),
+    theirSuits,
     lastBid: last,
     lastTags: (who) =>
       bidding.calls.findLast((entry) => entry.seat === who)?.meaning.tags ?? new Set(),
