@@ -2,6 +2,17 @@ const NBSP = '\u00a0';
 const count = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 
 /** German texts that code fills into the templates. Fixed labels live in index.html. */
+const UNBALANCED =
+  'Das Blatt ist also ungleichmäßig. Lange Farben eignen sich als Trumpf, und in kurzen kann man früh stechen.';
+
+const shapeMeanings: Readonly<Record<string, string>> = {
+  gleichmäßig:
+    'Dieses Blatt ist gleichmäßig: Keine Farbe ist sehr kurz oder sehr lang. Solche Blätter spielt man oft ohne Trumpf, also in Sans-Atout.',
+  Einfärber: `So ein Blatt heißt Einfärber: Nur eine Farbe hat mindestens vier Karten. ${UNBALANCED}`,
+  Zweifärber: `So ein Blatt heißt Zweifärber: Zwei Farben haben mindestens vier Karten. ${UNBALANCED}`,
+  Dreifärber: `So ein Blatt heißt Dreifärber: Drei Farben haben mindestens vier Karten. ${UNBALANCED}`,
+};
+
 export const texts = {
   round: (n: number) => `Runde ${n}`,
   ruleSetLater: (name: string) => `${name} gilt ab der nächsten Runde.`,
@@ -28,13 +39,9 @@ export const texts = {
     extra > 0
       ? `Figurenpunkte: Ass 4, König 3, Dame 2, Bube 1, hier zusammen ${points}. Dazu ${count(extra, 'kommt 1 Längenpunkt', `kommen ${extra} Längenpunkte`).replace(/^\d+ /, '')}: Jede Karte ab der fünften in einer Farbe zählt einen, wenn die Farbe mindestens 3${NBSP}F hat.`
       : `Figurenpunkte: Ass 4, König 3, Dame 2, Bube 1, hier zusammen ${points}. Längenpunkte gibt es für jede Karte ab der fünften in einer Farbe mit mindestens 3${NBSP}F. Hier kommt keiner dazu.`,
-  shapeTitle: (shape: string) => `Verteilung ${shape}`,
-  shapeText: (counts: string, balanced: boolean) =>
-    `Die vier Zahlen sagen, wie viele Karten du in jeder Farbe hast, die längste Farbe zuerst: ${counts}. Zusammen sind es immer 13. ${
-      balanced
-        ? 'Dieses Blatt ist gleichmäßig: Keine Farbe ist sehr kurz oder sehr lang. Solche Blätter spielt man oft ohne Trumpf, also in Sans-Atout.'
-        : 'Dieses Blatt ist ungleichmäßig. Lange Farben eignen sich als Trumpf, und in kurzen kann man früh stechen.'
-    }`,
+  shapeTitle: (shape: string, name: string) => `Verteilung ${shape}: ${name}`,
+  shapeText: (counts: string, name: string) =>
+    `Die vier Zahlen sagen, wie viele Karten du in jeder Farbe hast, die längste Farbe zuerst: ${counts}. Zusammen sind es immer 13. ${shapeMeanings[name] ?? ''}`,
   termsTitle: (names: string) => `Was bedeutet das? ${names}`,
   nextDealer: (seat: string) => `Nächster Geber: ${seat}`,
   roundId: (id: string) => `Kennung: ${id}`,

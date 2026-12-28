@@ -10,7 +10,7 @@ import { NO_MEANING } from '../../src/core/rules/meaning';
 import { sameCall } from '../../src/core/rules/strain';
 import { TABLES } from '../../src/core/rules/tables';
 import { SEATS, type Seat } from '../../src/core/seats';
-import { callText } from '../../src/i18n/bridge.de';
+import { callText, shapeName } from '../../src/i18n/bridge.de';
 import { explainCall, explainWrongCall } from '../../src/i18n/explain.de';
 import { ruleReasons } from '../../src/i18n/reasons.de';
 import { calls, hand } from './notation';
@@ -140,4 +140,18 @@ test('every rule has a reason and every reason a rule', () => {
   const ids = Object.values(TABLES).flatMap((table) => table.map((rule) => rule.id));
   expect(new Set(ids).size).toBe(ids.length);
   expect(Object.keys(ruleReasons).sort()).toEqual([...ids].sort());
+});
+
+test('names every distribution', () => {
+  const names: [string, number[]][] = [
+    ['gleichmäßig', [5, 3, 3, 2]],
+    ['Einfärber', [6, 3, 2, 2]],
+    ['Zweifärber', [5, 4, 3, 1]],
+    ['Zweifärber', [5, 5, 3, 0]],
+    ['Dreifärber', [4, 4, 4, 1]],
+    ['Dreifärber', [5, 4, 4, 0]],
+  ];
+  for (const [name, shape] of names) {
+    expect(shapeName({ balanced: name === 'gleichmäßig', shape }), shape.join('-')).toBe(name);
+  }
 });

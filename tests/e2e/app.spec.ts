@@ -138,7 +138,7 @@ test('continues the round after a reload', async ({ page }) => {
   await toFirstCall(page);
   await page.reload();
   await expect(box(page)).toBeVisible();
-  await expect(page.getByText('13 F · 15 FL · Verteilung 6-3-2-2')).toBeVisible();
+  await expect(page.getByText('13 F · 15 FL · Verteilung 6-3-2-2 (Einfärber)')).toBeVisible();
   await expect(page.locator('.seat').filter({ hasText: 'Nord' })).toContainText('Passe');
 });
 

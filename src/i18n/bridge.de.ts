@@ -87,9 +87,16 @@ export const callName = (call: Call): string =>
 /** Suit lengths in descending order, e.g. "5-3-3-2". */
 export const shapeText = (hand: HandFacts): string => hand.shape.join('-');
 
+/** The usual name for a distribution. Every hand has exactly one. */
+export function shapeName({ balanced, shape }: Pick<HandFacts, 'balanced' | 'shape'>): string {
+  if (balanced) return 'gleichmäßig';
+  const longSuits = shape.filter((length) => length >= 4).length;
+  return longSuits === 1 ? 'Einfärber' : longSuits === 2 ? 'Zweifärber' : 'Dreifärber';
+}
+
 /** Points and shape of a hand. */
 export const handText = (hand: HandFacts): string =>
-  `${hand.highCardPoints}${NBSP}F · ${hand.lengthPoints}${NBSP}FL · Verteilung${NBSP}${shapeText(hand)}`;
+  `${hand.highCardPoints}${NBSP}F · ${hand.lengthPoints}${NBSP}FL · Verteilung${NBSP}${shapeText(hand)} (${shapeName(hand)})`;
 
 function rangeText([least, most]: Range, measure: Measure): string {
   const unit = `${NBSP}${measure}`;

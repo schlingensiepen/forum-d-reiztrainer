@@ -20,6 +20,7 @@ import {
   resultText,
   seatNames,
   statementReason,
+  shapeName,
   shapeText,
   statementText,
   suitCount,
@@ -87,11 +88,11 @@ export function assessedPanel(round: Round, answer: Answer<Assessment>): Documen
     hand.highCardPoints,
     hand.lengthPoints - hand.highCardPoints,
   );
-  part(view, 'shape-title').textContent = texts.shapeTitle(shapeText(hand));
+  part(view, 'shape-title').textContent = texts.shapeTitle(shapeText(hand), shapeName(hand));
   const longestFirst = [...SUIT_ORDER].sort((a, b) => hand.lengths[b] - hand.lengths[a]);
   part(view, 'shape').textContent = texts.shapeText(
     longestFirst.map((suit) => suitCount(hand.lengths[suit], suit)).join(', '),
-    hand.balanced,
+    shapeName(hand),
   );
   return view;
 }

@@ -56,6 +56,11 @@ const TERMS: readonly (Term & { readonly pattern: RegExp })[] = [
     text: 'Keine Farbe ist sehr kurz oder sehr lang. Das gilt für die Verteilungen 4-3-3-3, 4-4-3-2 und 5-3-3-2. Alle anderen sind ungleichmäßig.',
   },
   {
+    name: 'Ein-, Zwei-, Dreifärber',
+    pattern: /(Ein|Zwei|Drei)färber/,
+    text: 'So heißen ungleichmäßige Blätter danach, wie viele Farben mindestens vier Karten haben: eine, zwei oder drei.',
+  },
+  {
     name: 'Verteilung 4-3-3-3',
     pattern: /\d-\d-\d-\d/,
     text: 'Die vier Zahlen sagen, wie viele Karten in den vier Farben liegen, die längste Farbe zuerst. Zusammen sind es 13. Bei 5-4-2-2 liegen fünf Karten in einer Farbe, vier in einer anderen und je zwei in den übrigen.',
