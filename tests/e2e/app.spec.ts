@@ -35,7 +35,7 @@ async function toEnd(page: Page): Promise<void> {
     'frd-bidding-box:not([hidden]) [data-action="show"], .panel [data-action="show"]',
   );
   const next = page.locator('.panel [data-action="continue"]');
-  const end = button(page, 'Nächste Runde');
+  const end = page.locator('.panel').getByRole('button', { name: 'Neues Spiel' });
   for (let step = 0; step < 60; step++) {
     await expect(show.or(next).or(end).first()).toBeVisible();
     if (await end.isVisible()) return;
@@ -110,7 +110,7 @@ test('plays a whole round with right and wrong answers', async ({ page }) => {
   await expect(page.locator('.explanations')).toContainText('Dein Gebot war 1♥.');
   await expectAccessible(page);
   await button(page, 'Zurück zum Ergebnis').click();
-  await button(page, 'Nächste Runde').click();
+  await page.locator('.panel').getByRole('button', { name: 'Neues Spiel' }).click();
   await expect(page.getByRole('heading', { name: 'Runde 3' })).toBeVisible();
   await expect(page.locator('.seat').filter({ hasText: 'Ost' })).toContainText('Geber');
 
@@ -138,7 +138,7 @@ test('continues the round after a reload', async ({ page }) => {
   await toFirstCall(page);
   await page.reload();
   await expect(box(page)).toBeVisible();
-  await expect(page.getByText('13 F · 15 FL · 6-3-2-2')).toBeVisible();
+  await expect(page.getByText('13 F · 15 FL · Verteilung 6-3-2-2')).toBeVisible();
   await expect(page.locator('.seat').filter({ hasText: 'Nord' })).toContainText('Passe');
 });
 
@@ -158,7 +158,7 @@ test('another rule set counts from the next round on', async ({ page }) => {
   await expect(page.getByText('D plus gilt ab der nächsten Runde.')).toBeVisible();
   await toEnd(page);
   await expect(page.locator('.panel')).toContainText('Kennung: D-N-101');
-  await button(page, 'Nächste Runde').click();
+  await page.locator('.panel').getByRole('button', { name: 'Neues Spiel' }).click();
   await expect(page.getByText('D plus gilt ab der nächsten Runde.')).toBeHidden();
 });
 
@@ -174,6 +174,32 @@ test('can be played with the keyboard', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Was zeigt Nord mit 2♠?' })).toBeVisible();
   await page.keyboard.press('1');
   await expect(page.getByRole('checkbox').first()).toBeChecked();
+});
+
+test('a new game can be started at any time', async ({ page }) => {
+  await startRound(page);
+  await toFirstCall(page);
+  await page.getByRole('banner').getByRole('button', { name: 'Neues Spiel' }).click();
+  await expect(page.getByRole('heading', { name: 'Bewerte dein Blatt' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Runde 3' })).toBeVisible();
+  await expect(page.locator('.call:not(.none)')).toHaveCount(0);
+});
+
+test('explains the distribution and the technical terms', async ({ page }) => {
+  await startRound(page);
+  await button(page, 'Lösung anzeigen').click();
+  await expect(page.locator('.panel')).toContainText('6 Piks, 3 Karos, 2 Cœurs, 2 Treffs');
+  await button(page, 'Weiter').click();
+  await button(page, 'Antwort anzeigen').click();
+  await expect(page.locator('.evidence')).toHaveText(
+    'Dein Blatt: 15 FL (13 F und 2 Längenpunkte), 6 Piks.',
+  );
+  const terms = page.locator('.terms');
+  await expect(terms.locator('dd').first()).toBeHidden();
+  // Enter opens the explanation and must not leave the panel.
+  await terms.locator('summary').press('Enter');
+  await expect(terms.locator('dd').first()).toBeVisible();
+  await expectAccessible(page);
 });
 
 test('refuses an unreadable round id', async ({ page }) => {

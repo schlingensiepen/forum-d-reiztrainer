@@ -1,19 +1,32 @@
 import { isLegal, type Call } from './auction';
 import { SUITS, type Suit } from './cards';
+import { fitParts, type FitParts } from './evaluation';
 import { sameSide, type Seat } from './seats';
 import { positionOf, type Bidding, type ExplainedCall } from './rules/bidding';
 import { tableInForce, tableMeaning } from './rules/decide';
-import { GAME_POINTS } from './rules/fallback';
+import { fits, GAME_POINTS } from './rules/fallback';
 import { fitPoints, type HandFacts } from './rules/hand-facts';
-import type { Meaning, Measure, Range } from './rules/meaning';
-import { GAME_LEVEL, sameCall } from './rules/strain';
-import { applyRule, candidateCall, missedTests, rulesBehind } from './rules/table';
+import { limits, type Meaning, type Measure, type Range } from './rules/meaning';
+import { GAME_LEVEL, MAJORS, sameCall } from './rules/strain';
+import { applyRule, candidateCall, meaningOf, missedTests, rulesBehind } from './rules/table';
 import { viewOf } from './rules/view';
 
 /** Why a hand does not keep what a call promises. */
 export type Mismatch =
-  | { readonly type: 'too-strong' | 'too-weak'; readonly measure: Measure; readonly range: Range }
-  | { readonly type: 'too-short' | 'too-long'; readonly suit: Suit; readonly length: number }
+  | {
+      readonly type: 'too-strong' | 'too-weak';
+      readonly measure: Measure;
+      readonly range: Range;
+      /** What the hand has. */
+      readonly value: number;
+    }
+  | {
+      readonly type: 'too-short' | 'too-long';
+      readonly suit: Suit;
+      readonly length: number;
+      /** What the hand has. */
+      readonly value: number;
+    }
   | { readonly type: 'unbalanced' };
 
 /** Why another call was not the right one. */
@@ -45,19 +58,19 @@ export function mismatch(meaning: Meaning, hand: HandFacts): Mismatch | undefine
     const range = points[measure];
     const value = own[measure];
     if (!range || value === undefined) continue;
-    if (value > range[1]) return { type: 'too-strong', measure, range };
-    if (value < range[0]) return { type: 'too-weak', measure, range };
+    if (value > range[1]) return { type: 'too-strong', measure, range, value };
+    if (value < range[0]) return { type: 'too-weak', measure, range, value };
   }
   for (const suit of SUITS) {
     const length = hand.lengths[suit];
     if (length < meaning.minLength[suit]) {
-      return { type: 'too-short', suit, length: meaning.minLength[suit] };
+      return { type: 'too-short', suit, length: meaning.minLength[suit], value: length };
     }
   }
   if (meaning.balanced && !hand.balanced) return { type: 'unbalanced' };
   for (const suit of SUITS) {
     if (hand.lengths[suit] > meaning.maxLength[suit]) {
-      return { type: 'too-long', suit, length: meaning.maxLength[suit] };
+      return { type: 'too-long', suit, length: meaning.maxLength[suit], value: hand.lengths[suit] };
     }
   }
   return undefined;
@@ -146,6 +159,15 @@ export interface FallbackFacts {
   /** Certain length of the partner in the suit that was bid. */
   readonly partnerLength: number;
   readonly ownLength: number;
+  /** The own points and the way they are counted. */
+  readonly own: number;
+  readonly measure: 'FL' | 'FV';
+  /** Points the partner has promised. */
+  readonly partnerMin: number;
+  /** Points both hands need together for game. */
+  readonly needed: number;
+  /** Own points with length only, which slams are counted in. */
+  readonly lengthPoints: number;
   /** Game follows from the partner's minimum alone. */
   readonly certain: boolean;
   readonly invited: boolean;
@@ -157,14 +179,99 @@ export interface FallbackFacts {
 export function fallbackFacts(bidding: Bidding, hand: HandFacts, call: Call): FallbackFacts {
   const position = positionOf(bidding);
   const view = viewOf(position, hand);
-  const strain = call.type === 'bid' ? call.strain : 'notrump';
+  const strain = call.type === 'bid' ? call.strain : fits(view).target;
   const own = strain === 'notrump' ? hand.lengthPoints : view.fvIn(strain);
   return {
     partnerSeat: position.partnerSeat,
     partnerLength: strain === 'notrump' ? 0 : position.partnerKnown.minLength[strain],
     ownLength: strain === 'notrump' ? 0 : hand.lengths[strain],
+    own,
+    measure: strain === 'notrump' ? 'FL' : 'FV',
+    partnerMin: position.partnerMin,
+    needed: GAME_POINTS[strain],
+    lengthPoints: hand.lengthPoints,
     certain: own + position.partnerMin >= GAME_POINTS[strain],
     invited: bidding.invited.has(position.seat),
     ourContract: !!position.lastBid && sameSide(position.lastBid.seat, position.seat),
+  };
+}
+
+/** What the hand of a player holds of the things a rule asks for. */
+export interface Evidence {
+  readonly points: readonly {
+    readonly measure: Measure;
+    readonly value: number;
+    /** Sources of the points, only for FV. */
+    readonly parts?: FitParts;
+  }[];
+  /** Suits whose length matters. */
+  readonly suits: readonly Suit[];
+  /** Whether the distribution matters. */
+  readonly shape: boolean;
+}
+
+/**
+ * Finds out which values of a hand led to a call of the rule tables.
+ *
+ * @param bidding - Bidding before the call.
+ * @param hand - Cards of the player.
+ * @param decision - The right call.
+ * @returns The values; undefined if the trainer's own rule decided.
+ */
+export function evidenceFor(
+  bidding: Bidding,
+  hand: HandFacts,
+  decision: ExplainedCall,
+): Evidence | undefined {
+  if (isFallback(decision)) return undefined;
+  const position = positionOf(bidding);
+  const rule = tableInForce(position).find(({ id }) => id === decision.ruleId);
+  if (!rule) return undefined;
+  const meaning = meaningOf(rule, position, decision.suit);
+  const { partner, partnerKnown } = position;
+  // Bids in the opponents' suit promise a fit without naming a number of points.
+  const cueFit =
+    meaning.tags.has('cue-bid') && partner && hand.lengths[partner] >= 3
+      ? { trump: partner, partnerLength: partnerKnown.minLength[partner] }
+      : undefined;
+  const fit = meaning.fit ?? cueFit;
+  const own = {
+    F: hand.highCardPoints,
+    FL: hand.lengthPoints,
+    FV: fit && fitPoints(hand, fit.trump, fit.partnerLength),
+  };
+  const asked = (['F', 'FL', 'FV'] as const).filter((measure) => meaning.points[measure]);
+  const measures = asked.length > 0 ? asked : [cueFit ? ('FV' as const) : ('FL' as const)];
+  const { tags } = meaning;
+  // Some calls speak about suits without promising a length in each of them.
+  const about = new Set<Suit>(
+    tags.has('negative') || tags.has('ask-majors')
+      ? MAJORS.filter((suit) => !position.theirSuits.has(suit) && suit !== partner)
+      : tags.has('takeout') && position.theirs
+        ? [position.theirs]
+        : [],
+  );
+  const suits = SUITS.filter(
+    (suit) =>
+      about.has(suit) ||
+      meaning.minLength[suit] >= 3 ||
+      (meaning.maxLength[suit] <= 3 && !meaning.balanced),
+  ).reverse();
+  return {
+    points: measures.flatMap((measure) => {
+      const value = own[measure];
+      if (value === undefined) return [];
+      const [least, most] = limits(meaning, measure);
+      if (measure === 'FV' && (value < least || value > most)) return [];
+      return [
+        {
+          measure,
+          value,
+          ...(measure === 'FV' && fit && { parts: fitParts(hand, fit.trump, fit.partnerLength) }),
+        },
+      ];
+    }),
+    suits,
+    shape: meaning.balanced || (tags.has('artificial') && suits.length === 0),
   };
 }

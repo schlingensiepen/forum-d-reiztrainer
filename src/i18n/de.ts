@@ -24,6 +24,18 @@ export const texts = {
       count(length, 'Karte', 'Karten'),
       ...(extra > 0 ? [count(extra, 'Längenpunkt', 'Längenpunkte')] : []),
     ].join(', '),
+  pointsText: (points: number, extra: number) =>
+    extra > 0
+      ? `Figurenpunkte: Ass 4, König 3, Dame 2, Bube 1, hier zusammen ${points}. Dazu ${count(extra, 'kommt 1 Längenpunkt', `kommen ${extra} Längenpunkte`).replace(/^\d+ /, '')}: Jede Karte ab der fünften in einer Farbe zählt einen, wenn die Farbe mindestens 3${NBSP}F hat.`
+      : `Figurenpunkte: Ass 4, König 3, Dame 2, Bube 1, hier zusammen ${points}. Längenpunkte gibt es für jede Karte ab der fünften in einer Farbe mit mindestens 3${NBSP}F. Hier kommt keiner dazu.`,
+  shapeTitle: (shape: string) => `Verteilung ${shape}`,
+  shapeText: (counts: string, balanced: boolean) =>
+    `Die vier Zahlen sagen, wie viele Karten du in jeder Farbe hast, die längste Farbe zuerst: ${counts}. Zusammen sind es immer 13. ${
+      balanced
+        ? 'Dieses Blatt ist gleichmäßig: Keine Farbe ist sehr kurz oder sehr lang. Solche Blätter spielt man oft ohne Trumpf, also in Sans-Atout.'
+        : 'Dieses Blatt ist ungleichmäßig. Lange Farben eignen sich als Trumpf, und in kurzen kann man früh stechen.'
+    }`,
+  termsTitle: (names: string) => `Was bedeutet das? ${names}`,
   nextDealer: (seat: string) => `Nächster Geber: ${seat}`,
   roundId: (id: string) => `Kennung: ${id}`,
   you: 'Süd (du)',

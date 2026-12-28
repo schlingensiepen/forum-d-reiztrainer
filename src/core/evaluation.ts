@@ -46,6 +46,35 @@ export function evaluate(hand: readonly Card[]): Evaluation {
   return { lengths, suitPoints, highCardPoints, lengthPoints };
 }
 
+/** What a hand is worth in a trump suit, by source. */
+export interface FitParts {
+  readonly highCardPoints: number;
+  /** Points for side suits with at most two cards. */
+  readonly shortSuits: readonly { readonly suit: Suit; readonly points: number }[];
+  /** Length points in side suits. */
+  readonly longSuits: readonly { readonly suit: Suit; readonly points: number }[];
+  /** Number of trumps in both hands as far as it is certain. */
+  readonly commonLength: number;
+  /** Points for the ninth and every further common trump. */
+  readonly trumpPoints: number;
+}
+
+/** Splits the points of {@link fitPoints} by source. */
+export function fitParts(evaluation: Evaluation, trump: Suit, partnerLength: number): FitParts {
+  const side = (points: (suit: Suit) => number) =>
+    SUITS.filter((suit) => suit !== trump)
+      .map((suit) => ({ suit, points: points(suit) }))
+      .filter((entry) => entry.points > 0);
+  const commonLength = evaluation.lengths[trump] + partnerLength;
+  return {
+    highCardPoints: evaluation.highCardPoints,
+    shortSuits: side((suit) => 3 - evaluation.lengths[suit]),
+    longSuits: side((suit) => lengthBonus(evaluation.lengths[suit], evaluation.suitPoints[suit])),
+    commonLength,
+    trumpPoints: commonLength >= 9 ? commonLength - 7 : 0,
+  };
+}
+
 /**
  * Counts high-card and distribution points (FV) once a fit has been found.
  *
@@ -58,14 +87,9 @@ export function evaluate(hand: readonly Card[]): Evaluation {
  * @returns The value of the hand in this trump suit.
  */
 export function fitPoints(evaluation: Evaluation, trump: Suit, partnerLength: number): number {
-  const sidePoints = SUITS.filter((suit) => suit !== trump).reduce(
-    (sum, suit) =>
-      sum +
-      Math.max(0, 3 - evaluation.lengths[suit]) +
-      lengthBonus(evaluation.lengths[suit], evaluation.suitPoints[suit]),
-    0,
+  const parts = fitParts(evaluation, trump, partnerLength);
+  return [...parts.shortSuits, ...parts.longSuits].reduce(
+    (sum, { points }) => sum + points,
+    parts.highCardPoints + parts.trumpPoints,
   );
-  const commonLength = evaluation.lengths[trump] + partnerLength;
-  const trumpPoints = commonLength >= 9 ? commonLength - 7 : 0;
-  return evaluation.highCardPoints + sidePoints + trumpPoints;
 }

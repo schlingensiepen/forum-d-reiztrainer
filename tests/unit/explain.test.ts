@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { ALL_BIDS, isLegal, type Call } from '../../src/core/auction';
+import { fitParts, fitPoints } from '../../src/core/evaluation';
 import { mismatch, nearestAlternative, objectionTo } from '../../src/core/explain';
 import { createRound } from '../../src/core/round';
 import { positionOf, type Bidding } from '../../src/core/rules/bidding';
@@ -38,11 +39,13 @@ test('names the promise a hand breaks', () => {
     type: 'too-short',
     suit: 'hearts',
     length: 4,
+    value: 3,
   });
   expect(mismatch(meaning({ maxLength: { ...maxLength, spades: 4 } }), facts)).toEqual({
     type: 'too-long',
     suit: 'spades',
     length: 4,
+    value: 5,
   });
   expect(mismatch(meaning({ balanced: true }), facts)).toBeUndefined();
   const uneven = handFacts(hand('♠AK10732 ♥D104 ♦B ♣A85'));
@@ -54,10 +57,46 @@ test('explains wrong calls of South', () => {
   const index = round.bidding.calls.findIndex(({ seat }) => seat === 'south');
   const explain = (text: string) => plain(explainWrongCall(round, index, calls(text)[0] as Call));
   // ♠AKD1086 ♥K3 ♦B63 ♣63 opens one spade.
-  expect(explain('1♥')).toBe('1♥ verspricht mindestens 5 Cœurs. Die hast du nicht.');
-  expect(explain('1SA')).toBe('1 SA zeigt ein gleichmäßiges Blatt. Das hast du nicht.');
-  expect(explain('P')).toBe('Passe zeigt höchstens 12 FL. Dafür ist dein Blatt zu stark.');
-  expect(explain('7SA')).toBe('Für 7 SA gibt es in dieser Lage keine Regel.');
+  expect(explain('1♥')).toBe(
+    '1♥ verspricht mindestens 5 Cœurs. Du hast nur 2. Dein Partner würde sich auf Karten verlassen, die du nicht hast.',
+  );
+  expect(explain('1SA')).toBe(
+    '1 SA zeigt ein gleichmäßiges Blatt. Deins hat die Verteilung 6-3-2-2 und ist ungleichmäßig. Dein Partner würde in jeder Farbe mit mindestens zwei Karten rechnen.',
+  );
+  expect(explain('P')).toBe(
+    'Passe zeigt höchstens 12 FL. Dein Blatt hat 15 FL und ist dafür zu stark. Dein Partner würde dich für schwächer halten und könnte zu früh aufhören.',
+  );
+  expect(explain('7SA')).toBe(
+    'Für 7 SA gibt es in dieser Lage keine Regel. Dein Partner wüsste nicht, was du ihm damit sagen willst.',
+  );
+});
+
+test('names the values of the hand that led to a call', () => {
+  const round = createRound({ ruleSet: 'D+', dealer: 'west', dealNumber: 15 });
+  const texts = round.bidding.calls.map((_, index) => plain(explainCall(round, index).evidence));
+  // ♠– ♥109832 ♦B103 ♣KB984 raises one heart.
+  expect(texts).toContain(
+    'Blatt von Ost: 12 FV (5 F, 3 für die Chicane in Pik, 1 für die Länge in Treff, 3 für 10 gemeinsame Trümpfe), 5 Cœurs.',
+  );
+});
+
+test('every reason is a sentence or more, not a note', () => {
+  for (const [id, reason] of Object.entries(ruleReasons)) {
+    expect(reason.split(' ').length, id).toBeGreaterThan(12);
+    expect(reason, id).toMatch(/\.$/);
+  }
+});
+
+test('the parts of the points in support of a suit add up', () => {
+  for (const { facts } of rounds) {
+    for (const seat of SEATS) {
+      const parts = fitParts(facts[seat], 'hearts', 4);
+      const sum = [...parts.shortSuits, ...parts.longSuits].reduce((a, b) => a + b.points, 0);
+      expect(parts.highCardPoints + sum + parts.trumpPoints).toBe(
+        fitPoints(facts[seat], 'hearts', 4),
+      );
+    }
+  }
 });
 
 test('has an explanation for every call and every wrong answer', () => {

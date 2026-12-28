@@ -14,7 +14,7 @@ export const GAME_POINTS: Readonly<Record<Strain, number>> = {
   spades: 26,
   notrump: 25,
 };
-const SMALL_SLAM_POINTS = 33;
+export const SMALL_SLAM_POINTS = 33;
 const GRAND_SLAM_POINTS = 37;
 const PASS: Call = { type: 'pass' };
 
@@ -56,7 +56,7 @@ function afterKeyCardAnswer(view: View, answer: Bid, trump: Suit): FallbackDecis
 }
 
 /** Suits in which both hands are known to hold enough trumps. */
-function fits(view: View): { target: Strain; minor: Suit | undefined } {
+export function fits(view: View): { target: Strain; minor: Suit | undefined } {
   const candidates = SUITS.filter(
     (suit) =>
       (view.common(suit) >= 8 || (isMajor(suit) && view.len(suit) >= 6)) &&

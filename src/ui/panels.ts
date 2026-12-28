@@ -14,15 +14,19 @@ import type { Seat } from '../core/seats';
 import {
   callText,
   declarerText,
+  meaningText,
   handText,
   rankSign,
   resultText,
   seatNames,
   statementReason,
+  shapeText,
   statementText,
+  suitCount,
   suitSymbols,
 } from '../i18n/bridge.de';
 import { texts } from '../i18n/de';
+import { termsIn } from '../i18n/glossary.de';
 import { explainCall, explainWrongCall } from '../i18n/explain.de';
 import { SUIT_ORDER } from './cards';
 import { cloneTemplate, part, setIcon, setOptional, setText } from './template';
@@ -31,6 +35,24 @@ function setVerdict(view: ParentNode, answer: 'right' | 'wrong' | 'shown'): void
   part(view, 'title').textContent = texts.verdicts[answer];
   setIcon(view, answer === 'wrong' ? 'wrong' : 'right');
   part(view, 'verdict').classList.add(answer === 'wrong' ? 'is-wrong' : 'is-right');
+}
+
+/** Explains the technical terms that the panel uses up to now, folded away. */
+function addTerms(view: ParentNode): void {
+  const used = [...view.querySelectorAll('h2, p, li, label')].map((element) => element.textContent);
+  const terms = termsIn(used.join(' '));
+  part(view, 'terms').hidden = terms.length === 0;
+  part(view, 'terms-title').textContent = texts.termsTitle(
+    terms.map(({ name }) => name).join(', '),
+  );
+  part(view, 'terms-list').replaceChildren(
+    ...terms.map(({ name, text }) => {
+      const row = cloneTemplate('term');
+      part(row, 'name').textContent = name;
+      part(row, 'text').textContent = text;
+      return row;
+    }),
+  );
 }
 
 const assessmentText = (value: Assessment): string =>
@@ -61,20 +83,32 @@ export function assessedPanel(round: Round, answer: Answer<Assessment>): Documen
     return line;
   };
   part(view, 'breakdown').replaceChildren(...SUIT_ORDER.map(row));
+  part(view, 'points').textContent = texts.pointsText(
+    hand.highCardPoints,
+    hand.lengthPoints - hand.highCardPoints,
+  );
+  part(view, 'shape-title').textContent = texts.shapeTitle(shapeText(hand));
+  const longestFirst = [...SUIT_ORDER].sort((a, b) => hand.lengths[b] - hand.lengths[a]);
+  part(view, 'shape').textContent = texts.shapeText(
+    longestFirst.map((suit) => suitCount(hand.lengths[suit], suit)).join(', '),
+    hand.balanced,
+  );
   return view;
 }
 
 /** Shows whether South's call was right, and why. */
 export function feedbackPanel(round: Round, index: number, answer: Answer<Call>): DocumentFragment {
   const view = cloneTemplate('panel-feedback');
-  const { call, reason, note } = explainCall(round, index);
+  const { call, reason, evidence, note } = explainCall(round, index);
   const wrong = answer !== 'shown' && !sameCall(answer, call) ? answer : undefined;
   setVerdict(view, answer === 'shown' ? 'shown' : wrong ? 'wrong' : 'right');
   setOptional(view, 'given', wrong && texts.yourCall(callText(wrong)));
   setText(part(view, 'right'), texts.rightCall(callText(call)));
   setText(part(view, 'reason'), reason);
+  setOptional(view, 'evidence', evidence);
   setOptional(view, 'objection', wrong && explainWrongCall(round, index, wrong));
   setOptional(view, 'note', note);
+  addTerms(view);
   setText(
     part(view, 'continue'),
     wrong || answer === 'shown' ? texts.continueWith(callText(call)) : texts.continue,
@@ -95,10 +129,11 @@ export function quizPanel(
   part(view, 'statements').replaceChildren(
     ...items.map(({ statement }) => {
       const row = cloneTemplate('statement');
-      setText(part(row, 'text'), statementText(statement));
+      setText(part(row, 'text'), statementText(statement, entry.seat));
       return row;
     }),
   );
+  addTerms(view);
   return view;
 }
 
@@ -110,15 +145,19 @@ export function quizResultPanel(
 ): DocumentFragment {
   const view = cloneTemplate('panel-quiz-result');
   setText(part(view, 'question'), questionText(entry));
+  const asksForcing = items.some(({ statement }) => statement.type === 'forcing');
+  setOptional(view, 'meaning', meaningText(entry, !asksForcing));
   part(view, 'statements').replaceChildren(
     ...items.map((item, index) => {
       const row = cloneTemplate('statement-result');
       const chosen = answer === 'shown' ? item.certain : answer.includes(index);
       const right = chosen === item.certain;
       const mark = right ? 'right' : item.certain ? 'missed' : 'wrong';
-      setIcon(row, mark);
-      part(row, 'outcome').classList.add(right ? 'is-right' : 'is-wrong');
-      setText(part(row, 'text'), statementText(item.statement));
+      // The solution has no answer to judge: what is not certain gets no tick.
+      const open = answer === 'shown' && !item.certain;
+      setIcon(row, open ? 'wrong' : mark);
+      part(row, 'outcome').classList.add(open ? 'is-open' : right ? 'is-right' : 'is-wrong');
+      setText(part(row, 'text'), statementText(item.statement, entry.seat));
       const truth = item.certain ? texts.certain : texts.uncertain;
       part(row, 'mark').textContent =
         answer === 'shown' ? truth : `${texts.marks[mark]} · ${truth}`;
@@ -126,6 +165,7 @@ export function quizResultPanel(
       return row;
     }),
   );
+  addTerms(view);
   return view;
 }
 
@@ -160,15 +200,17 @@ export function playerPanel(
     ...round.bidding.calls.flatMap((entry, index) => {
       if (entry.seat !== seat) return [];
       const row = cloneTemplate('explanation');
-      const { call, reason, note, alternative } = explainCall(round, index);
+      const { call, reason, evidence, note, alternative } = explainCall(round, index);
       const given = wrongCalls[index];
-      setText(part(row, 'call'), callText(call));
-      setText(part(row, 'reason'), `– ${reason}`);
+      setText(part(row, 'call'), `${callText(call)}:`);
+      setText(part(row, 'reason'), reason);
+      setOptional(row, 'evidence', evidence);
       setOptional(row, 'given', given && texts.yourCallWas(callText(given)));
       setOptional(row, 'alternative', alternative);
       setOptional(row, 'note', note);
       return [row];
     }),
   );
+  addTerms(view);
   return view;
 }

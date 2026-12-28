@@ -1,3 +1,5 @@
+import { meaningText, statementReason, statementText } from '../../src/i18n/bridge.de';
+import { termsIn } from '../../src/i18n/glossary.de';
 import { expect, test } from 'vitest';
 import { SUITS } from '../../src/core/cards';
 import { createQuiz, follows, isSolved, QUIZ_SIZE, quizAbout } from '../../src/core/quiz';
@@ -163,4 +165,24 @@ test('is solved only by exactly the certain statements', () => {
   expect(isSolved(items, [0])).toBe(false);
   expect(isSolved(items, [0, 1, 2])).toBe(false);
   expect(isSolved(items, [])).toBe(false);
+});
+
+test('explains every statement and finds the technical terms in it', () => {
+  for (let dealNumber = 0; dealNumber < 300; dealNumber++) {
+    const round = createRound({ ruleSet: 'D', dealer: 'north', dealNumber });
+    round.bidding.calls.forEach((entry, index) => {
+      for (const item of quizAbout(round.bidding, index, dealNumber, 'all')) {
+        const texts = [
+          statementText(item.statement, entry.seat),
+          statementReason(item, entry),
+          meaningText(entry, true),
+        ];
+        for (const text of texts) expect(text).not.toMatch(/undefined|NaN|^$/);
+        if (item.statement.type === 'forcing') {
+          expect(texts[0]).toContain('forcierend');
+          expect(termsIn(texts[0] ?? '').map(({ name }) => name)).toContain('forcierend');
+        }
+      }
+    });
+  }
 });

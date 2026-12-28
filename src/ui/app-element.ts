@@ -311,7 +311,7 @@ export class AppElement extends HTMLElement {
       button?.click();
     };
     if (key === 'enter') {
-      if (!target.closest('button')) click('.panel .primary');
+      if (!target.closest('button, summary')) click('.panel .primary');
       return;
     }
     if (key === 'm') return click('[data-action="menu"]');
